@@ -38,7 +38,7 @@ Evan reviews the preview and this branch in the morning.
 - [x] PROGRESS.md created (this file)
 - [x] Site test script committed as `tools/check_site.js` (run on the branch build: 88 checks, 0 issues). Usage is in its header.
 - [x] Dark-mode review by eye. Fixed: the 4-up Rubik's render row is now 2×2 on phones (`.frow.quad`), and the DBF KPI label is shortened to "Carrier + drone" so it no longer wraps to 3 lines. White-background CAD renders in dark mode were left as-is, to match the existing go-kart and dealer renders.
-- [ ] Try to shrink the three videos over 500 KB (`fpv-gyro.mp4` 1.7 MB, `pk-motion-2.mp4`, `pk-motion-1.mp4`) without breaking Safari playback
+- [x] Videos over 500 KB looked at; **left unchanged** (see Decisions)
 - [ ] Final pass: update the morning report with the local-only commits; make sure the branch build still equals a fresh build of the master draft
 
 ## Done
@@ -53,6 +53,7 @@ Nothing half-done.
 - **Held from production by default:** `about-me` and `co2-car` (mostly drafts and placeholders). DBF, tap holder, Rubik's and Additional are included. Evan decides in the morning.
 - **Production drops a section whose only text is a draft**, so no heading appears with images and no text. No section on today's live pages is affected (checked).
 - **Images:** 16 images differed from the repo only in their C2PA content-credential header (the pixels are identical). The repo's versions were kept.
+- **Videos kept as they are.** They're already H.264 at about 1 Mbps (`fpv-gyro` 540×960, 12 s, 1.7 MB; the dealer clips 960×600, 5 s, 0.5–0.65 MB). macOS `avconvert` presets halve the resolution (to 320×568 and 480×300), which looks soft on retina screens for only about 0.6 MB saved. No other H.264 encoder is on this Mac. If Evan wants them smaller: re-export from the phone or Photos at 720p.
 - **Removed the claim "3D printed in one piece"** from the CO₂ car text; no source confirms it.
 
 ## Gotchas
@@ -60,6 +61,8 @@ Nothing half-done.
 - No Homebrew ffmpeg on this Mac. Playwright ships a minimal ffmpeg at `~/Library/Caches/ms-playwright/ffmpeg-1013/ffmpeg-mac`, which may only encode VP8/WebM.
 - Don't run a disk-wide `find /`: it set off a macOS permission pop-up earlier.
 - Playwright: there's no global install. Use `playwright-core` from a scratch folder with the cached Chromium at `~/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`.
+
+- The Playwright Chromium ("Chrome for Testing") **can't play H.264**, so `check_site.js` only checks images, not videos. The videos played fine on the live site before; frames were checked with a small Swift/AVFoundation script (`vframe.swift` in the session scratchpad).
 
 ## Resuming after a pause
 1. Run `git branch --show-current`. It must say `overnight-drafts`.
