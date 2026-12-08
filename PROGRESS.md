@@ -36,7 +36,7 @@ Evan reviews the preview and this branch in the morning.
 - [x] Branch commit `e65f6e5` (pushed earlier)
 - [x] Morning report written and sent
 - [x] PROGRESS.md created (this file)
-- [ ] Commit the site test script to `tools/` so the checks can be re-run in the morning
+- [x] Site test script committed as `tools/check_site.js` (run on the branch build: 88 checks, 0 issues). Usage is in its header.
 - [ ] Look over dark-mode screenshots of the new pages by eye and fix anything that reads badly
 - [ ] Try to shrink the three videos over 500 KB (`fpv-gyro.mp4` 1.7 MB, `pk-motion-2.mp4`, `pk-motion-1.mp4`) without breaking Safari playback
 - [ ] Final pass: update the morning report with the local-only commits; make sure the branch build still equals a fresh build of the master draft
