@@ -43,7 +43,7 @@
         <!-- HERO: screenshot of the container door linkage in SolidWorks -->
         <div class="photo-placeholder" style="margin-bottom: 0">
           <span class="photo-icon">🖥</span>
-          <span>Container door linkage CAD</span>
+          <span>Isometric render of the container with the door linkage mid-swing</span>
         </div>
       </div>
     </div>
@@ -55,6 +55,13 @@
             Four-bar linkage analysis · Two-position linkage synthesis ·
             SolidWorks Motion studies
           </p>
+        </div>
+
+        <div class="todo-box">
+          <strong>Outline</strong>
+          This entry is still to be done. The text below describes the
+          assignment as planned work; rewrite it in your own words once
+          you've finished, then delete this box.
         </div>
 
         <p class="project-section-title">What Is This Project About?</p>
@@ -82,36 +89,36 @@
         <p class="project-section-title">Part 1: Four-Bar Linkage in SolidWorks Motion</p>
         <div class="project-text">
           <p>
-            Starting from four parts (two bearing blocks, a crank, a coupler and
-            a rocker), I assembled a crank-rocker four-bar linkage with hinge
-            mates, checked that every link could only move in its own plane, and
-            ran a motion analysis. The solver reported 9 redundant constraints:
-            four hinge mates lock the same directions more than once, which
-            looks fine in CAD but gives the force solver more equations than
-            unknowns. Instead of letting the solver discard constraints on its
-            own, I changed one hinge to a concentric mate and replaced another
-            with a spherical joint, leaving a clean mechanism with exactly one
-            degree of freedom.
+            The plan: assemble a crank-rocker four-bar linkage from two bearing
+            blocks, a crank, a coupler and a rocker using hinge mates, then run
+            a motion analysis. Four hinge mates lock the same directions more
+            than once, which looks fine in CAD but gives the force solver more
+            equations than unknowns, so the solver reports redundant
+            constraints. Rather than let it discard them on its own, swap mates
+            (for example a hinge to a concentric mate, another to a spherical
+            joint) until the mechanism has exactly one degree of freedom and no
+            redundancies.
           </p>
           <p>
-            With a 20 rpm rotary motor on the crank, I traced the paths of
-            points along the coupler, then switched all parts to plain carbon
-            steel, added gravity, and plotted the motor torque and bearing
-            forces through each cycle.
+            Then drive the crank with a rotary motor, trace the paths of points
+            on the coupler, assign a material, add gravity, and plot the motor
+            torque and bearing forces through a cycle.
           </p>
         </div>
         <div class="todo-box">
           <strong>Evan to add</strong>
-          Your results: maximum motor torque and the crank angle where it
-          happens, maximum vertical bearing force, minimum motor power at 600
-          rpm, and one sentence on why the torque goes negative.
+          Record while you work: how many redundant constraints the solver
+          first reported and which mates you changed; maximum motor torque and
+          the crank angle where it happens; maximum vertical bearing force;
+          minimum motor power at the higher speed; and one sentence on why the
+          torque goes negative.
         </div>
         <div class="media-grid">
           <div class="photo-placeholder">
-            <span class="photo-icon">🖥</span><span>Four-bar assembly</span>
+            <span class="photo-icon">🖥</span><span>Screenshot of the four-bar assembly with coupler trace paths</span>
           </div>
           <div class="photo-placeholder">
-            <span class="photo-icon">🖥</span><span>Redundancy report</span>
+            <span class="photo-icon">🖥</span><span>Torque vs. crank angle plot (or redundancy report before/after)</span>
           </div>
         </div>
 
@@ -125,9 +132,11 @@
             container on the way.
           </p>
           <p>
-            I started from the real dimensions of a standard container and used
-            two-position synthesis: given the start and end positions of the
-            door, find pivot points and link lengths that carry it between them.
+            The approach: start from the real dimensions of a standard
+            container and use two-position synthesis. Given the start and end
+            positions of the door, find pivot points and link lengths that
+            carry it between them, then build it in SolidWorks and check the
+            motion for interference.
           </p>
         </div>
         <div class="todo-box">
@@ -138,16 +147,16 @@
         </div>
         <div class="media-grid">
           <div class="photo-placeholder">
-            <span class="photo-icon">✏️</span><span>Synthesis sketch</span>
+            <span class="photo-icon">✏️</span><span>Photo or scan of the two-position synthesis sketch</span>
           </div>
           <div class="photo-placeholder">
-            <span class="photo-icon">🖥</span><span>Linkage CAD</span>
+            <span class="photo-icon">🖥</span><span>Side view of the linkage CAD with pivots and link lengths labeled</span>
           </div>
         </div>
         <!-- Replace with a YouTube embed or a short <video autoplay muted loop playsinline>.
              Crop or blur the BUID in the corner before publishing. -->
         <div class="photo-placeholder" style="aspect-ratio: 16/9">
-          <span class="photo-icon">🎬</span><span>Door motion video</span>
+          <span class="photo-icon">🎬</span><span>Motion study video of the door swinging from closed to the roof</span>
         </div>
 
         <p class="project-section-title">Evaluation &amp; Future Work</p>
@@ -155,7 +164,7 @@
           <strong>Evan to write</strong>
           Did the door clear the container through the whole motion? What
           would a real door need that the simulation leaves out (actuator,
-          locking, weight)?
+          locking, weight)? What would you change on a second pass?
         </div>
       </div>
 
