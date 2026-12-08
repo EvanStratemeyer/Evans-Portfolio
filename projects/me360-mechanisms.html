@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mechanisms &amp; Motion Simulation · ME360 — Evan Stratemeyer</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="nav-logo" href="../index.html">Evan Stratemeyer</a>
+      <ul class="nav-links">
+        <li><a href="../index.html#home">Home</a></li>
+        <li><a href="../index.html#aboutme">About Me</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div
+      class="project-hero"
+      style="
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      "
+    >
+      <div class="project-hero-content">
+        <a href="me360.html" class="back-link">← Back to ME360</a>
+        <div class="project-hero-meta">
+          <span class="project-hero-date">Oct 2026 — Nov 2026</span>
+          <span class="tag">ME360 · Entry 02 · Individual</span>
+        </div>
+        <h1 class="project-hero-title">Mechanisms &amp; Motion Simulation</h1>
+        <p class="project-hero-subtitle">
+          Designing linkages that move a part exactly where it needs to go,
+          and checking them with multibody simulation in SolidWorks Motion.
+        </p>
+      </div>
+      <div style="position: relative; z-index: 1">
+        <!-- HERO: screenshot of the container door linkage in SolidWorks -->
+        <div class="photo-placeholder" style="margin-bottom: 0">
+          <span class="photo-icon">🖥</span>
+          <span>Container door linkage CAD</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-body">
+      <div class="project-main">
+        <div class="highlight-box">
+          <p>
+            Four-bar linkage analysis · Two-position linkage synthesis ·
+            SolidWorks Motion studies
+          </p>
+        </div>
+
+        <p class="project-section-title">What Is This Project About?</p>
+        <div class="project-text">
+          <p>
+            A linkage is a set of rigid bars connected by pins. Simple linkages
+            are everywhere: car hoods, folding chairs, windshield wipers and
+            excavator arms. Picking the lengths of the bars and where they pivot
+            decides exactly how the part they carry moves. This unit covered how
+            to analyze a linkage in software and how to design one from scratch
+            to move a part between two given positions.
+          </p>
+        </div>
+
+        <p class="project-section-title">Objectives</p>
+        <div class="project-text">
+          <ul>
+            <li>Build and simulate a four-bar linkage in SolidWorks Motion</li>
+            <li>Understand redundant constraints and why the motion solver removes them</li>
+            <li>Design a linkage that moves a door between two set positions</li>
+            <li>Show the result as a motion video</li>
+          </ul>
+        </div>
+
+        <p class="project-section-title">Part 1: Four-Bar Linkage in SolidWorks Motion</p>
+        <div class="project-text">
+          <p>
+            Starting from four parts (two bearing blocks, a crank, a coupler and
+            a rocker), I assembled a crank-rocker four-bar linkage with hinge
+            mates, checked that every link could only move in its own plane, and
+            ran a motion analysis. The solver reported 9 redundant constraints:
+            four hinge mates lock the same directions more than once, which
+            looks fine in CAD but gives the force solver more equations than
+            unknowns. Instead of letting the solver discard constraints on its
+            own, I changed one hinge to a concentric mate and replaced another
+            with a spherical joint, leaving a clean mechanism with exactly one
+            degree of freedom.
+          </p>
+          <p>
+            With a 20 rpm rotary motor on the crank, I traced the paths of
+            points along the coupler, then switched all parts to plain carbon
+            steel, added gravity, and plotted the motor torque and bearing
+            forces through each cycle.
+          </p>
+        </div>
+        <div class="todo-box">
+          <strong>Evan to add</strong>
+          Your results: maximum motor torque and the crank angle where it
+          happens, maximum vertical bearing force, minimum motor power at 600
+          rpm, and one sentence on why the torque goes negative.
+        </div>
+        <div class="media-grid">
+          <div class="photo-placeholder">
+            <span class="photo-icon">🖥</span><span>Four-bar assembly</span>
+          </div>
+          <div class="photo-placeholder">
+            <span class="photo-icon">🖥</span><span>Redundancy report</span>
+          </div>
+        </div>
+
+        <p class="project-section-title">Part 2: Shipping Container Door</p>
+        <div class="project-text">
+          <p>
+            The design challenge: a door on a standard ISO shipping container
+            has to move from closed against the end of the container to lying
+            flat on its roof. The linkage that moves it can only be anchored to
+            the side wall, and the door can never pass through the body of the
+            container on the way.
+          </p>
+          <p>
+            I started from the real dimensions of a standard container and used
+            two-position synthesis: given the start and end positions of the
+            door, find pivot points and link lengths that carry it between them.
+          </p>
+        </div>
+        <div class="todo-box">
+          <strong>Evan to write</strong>
+          Which container size you used, how you found your pivot points
+          (graphical construction, trial and error in CAD, etc.), and the final
+          link lengths.
+        </div>
+        <div class="media-grid">
+          <div class="photo-placeholder">
+            <span class="photo-icon">✏️</span><span>Synthesis sketch</span>
+          </div>
+          <div class="photo-placeholder">
+            <span class="photo-icon">🖥</span><span>Linkage CAD</span>
+          </div>
+        </div>
+        <!-- Replace with a YouTube embed or a short <video autoplay muted loop playsinline>.
+             Crop or blur the BUID in the corner before publishing. -->
+        <div class="photo-placeholder" style="aspect-ratio: 16/9">
+          <span class="photo-icon">🎬</span><span>Door motion video</span>
+        </div>
+
+        <p class="project-section-title">Evaluation &amp; Future Work</p>
+        <div class="todo-box">
+          <strong>Evan to write</strong>
+          Did the door clear the container through the whole motion? What
+          would a real door need that the simulation leaves out (actuator,
+          locking, weight)?
+        </div>
+      </div>
+
+      <div class="project-sidebar">
+        <p class="project-section-title">Details</p>
+        <div class="detail-list">
+          <div class="detail-item">
+            <strong>Timeline</strong>Oct 26 — Nov 6, 2026
+          </div>
+          <div class="detail-item"><strong>Type</strong>Individual</div>
+          <div class="detail-item">
+            <strong>Software</strong>SolidWorks + SolidWorks Motion
+          </div>
+          <div class="detail-item">
+            <strong>Methods</strong>Two-position synthesis, motion analysis
+          </div>
+        </div>
+
+        <p class="project-section-title">Skills Used</p>
+        <div class="sidebar-tags">
+          <span class="sidebar-tag">SolidWorks Motion</span>
+          <span class="sidebar-tag">Linkage Synthesis</span>
+          <span class="sidebar-tag">Kinematics</span>
+          <span class="sidebar-tag">Multibody Dynamics</span>
+          <span class="sidebar-tag">Assembly Mates</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="me360-motor-speed-control.html" class="next-project">
+      <div>
+        <p class="next-label">Next Entry</p>
+        <p class="next-title">Motor Speed Control Cart</p>
+      </div>
+      <span class="next-arrow">→</span>
+    </a>
+
+    <footer>
+      <p>© 2026 Evan Stratemeyer · Mechanical Engineering</p>
+      <p>Boston University · College of Engineering</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>
