@@ -161,11 +161,10 @@
             carriage that slides along the extrusion and clamps the belt.
           </p>
         </div>
-        <div class="todo-box">
-          <strong>Evan to check</strong>
-          Confirm these were your parts and add a sentence on the design
-          choices (how the carriage grips the rail, how belt tension is set,
-          what changed between versions).
+        <div class="project-text draft">
+          <p>
+            The carriage wraps around the extrusion and rides directly on its outer faces, so the rail doubles as the linear guide and no separate bearings were needed. The belt ends clamp into slots on top of the carriage. The motor and idler mounts bolt to the end of the extrusion with T-nuts, and the belt is tensioned by sliding the idler mount outward before tightening it down. <span class="blank">What changed between versions? (e.g. the motor mount v2)</span>
+          </p>
         </div>
         <div class="photo-placeholder">
           <span class="photo-icon">🖥</span><span>Onshape screenshot of the X-axis carriage with belt clamp</span>
@@ -272,12 +271,10 @@ G1 X140 Y140 Z0 E2
 T0
 G1 E0
 G1 X0 Y0</pre>
-        <div class="todo-box">
-          <strong>Evan to check</strong>
-          The extruder-output wiring is inferred from the G-code. Confirm it,
-          add a sentence on what each move does (which axis lifts the sleeve,
-          what <code>E</code> drives under <code>T0</code> vs <code>T1</code>),
-          and the firmware configuration and steps/mm you used.
+        <div class="project-text draft">
+          <p>
+            The XYZ moves position the carriage and delivery sleeve. Under <code>T0</code>, the <code>E</code> values drive the sweeper rotor, which pushes chips from the bottom of a storage sleeve into the delivery sleeve. Under <code>T1</code>, they drive the pinion that lifts the delivery sleeve and leaves the stack at the player's spot. The firmware ran at <span class="blank">__ steps/mm</span> on <span class="blank">config __</span>.
+          </p>
         </div>
         <figure class="media-figure">
           <img
@@ -295,11 +292,13 @@ G1 X0 Y0</pre>
         </div>
 
         <p class="project-section-title">Evaluation &amp; Future Work</p>
-        <div class="todo-box">
-          <strong>Evan to write</strong>
-          How well did it perform at the demo? Go through the grading points:
-          did it do its task, meet the size and 10-minute assembly limits, hold
-          together reliably? What would you change in a second version?
+        <div class="project-text draft">
+          <p>
+            On demo day the dealer <span class="blank">did / partly did</span> its job: it pulled chips from the storage sleeves and set stacks down at the player spots. It fit the backpack size limit and went together in <span class="blank">__ min</span>. The weakest point was <span class="blank">chip jams in the sweeper? belt slip? sleeve alignment?</span>.
+          </p>
+          <p>
+            In a second version I would <span class="blank">e.g. add limit switches for homing, a fourth storage sleeve, a stiffer Y gantry</span>, and swap the open-loop chip count for a sensor that confirms each chip actually moved.
+          </p>
         </div>
       </div>
 
