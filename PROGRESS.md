@@ -1,0 +1,67 @@
+# Overnight progress: portfolio revamp
+
+> Working notes for the overnight session. **Delete this file before merging to `main`.** The repo is public and GitHub Pages would serve it.
+
+## Goal
+Finish the portfolio overnight without touching `main` or the live site:
+- remaining project pages
+- the "More about me" page
+- Additional Projects
+- go-kart CADD photos
+- site sweep (links, images, alt text, captions, mobile)
+- testing at 4 widths in light and dark
+
+Evan reviews the preview and this branch in the morning.
+
+## Branch
+`overnight-drafts`, created from `main` at `3f03887`.
+- `e65f6e5` was pushed to `origin/overnight-drafts` earlier in the night, when the first instructions allowed pushing this branch.
+- **Later instruction: don't push or merge anything else.** Every commit after `e65f6e5` is local only.
+
+## Where things live
+- **Master draft** (source of truth): `~/Desktop/portfolio-site-draft/index.html` + `img/`. It matches the preview https://claude.ai/artifact/Qkq9UViubfqfqxVLTrm63N.
+- **Production `index.html`** (this repo) is generated:
+  `python3 tools/build_prod.py ~/Desktop/portfolio-site-draft/index.html index.html` (default `--hold about-me,co2-car`)
+- **Morning report:** `~/Desktop/portfolio-site-draft/overnight-report.md`. It was also sent to Evan.
+
+## Checklist
+- [x] DBF, tap holder, Rubik's cube and CO₂ car pages built in the master draft
+- [x] More about me restored (Vermont roots, Teaching & Mentoring); "Read more about me" wired in the preview
+- [x] Additional Projects finished (balloon photos, CO₂ link, ME360 hidden via `ME360_LIVE=false`)
+- [x] Go-kart CADD photos (steering wheel trio, seat test-fit, rolling chassis)
+- [x] Image sweep: every site image is under 500 KB (`gk-finished.jpg` recompressed)
+- [x] `tools/build_prod.py` written; production build verified
+- [x] 88-check responsive and dark-mode test on the preview and the production build: 0 issues
+- [x] Preview artifact republished
+- [x] Branch commit `e65f6e5` (pushed earlier)
+- [x] Morning report written and sent
+- [x] PROGRESS.md created (this file)
+- [ ] Commit the site test script to `tools/` so the checks can be re-run in the morning
+- [ ] Look over dark-mode screenshots of the new pages by eye and fix anything that reads badly
+- [ ] Try to shrink the three videos over 500 KB (`fpv-gyro.mp4` 1.7 MB, `pk-motion-2.mp4`, `pk-motion-1.mp4`) without breaking Safari playback
+- [ ] Final pass: update the morning report with the local-only commits; make sure the branch build still equals a fresh build of the master draft
+
+## Done
+See the checked items. Branch `index.html` = a fresh build of the master draft, verified with `cmp`.
+
+## In progress
+Nothing half-done.
+
+## Decisions
+- **Branch:** reused `overnight-drafts` instead of creating a new `overnight-*` branch. It already holds tonight's work, the original task named it, and it fits the naming pattern.
+- **Master draft stays outside the repo** (Desktop + artifact). In the public repo, the draft-only text would be visible on GitHub.
+- **Held from production by default:** `about-me` and `co2-car` (mostly drafts and placeholders). DBF, tap holder, Rubik's and Additional are included. Evan decides in the morning.
+- **Production drops a section whose only text is a draft**, so no heading appears with images and no text. No section on today's live pages is affected (checked).
+- **Images:** 16 images differed from the repo only in their C2PA content-credential header (the pixels are identical). The repo's versions were kept.
+- **Removed the claim "3D printed in one piece"** from the CO₂ car text; no source confirms it.
+
+## Gotchas
+- `* text=auto` in `.gitattributes`; JPEGs are still detected as binary. No issue seen.
+- No Homebrew ffmpeg on this Mac. Playwright ships a minimal ffmpeg at `~/Library/Caches/ms-playwright/ffmpeg-1013/ffmpeg-mac`, which may only encode VP8/WebM.
+- Don't run a disk-wide `find /`: it set off a macOS permission pop-up earlier.
+- Playwright: there's no global install. Use `playwright-core` from a scratch folder with the cached Chromium at `~/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`.
+
+## Resuming after a pause
+1. Run `git branch --show-current`. It must say `overnight-drafts`.
+2. Read this file, then run `git log --oneline -10`.
+3. Pick up from the first unchecked item.
