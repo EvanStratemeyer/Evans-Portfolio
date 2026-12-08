@@ -24,7 +24,8 @@
   --s1:.5rem;--s2:1rem;--s3:1.5rem;--s4:2rem;--s5:3rem;--s6:4rem;--s7:6rem;--r:3px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--navh,72px)}
+section[id]{scroll-margin-top:calc(1rem - var(--s6))}
 body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
 a{color:inherit}
@@ -246,7 +247,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 .fig2 .fi{min-height:0}
 .frow.tall{max-width:560px}
 .phx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;padding:1rem;border:1px dashed var(--rule-2);margin:10px;font-family:var(--mono);font-size:.8rem;color:var(--ink-2);background:repeating-linear-gradient(135deg,transparent 0 10px,var(--grid) 10px 11px)}
-@media(max-width:520px){.frow{grid-template-columns:1fr}}
+@media(max-width:520px){.frow{grid-template-columns:1fr}.frow.quad{grid-template-columns:repeat(2,minmax(0,1fr))}.frow.quad figcaption{padding:.5rem .7rem;font-size:.66rem}}
 .dgm{width:100%;height:auto;display:block;padding:10px;background:var(--card)}
 .dgm .bx rect{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
 .dgm text{text-anchor:middle;font-family:var(--mono);fill:var(--ink)}
@@ -260,6 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 pre.code{font-family:var(--mono);font-size:.8rem;line-height:1.7;background:var(--card);border:1px solid var(--rule-2);border-left:2px solid var(--blue);padding:var(--s2) var(--s3);margin:var(--s3) 0;overflow-x:auto;color:var(--ink)}
 pre.code .lbl{display:block;margin-bottom:.4rem}
 .pmain p.dp{background:light-dark(rgba(255,196,0,.16),rgba(255,196,0,.09));border-left:2px dashed light-dark(#b07f00,#e0b84a);padding:.7rem 1rem;max-width:none}
+mark.blank{background:light-dark(rgba(255,196,0,.45),rgba(255,196,0,.3));color:inherit;padding:0 .35em;border-radius:2px;font-family:var(--mono)}
 .dp-tag{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:light-dark(#8a6400,#e0b84a);margin-bottom:.3rem}
 .draft i{display:inline-block;background:rgba(255,196,0,.35);border-left:2px dashed #e0b84a;padding:0 .4rem;font-style:normal}
 .ph-txt .lede.dl{background:light-dark(rgba(255,196,0,.16),rgba(255,196,0,.09));border-left:2px dashed light-dark(#b07f00,#e0b84a);padding:.6rem .9rem}
@@ -408,6 +410,7 @@ pre.code .lbl{display:block;margin-bottom:.4rem}
 <footer><div class="wrap lbl"><span>© 2026 Evan Stratemeyer · Mechanical Engineering</span><span>Boston University · College of Engineering</span></div></footer>
 
 <script>
+{const n=document.querySelector("nav"),f=()=>document.documentElement.style.setProperty("--navh",n.offsetHeight+"px");f();addEventListener("resize",f)}
 {
 const P=[
  {id:"go-kart",t:"Gas-Powered Go-Kart",d:"Sep 2023 – Apr 2024",tag:"Design lead",img:"card-go-kart.jpg",x:"Modeled the frame, steering, and drivetrain in Onshape, sourced parts from 5+ suppliers, and MIG-welded the frame on a two-person team.",s:[["Top speed","30 mph"],["Weight","< 150 lb"],["Budget","$1,000"]]},
@@ -417,7 +420,8 @@ const P=[
  {id:"design-build-fly",t:"AIAA Design/Build/Fly",d:"Sep 2024 – Apr 2025",tag:"AIAA",img:"card-dbf.jpg",x:"Designed the battery housing and the latch mount that couples an autonomous drone to the main aircraft, and assembled 3D-printed wings on carbon-fiber spars with servo-driven flaps.",s:[["Role","Structures"],["CAD","Onshape"],["Spars","Carbon fiber"]]},
  {id:"tap-holder",t:"Precision-Machined Tap Holder",d:"Jan – Apr 2025",tag:"Machining",img:"card-tap-holder.jpg",x:"Machined a mill-mounted steel tap holder from raw stock on the band saw, manual mill, lathe, and drill press, holding every critical dimension to ±0.001″.",s:[["Tolerance","±0.001″"],["Ops","Mill · Lathe · Tap"],["Material","Steel"]]},
  {id:"rubiks-cube",t:"Rubik's Cube CAD Study",d:"Sep 2022 – Apr 2023",tag:"Personal",img:"card-rubiks.jpg",x:"Modeled a working Rubik's cube in Onshape and dialed in tolerances over several 3D-printed prototypes until it turned smoothly.",s:[["CAD","Onshape"],["Process","FDM"],["Focus","Tolerancing"]]},
- {id:"additional",t:"Additional Projects",d:"Various",tag:"Mixed",img:"card-additional.jpg",x:"A MATLAB truss analysis program, a balloon-powered car, a marble run, and a laser-cut board game, spanning structural computation, propulsion, and fabrication.",s:[["Count","4"],["Code","MATLAB"],["Fab","Laser · FDM"]]}
+ {id:"additional",t:"Additional Projects",d:"Various",tag:"Mixed",img:"card-additional.jpg",x:"A MATLAB truss analysis program, a balloon-powered car, a marble run, and a laser-cut board game, spanning structural computation, propulsion, and fabrication.",s:[["Count","4"],["Code","MATLAB"],["Fab","Laser · FDM"]]},
+ {id:"co2-car",t:"CO₂ Race Car",d:"Apr – Jun 2022",tag:"Team of 2",hide:1,back:["additional","← Additional projects"],x:"",s:[]}
 ];
 const E=[
  ["Sep 2023 – May 2024","Senior CAD Instructor","High School Engineering Program","Co-led a team of 8 seniors across 5 classes, preparing curriculum and supporting projects. Managed 3+ 3D printers and ran competitive events including a CO₂ car race and a design-build challenge."],
@@ -425,6 +429,9 @@ const E=[
  ["Jun 2020 – Present","Tennis & Golf Coach","The Quechee Club","Coach junior golf and tennis programs, managing 10+ private lesson clients per summer through word-of-mouth referrals."],
  ["Jul 2022 – Aug 2023","Leader in Training","Vermont Institute of Natural Science","Volunteered 120+ hours over two summers running lessons and managing camp groups during live wildlife demonstrations."]
 ];
+/* DRAFT: true in the preview (shows "~" draft text in yellow); tools/build_prod.py sets it to false.
+   ME360_LIVE: flip to true once PR 1 (me360-portfolio) is merged. */
+const DRAFT=false,ME360_LIVE=false;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const D={"fpv-drone":{
@@ -439,10 +446,10 @@ const D={"fpv-drone":{
     {r:"9/16",i:[{vid:"fpv-gyro.mp4",cap:"Gyro check in Betaflight: the model follows the frame."},{ph:"Flight footage: the drone in the air, or a goggle-view frame"}]}]],
   ["Propeller design study",["As part of a class project on the physics of drones, I modeled and compared propeller designs in Onshape, looking specifically at toroidal propeller geometry, which reduces tip vortices and noise compared to conventional blades.","I modeled a 3-blade toroidal propeller and used the renders to study its blade geometry and airfoil shape from different angles."],
    [{r:"1/1",i:[["fpv-prop-iso.jpg","Three-blade toroidal propeller (about 154 mm), isometric view."],["fpv-prop-top.jpg","Top view: each blade loops back into the next."]]}]],
-  ["Micro-drone program",["Separately from the personal build, I co-led the high school drone club and was responsible for getting new members up and flying. I designed templates for three different micro-drone setups (frame, parts list, and wiring) so beginners didn't have to figure out compatibility from scratch.","The CAD side of this involved modeling the micro-drone frames and component layouts. Most new members were flying within a few sessions using the templates.","The frame design kept evolving. The first was a plain X-plate. Design 2 split it into a 76 mm X-plate on the bottom and a 94 mm ducted-ring plate on top. Drone 3 grew the top plate to 99 mm while thinning it to 3 mm, turned the bottom into a round ring on standoffs, and went through three battery-holder versions.","The latest, the STEAM TEAM frame, is a one-piece 80 × 80 mm frame with full prop cages above and below and a battery tray in the center. I thickened it once for stiffness and it still comes in around 9 g."],
+  ["Micro-drone program",["Separately from the personal build, I co-led the high school drone club and was responsible for getting new members up and flying. I designed templates for three different micro-drone setups (frame, parts list, and wiring) so beginners didn't have to figure out compatibility from scratch.","The CAD side of this involved modeling the micro-drone frames and component layouts. Most new members were flying within a few sessions using the templates.","The frame design went through four versions. The first was a plain X-plate, just enough to learn how motors and a flight controller mount.","My first real design was the STEAM TEAM frame: one piece with full cages above and below every prop and a battery tray in the center. Then I realized it was overengineered for what we needed. These frames were meant to be a starting point for students who were new to CAD and 3D printing, and this one was too complicated to print and took too long to make.","So I went back to something simpler. The next design split the frame into two levels: a 76 mm X-plate on the bottom carrying the motors and electronics, and a 94 mm ring plate on top to guard the props. It was easier to understand and print, but it ended up too bulky, too slow to print, and too heavy for the tiny motors.","The third design kept the two-level idea and went after weight. I grew the top ring plate to 99 mm while thinning it to 3 mm, turned the bottom into an open round ring on standoffs, and went through three versions of the battery holder. The lesson that stuck with me was that the best design is the one that fits who will build it and what it has to lift, not the one with the most features."],
    [{r:"3/4",i:[["fpv-micro-1.jpg","Micro-drone template build with ducted guards."],["fpv-micro-2.jpg","3D-printed micro frame with flight controller installed."]]},
-    {r:"3/2",i:[["dr-evolution.jpg","Micro-drone frame evolution in Onshape, from the first X-plate to the STEAM TEAM frame."]]},
-    {r:"16/10",i:[{ph:"Club members building or racing their micro-drones"},["fpv-cad-micro.jpg","STEAM TEAM frame: one-piece, caged props, center battery tray."]]}]]],
+    {r:"3/2",i:[["dr-evolution.jpg","Micro-drone frame evolution in Onshape: X-plate, the STEAM TEAM frame, then the two-level design and its lighter version."]]},
+    {r:"16/10",i:[{ph:"Club members building or racing their micro-drones"},["fpv-cad-micro.jpg","STEAM TEAM frame: one piece, caged props, center battery tray. Too much to print for a beginner build."]]}]]],
  spec:[["Timeline","Nov 2022 – 2024"],["Personal build","5-inch FPV racer"],["Firmware","Betaflight"],["Soldering","Self-taught"],["Club role","Co-leader"],["Templates","3+"],["CAD","Onshape · SolidWorks"]],
  tags:["FPV systems","Soldering","Electronics","Onshape","SolidWorks","Drone design","Parts research","Leadership","Teaching"],
  next:"robotic-arm"},
@@ -501,19 +508,22 @@ const D={"fpv-drone":{
  lede:"Designed and built a gas-powered go-kart to a 30 mph top speed and a sub-150 lb weight target, on a budget under $1,000.",
  hero:["kart-hero.jpg","Evan with the finished go-kart at a project showcase"],
  kpi:[["30 mph","Top speed"],["< 150 lb","Weight target"],["< $1,000","Budget"],["212 cc","Engine"]],
- sec:[["Overview",["I spent most of my junior year of high school designing and building a go-kart with a friend. The goal was simple: hit 30 mph, keep it under 150 lb, and spend less than $1,000. As design lead I handled all the CAD and research; we built the frame together."]],
+ sec:[["Overview",["I spent most of my junior year of high school designing and building a go-kart with a friend. The goal was simple: hit 30 mph, keep it under 150 lb, and spend less than $1,000. As design lead I handled all the CAD and research; we built the frame together.","The brief started as \"design a go-kart frame specified for my body dimensions.\" Halfway through the year it became \"design and build a functional go-kart.\""]],
   ["Design and modeling",["It started on paper: rough sketches of the frame, seat, and side panels with the key dimensions worked out by hand.","Before ordering anything or cutting metal, I modeled the whole kart in Onshape, with the frame, steering, and drive system in one assembly, building it up one subsystem at a time. Having it all in CAD let me catch clearance problems early and build a cut list directly from the model."],
-   [{r:"4/5",i:[["gk-sketch.jpg","First hand sketches of the frame, seat, and panels."],["gk-cad-ergo.jpg","Early Onshape assembly with a seat model to check the driving position."]]}]],
-  ["Frame evolution",["The frame went through seven versions in Onshape before any steel was cut. Draft 1 was a flat 25 × 63 in ladder of 1 in square tube. Draft 2 added a raised seat box, and Draft 3 doubled up the lower rails with vertical posts and blocked out the engine at the rear.","Draft 4 added floor cross-members, a seat-back hoop, and a dropped front bumper. Draft 5 triangulated the sides with long diagonal rails running from the bumper to the top of the hoop, and Draft 6 added the rear axle bearing tubes and engine mount and widened the frame to 30 × 76 in.","For the final frame I added triangulated braces behind the seat hoop, shortened it to 71 in, and widened it to 42 in for a wider, more stable track. The full assembly then added the spindles, kingpin brackets, tie rods, seat, wheels, and drive."],
+   [{r:"4/5",i:[["gk-sketch.jpg","First hand sketches of the frame, seat, and panels."],["gk-cad-ergo.jpg","Early Onshape assembly with a seat model to check the driving position."]]},
+    {r:"4/5",i:[["gk-seat-sketch.jpg","Seat side-view sketches with the key dimensions."],["gk-seat-cad.jpg","The seat modeled in Onshape, sized around my own measurements."]]}]],
+  ["Frame evolution",["The frame went through seven versions in Onshape before any steel was cut. Draft 1 was a flat 25 × 63 in ladder of 1 in square tube. Draft 2 added a raised seat box, and Draft 3 doubled up the lower rails with vertical posts and blocked out the engine at the rear.","Draft 4 was about safety: higher side bracing, a back rest, floor cross-members, and a dropped front bumper. For Draft 5 the lesson was that triangles are strong, so long diagonal rails now run from the bumper to the top of the hoop, with a post for the steering column and a higher seat, and Draft 6 added the rear axle bearing tubes and engine mount and widened the frame to 30 × 76 in.","For the final frame I added triangulated braces behind the seat hoop, shortened it to 71 in, and widened it to 42 in for a wider, more stable track. The full assembly then added the spindles, kingpin brackets, tie rods, seat, wheels, and drive."],
    [{r:"2/1",i:[["gk-evolution.jpg","Frame evolution in Onshape, Draft 1 through the final assembly."]]}]],
   ["Steering and powertrain",["For the powertrain I specified a 212 cc (6.5 hp) engine driving through a centrifugal clutch and a chain final drive, with a band brake for stopping. I also brought the frame into SolidWorks to run structural simulations and check the steering geometry, and spent a lot of time on the Ackermann angle so the kart would turn properly at low speed."],
    [{r:"1/1",i:[["gk-cad-plan.jpg","Top view of the full assembly: steering linkage up front, axle and drive at the rear."],["gk-cad-steering.jpg","Left steering knuckle: spindle, kingpin bracket, and tie-rod arm."]]},
-    {r:"4/3",i:[["gk-render-front.jpg","Final assembly, front three-quarter view."],["gk-render-rear.jpg","Final assembly, rear view with engine block."]]}]],
+    {r:"4/3",i:[["gk-render-front.jpg","Final assembly, front three-quarter view."],["gk-render-rear.jpg","Final assembly, rear view with engine block."]]},
+    {r:"1/1",i:[["gk-wheel-sketch.jpg","Steering wheel, step 1: hand sketch at 1:4 scale, 10 in across."],["gk-wheel-cad.jpg","Step 2: the wheel modeled in Onshape."],["gk-wheel-ply.jpg","Step 3: cut from plywood."]]}]],
   ["Sourcing and budget",["Sourcing parts from 5+ vendors while staying under $1,000 meant a lot of trade-offs between cost and quality. I kept a spreadsheet tracking every part, price, lead time, and status, and when something was backordered or too expensive I had to find an alternative fast.","Every frame member came off a dimensioned cut list generated from the model, so the raw steel tube could be cut to length with no guesswork."],
    [{r:"3/4",i:[["gk-drawing.jpg","Frame cut-list drawing exported from Onshape."],["gk-stock.jpg","Raw square steel tube on the way to the shop."]]}]],
-  ["Build and testing",["I learned MIG welding to build the frame, practicing on scrap steel until the welds looked right. After cutting every member to length, we laid the frame out flat and tack-welded it to check alignment before running full welds on every joint.","With the frame done we added the seat, steering column and tie rods, then mounted the engine. Once everything was assembled, we got it up to 30 mph."],
+  ["Build and testing",["I learned MIG welding to build the frame, practicing on scrap steel until the welds looked right. After cutting every member to length, we laid the frame out flat and tack-welded it to check alignment before running full welds on every joint.","Not everything went to plan. Our engineering teacher was out for part of the year, so no metal could be cut, and the shop ran out of MIG welding gas. I used that time to finish the engineering drawings and order the most important parts first, so I could measure the real parts before committing to the rest of the design.","With the frame done we added the seat, steering column and tie rods, then mounted the engine. Once everything was assembled, we got it up to 30 mph."],
    [{r:"3/4",i:[["gk-grinding.jpg","Cutting and prepping frame members."],["gk-weld-test.jpg","MIG practice welds on scrap steel."]]},
     {r:"3/4",i:[["gk-layout.jpg","Base frame laid out and tacked for alignment."],["gk-frame.jpg","Fully welded frame with seat back and roll hoop."]]},
+    {r:"3/4",i:[["gk-seat-fit.jpg","Plywood seat test-fit on the frame, before cuts."],["gk-rolling.jpg","Rolling chassis: engine, axles, and wheels mounted."],["gk-nearly-done.jpg","Steering and seat in, almost ready to drive."]]},
     {r:"4/3",i:[["gk-finished.jpg","Finished kart with the 212 cc engine mounted."],{ph:"Action shot of the kart running at speed"}]}]]],
  spec:[["Timeline","Sep 2023 – Apr 2024"],["Role","Design lead"],["Team","2"],["Engine","212 cc · 6.5 hp"],["Drive","Clutch + chain"],["Brake","Band"],["Top speed","30 mph"],["Weight","< 150 lb"],["Budget","< $1,000"],["Suppliers","5+"],["CAD","Onshape · SolidWorks"]],
  tags:["Onshape","Frame design","Steering geometry","Drive systems","Sourcing","Budgeting","MIG welding","Fabrication"],
@@ -529,7 +539,7 @@ const card=(p,i)=>`
    <span class="cta">${D[p.id]?"Open →":"Page coming soon"}</span>
   </div>${D[p.id]?"</a>":"</div>"}`;
 document.getElementById("cards").innerHTML=P.slice(0,4).map((p,i)=>card(p,i)).join("");
-document.getElementById("cards2").innerHTML=P.slice(4).map((p,i)=>card(p,i+4)).join("");
+document.getElementById("cards2").innerHTML=P.slice(4).filter(p=>!p.hide).map((p,i)=>card(p,i+4)).join("");
 document.getElementById("tl").innerHTML=E.map(e=>`
  <div class="tl-row"><div class="tl-date">${esc(e[0])}</div>
   <div><p class="tl-role">${esc(e[1])}</p><p class="tl-org">${esc(e[2])}</p><p class="tl-desc">${esc(e[3])}</p></div></div>`).join("");
@@ -566,7 +576,8 @@ function filt(c){let n=0;document.querySelectorAll(".part").forEach(p=>{const on
  flt.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));ct.textContent=`${n} of ${IN.length} items shown`}
 flt.addEventListener("click",e=>{const b=e.target.closest("button");if(b)filt(b.dataset.c)});filt("All");
 
-const row=(k,v)=>`<div class="row"><span class="k">${esc(k)}</span><span class="dots"></span><span class="v">${esc(v)}</span></div>`;
+const blank=t=>esc(t).replace(/_{2,}/g,'<mark class="blank" title="Fill in">$&</mark>');
+const row=(k,v)=>`<div class="row"><span class="k">${esc(k)}</span><span class="dots"></span><span class="v">${blank(v)}</span></div>`;
 const pv=document.getElementById("pv");
 let fn=0;
 const fig=(f,r)=>{fn++;const n=`FIG ${String(fn).padStart(2,"0")}`;
@@ -578,13 +589,13 @@ function show(){fn=0;
  const id=location.hash.slice(1),d=D[id];
  if(!d){const was=document.body.classList.contains("proj");document.body.classList.remove("proj");const el=id&&document.getElementById(id);if(el){if(was)el.scrollIntoView()}else if(was)scrollTo(0,0);return}
  const i=P.findIndex(p=>p.id===id),p=P[i]||{id,t:d.short||"",d:""},nx=d.page?{id:"projects",t:"See the engineering work"}:(P.find(q=>q.id===d.next&&D[q.id])||P.slice(i+1).concat(P).find(q=>D[q.id]&&q.id!==id)||p);
- pv.innerHTML=`<a class="back" href="${d.page?"#about":"#projects"}">${d.page?"← Back to home":"← All projects"}</a>
+ pv.innerHTML=`<a class="back" href="${d.page?"#about":p.back?"#"+p.back[0]:"#projects"}">${d.page?"← Back to home":p.back?p.back[1]:"← All projects"}</a>
  <div class="ph-hero"><div class="ph-txt"><div class="lbl kicker">${d.page?esc(d.kicker):`P-${String(i+1).padStart(2,"0")} · ${esc(p.d)} · ${esc(d.kicker)}`}</div>
-  <h1>${d.title}</h1><p class="lede ${d.lede.startsWith("~")?"dl":""}" style="margin:0">${esc(d.lede.replace(/^~/,""))}</p></div>
-  <div class="ph-img">${d.hero.ph?`<div class="phx"><span class="lbl">Photo needed</span><span>${esc(d.hero.ph)}</span></div>`:`<img src="assets/images/site/${d.hero[0]}" alt="${esc(d.hero[1])}">`}</div>
+  <h1>${d.title}</h1>${DRAFT||!d.lede.startsWith("~")?`<p class="lede ${d.lede.startsWith("~")?"dl":""}" style="margin:0">${esc(d.lede.replace(/^~/,""))}</p>`:""}</div>
+  <div class="ph-img">${d.hero.ph?`<div class="phx"><span class="lbl">Photo needed</span><span>${esc(d.hero.ph)}</span></div>`:`<img src="assets/images/site/${d.hero[0]}" alt="${esc(d.hero[1])}"${d.hero[2]?` style="object-position:${d.hero[2]}"`:""}>`}</div>
   <div class="kpis">${d.kpi.map(k=>`<div><b>${esc(k[0])}</b><span class="lbl">${esc(k[1])}</span></div>`).join("")}</div></div>
  <div class="pbody"><div class="pmain">
-  ${d.sec.filter(s=>s[1].some(t=>!t.startsWith("~"))||(s[2]||[]).length).filter(s=>!s[1].some(t=>t.startsWith("@@projects/me360"))).map((s,j)=>`<h2><span class="num">${String(j+1).padStart(2,"0")}</span>${esc(s[0])}</h2>${s[1].map(t=>t.startsWith("@@")?(([u,l])=>`<p><a class="xlink" href="${esc(u)}">${esc(l)} →</a></p>`)(t.slice(2).split("|")):t.startsWith("```")?`<pre class="code"><span class="lbl">G-code · dealing program</span>${esc(t.slice(3))}</pre>`:t.startsWith("~")?"":`<p>${esc(t)}</p>`).join("")}${(s[2]||[]).map(rw=>`<div class="frow${rw.r==="9/16"?" tall":""}" style="--n:${rw.i.length}">${rw.i.map(f=>fig(f,rw.r)).join("")}</div>`).join("")}`).join("")}
+  ${d.sec.filter(s=>!(s[3]&&s[3].needs)||D[s[3].needs]).filter(s=>DRAFT||!s[1].length||s[1].some(t=>!t.startsWith("~")&&!t.startsWith("@@"))).filter(s=>ME360_LIVE||!s[1].some(t=>t.startsWith("@@projects/me360"))).map((s,j)=>`<h2><span class="num">${String(j+1).padStart(2,"0")}</span>${esc(s[0])}</h2>${s[1].map(t=>t.startsWith("@@")?(([u,l])=>u.startsWith("#")&&!D[u.slice(1)]?"":`<p><a class="xlink" href="${esc(u)}">${esc(l)} →</a></p>`)(t.slice(2).split("|")):t.startsWith("```")?`<pre class="code"><span class="lbl">G-code · dealing program</span>${esc(t.slice(3))}</pre>`:t.startsWith("~")?(DRAFT?`<p class="dp"><span class="dp-tag">Draft · rewrite in your words</span>${blank(t.slice(1))}</p>`:""):`<p>${esc(t)}</p>`).join("")}${(s[2]||[]).map(rw=>`<div class="frow${rw.r==="9/16"?" tall":""}${rw.i.length===4?" quad":""}" style="--n:${rw.i.length}">${rw.i.map(f=>fig(f,rw.r)).join("")}</div>`).join("")}`).join("")}
  </div><aside class="side">
   <div class="box"><div class="spec-head"><span>${d.specT||"Specification"}</span><span>${esc(d.specR||p.t.split(" ").pop())}</span></div>${d.spec.map(r=>row(r[0],r[1])).join("")}</div>
   <div class="box"><div class="spec-head"><span>${d.tagsT||"Skills used"}</span><span>${d.tags.length}</span></div><div class="tags">${d.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>
