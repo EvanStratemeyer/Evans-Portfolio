@@ -1253,3 +1253,29 @@ footer p {
   font-family: var(--mono);
   font-size: 0.85em;
 }
+
+/* Text Claude drafted for Evan to rewrite in his own words.
+   Remove the "draft" class once rewritten. */
+.draft {
+  position: relative;
+  border-left: 3px solid rgba(var(--amber-rgb), 0.7);
+  background: rgba(var(--amber-rgb), 0.06);
+  padding: 2rem 1.25rem 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.draft::before {
+  content: "Draft · rewrite in your own words";
+  position: absolute;
+  top: 0.6rem;
+  left: 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(var(--amber-rgb), 1);
+}
+.blank {
+  font-family: var(--mono);
+  background: rgba(var(--amber-rgb), 0.18);
+  padding: 0 0.3em;
+}
