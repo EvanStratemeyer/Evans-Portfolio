@@ -72,6 +72,10 @@ h1{font-size:clamp(3rem,7.5vw,5.6rem);font-weight:600;letter-spacing:-.035em;lin
 .sheet-meta dt{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
 .sheet-meta dd{font-family:var(--mono);font-size:.8rem}
 
+/* name always fits its column */
+.hero-main,.ph-txt{container-type:inline-size}
+.hero-main h1{font-size:clamp(2.2rem,calc(100cqi / 5.9),5.6rem)}
+.ph-txt h1{font-size:clamp(2rem,calc(100cqi / 6.4),4rem)}
 /* sections */
 section{padding:var(--s6) 0}
 .sec-head{display:flex;align-items:baseline;gap:var(--s2);padding-bottom:var(--s2);border-bottom:1px solid var(--rule-2);margin-bottom:var(--s4);flex-wrap:wrap}
