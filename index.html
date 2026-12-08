@@ -108,6 +108,7 @@ h2{font-size:1.5rem;font-weight:600;letter-spacing:-.015em}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:var(--s3)}
 .card{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--r);text-decoration:none;display:flex;flex-direction:column;position:relative;transition:border-color .18s,transform .18s}
 .card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card.soon{cursor:default}.card.soon .cta{color:var(--ink-3)}
 .card::before,.card::after{content:"";position:absolute;width:10px;height:10px;border-color:var(--accent);opacity:0;transition:opacity .18s;z-index:2}
 .card::before{top:-1px;left:-1px;border-top:2px solid;border-left:2px solid}
 .card::after{bottom:-1px;right:-1px;border-bottom:2px solid;border-right:2px solid}
@@ -503,7 +504,7 @@ const D={"fpv-drone":{
  tags:["Onshape","Frame design","Steering geometry","Drive systems","Sourcing","Budgeting","MIG welding","Fabrication"],
  next:"fpv-drone"}};
 const card=(p,i)=>`
- <a class="card" href="#${p.id}" aria-label="${esc(p.t)}">
+ ${D[p.id]?`<a class="card" href="#${p.id}" aria-label="${esc(p.t)}">`:`<div class="card soon" aria-label="${esc(p.t)}, page coming soon">`}
   <div class="img"><span class="idx">P-${String(i+1).padStart(2,"0")}</span>
    ${p.img?`<img src="assets/images/site/${p.img}" alt="${esc(p.t)}" loading="lazy">`:`<span class="ph">Photo needed</span>`}</div>
   <div class="body">
@@ -511,7 +512,7 @@ const card=(p,i)=>`
    <h3>${esc(p.t)}</h3><p class="desc">${esc(p.x)}</p>
    <div class="specs">${p.s.map(r=>`<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join("")}</div>
    <span class="cta">${D[p.id]?"Open →":"Page coming soon"}</span>
-  </div></a>`;
+  </div>${D[p.id]?"</a>":"</div>"}`;
 document.getElementById("cards").innerHTML=P.slice(0,4).map((p,i)=>card(p,i)).join("");
 document.getElementById("cards2").innerHTML=P.slice(4).map((p,i)=>card(p,i+4)).join("");
 document.getElementById("tl").innerHTML=E.map(e=>`
