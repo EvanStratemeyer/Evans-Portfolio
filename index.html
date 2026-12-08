@@ -210,6 +210,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 .flt button[data-c=Impact]{--g:light-dark(#18794e,#5cd29a)}.flt button[data-c=Outside]{--g:light-dark(#0b6fa4,#6cc4f0)}
 .flt button[data-c]:not([data-c=All]){border-color:color-mix(in srgb,var(--g) 55%,transparent);color:var(--g)}
 .flt button[data-c]:not([data-c=All])[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--card)}
+.part.more{grid-column:span 3;flex-direction:row;align-items:center;gap:var(--s2)}
+.part.more .part-top{flex-direction:column;align-items:flex-start;gap:.2rem;order:3;margin-left:auto}
+@media(max-width:1000px){.part.more{grid-column:span 3}}
+@media(max-width:520px){.part.more{grid-column:span 1;flex-direction:column;align-items:stretch}.part.more .part-top{flex-direction:row;order:0;margin:0}}
 .bom-foot{padding:.6rem var(--s3);border-top:1px solid var(--rule);font-family:var(--mono);font-size:.68rem;color:var(--ink-3);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.part{transition:none}}
 
@@ -540,10 +544,15 @@ const IC={
  teach:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M7 20l3-4M17 20l-3-4M7 9h6M7 12h4"/>',
  learn:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
  trans:'<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 20l-1.5-3M16 20l1.5-3"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/>',
+ assist:'<circle cx="9" cy="4.5" r="1.6"/><path d="M9 7v6h6l2 5"/><path d="M9 10h5"/><path d="M6.5 11.5A5 5 0 1 0 14 18"/>',
+ travel:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
+ mecha:'<rect x="8" y="8" width="8" height="8" rx="1"/><path d="M10 8V5M14 8V5M10 19v-3M14 19v-3M8 10H5M8 14H5M19 10h-3M19 14h-3"/><circle cx="12" cy="12" r="1.6"/>',
+ energy:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ wood:'<path d="M16 8 3 11.5V15h13"/><path d="M3 15l1 1.3 1-1.3 1 1.3 1-1.3 1 1.3 1-1.3 1 1.3 1-1.3 1 1.3 1-1.3 1 1.3 1-1.3"/><path d="M16 6.5h3.5a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-1.5 1.5H16z"/><rect x="17.6" y="9" width="1.8" height="5" rx=".9"/>',
  more:'<path d="M12 5v14M5 12h14"/>'};
-const IN=[["AI","Frontier","ai"],["Robotics","Build","robot"],["Prosthetics","Impact","pros"],["Skiing","Outside","ski"],["Aerospace","Frontier","aero"],["3D design","Build","cad"],["Teaching","Impact","teach"],["Golf","Outside","golf"],["Machine learning","Frontier","ml"],["Manufacturing","Build","mfg"],["Sustainability","Impact","sus"],["Hiking","Outside","hike"],["Transportation","Frontier","trans"],["Mechanical systems","Build","mech"],["Learning","Impact","learn"],["Tennis","Outside","tennis"],["Nuclear","Frontier","nuc"]];
+const IN=[["Robotics","Build","robot"],["Nuclear","Frontier","nuc"],["Travel","Outside","travel"],["Sustainability","Impact","sus"],["Manufacturing","Build","mfg"],["Transportation","Frontier","trans"],["Tennis","Outside","tennis"],["Assistive tech","Impact","assist"],["3D design","Build","cad"],["Machine learning","Frontier","ml"],["Golf","Outside","golf"],["Teaching & Mentoring","Impact","teach"],["Mechanical systems","Build","mech"],["AI","Frontier","ai"],["Skiing","Outside","ski"],["Prosthetics","Impact","pros"],["Woodworking","Build","wood"],["Energy","Frontier","energy"],["Aerospace","Frontier","aero"],["Hiking","Outside","hike"],["Mechatronics","Build","mecha"]];
 const CATS=["All","Build","Frontier","Impact","Outside"];
-document.getElementById("parts").innerHTML=IN.map((x,i)=>`<div class="part" data-c="${x[1]}"><div class="part-top"><span>ITEM ${String(i+1).padStart(2,"0")}</span><span>QTY 1</span></div><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x[2]]}</svg><div class="part-name">${esc(x[0])}</div><div class="part-cat">${esc(x[1])}</div></div>`).join("")+`<div class="part more" data-c="*"><div class="part-top"><span>ITEM ${IN.length+1}+</span><span>QTY TBD</span></div><svg viewBox="0 0 24 24" aria-hidden="true">${IC.more}</svg><div class="part-name">And more</div><div class="part-cat">Always adding</div></div>`;
+document.getElementById("parts").innerHTML=IN.map((x,i)=>`<div class="part" data-c="${x[1]}"><div class="part-top"><span>ITEM ${String(i+1).padStart(2,"0")}</span><span>QTY 1</span></div><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x[2]]}</svg><div class="part-name">${esc(x[0])}</div><div class="part-cat">${esc(x[1])}</div></div>`).join("")+`<div class="part more" data-c="*"><div class="part-top"><span>ITEM ${IN.length+1}+</span><span>QTY TBD</span></div><svg viewBox="0 0 24 24" aria-hidden="true">${IC.more}</svg><div><div class="part-name">And more</div><div class="part-cat">Always adding</div></div></div>`;
 const flt=document.getElementById("flt"),ct=document.getElementById("bomct");
 flt.innerHTML=CATS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c==="All"}">${c}</button>`).join("");
 function filt(c){let n=0;document.querySelectorAll(".part").forEach(p=>{const on=c==="All"||p.dataset.c===c||p.dataset.c==="*";p.classList.toggle("dim",!on);if(on&&p.dataset.c!=="*")n++});
