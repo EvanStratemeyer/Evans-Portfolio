@@ -1,385 +1,578 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Evan Stratemeyer</title>
-    <link rel="stylesheet" href="css/styles.css" />
-  </head>
-  <body>
-    <!-- NAV -->
-    <nav>
-      <a class="nav-logo" href="index.html">Evan Stratemeyer</a>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#aboutme">About Me</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Evan Stratemeyer · Mechanical Engineering Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a well-made engineering spec sheet; calm, precise, confident.
+   IDEA: the homepage behaves like a drawing sheet with a title block.
+   PICTURE: real project photos in numbered, captioned figure frames.
+   COLOUR and TYPE: drafting paper, ink, one annotation orange, blueprint blue; IBM Plex Sans + Mono.
+   LAYOUT: title-block hero, project grid as the centre of gravity, timeline, contact sheet footer. */
+:root{color-scheme:light dark;
+  --paper:light-dark(#f2f1ec,#111417);--paper-2:light-dark(#e9e8e2,#181c20);--card:light-dark(#fbfaf7,#1a1e22);
+  --ink:light-dark(#14181c,#ecebe6);--ink-2:light-dark(#5b6167,#a9aeb3);--ink-3:light-dark(#8d9298,#7c8288);
+  --rule:light-dark(rgba(20,24,28,.14),rgba(236,235,230,.12));--rule-2:light-dark(rgba(20,24,28,.28),rgba(236,235,230,.26));
+  --grid:light-dark(rgba(42,77,143,.07),rgba(120,150,210,.06));
+  --accent:light-dark(#bf441a,#e2683c);--accent-rgb:191,68,26;--blue:light-dark(#2a4d8f,#8eaee8);
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --s1:.5rem;--s2:1rem;--s3:1.5rem;--s4:2rem;--s5:3rem;--s6:4rem;--s7:6rem;--r:3px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+
+/* draft banner */
+.draft{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-align:center;padding:.5rem 1rem}
+.draft b{color:#f0a07e;font-weight:500}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule-2)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px;flex-wrap:wrap}
+.logo{font-family:var(--mono);font-weight:600;font-size:.85rem;letter-spacing:.04em;text-decoration:none}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:1.4rem;list-style:none;flex-wrap:wrap}
+.links a{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;padding:.6rem 0;display:inline-block}
+.links a:hover{color:var(--accent)}
+
+/* buttons */
+.btns{display:flex;gap:var(--s2);flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:.85rem 1.5rem;min-height:44px;border:1px solid;border-radius:var(--r);display:inline-flex;align-items:center;transition:all .18s}
+.btn-p{background:var(--accent);color:#fff;border-color:var(--accent)}.btn-p:hover{filter:brightness(.9)}
+.btn-g{border-color:var(--rule-2)}.btn-g:hover{border-color:var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* title block hero */
+.hero{padding:var(--s6) 0 var(--s5)}
+.sheet{border:1px solid var(--rule-2);background:var(--card)}
+.sheet-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.hero-main{padding:clamp(28px,5vw,64px);border-right:1px solid var(--rule-2)}
+.kicker{color:var(--accent);margin-bottom:var(--s3)}
+h1{font-size:clamp(3rem,7.5vw,5.6rem);font-weight:600;letter-spacing:-.035em;line-height:.95;margin-bottom:var(--s3)}
+.lede{font-size:1.05rem;color:var(--ink-2);line-height:1.7;max-width:52ch;margin-bottom:var(--s4)}
+.hero-side{display:flex;flex-direction:column}
+.portrait{position:relative;flex:1;min-height:260px;background:var(--paper-2);border-bottom:1px solid var(--rule-2);overflow:hidden}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.spec-head{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:.7rem var(--s2);border-bottom:1px solid var(--rule-2);display:flex;justify-content:space-between}
+.row{display:flex;align-items:baseline;gap:.6rem;padding:.55rem var(--s2);border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.76rem}
+.row:last-child{border-bottom:0}
+.k{color:var(--ink-3);white-space:nowrap}.dots{flex:1;border-bottom:1px dotted var(--rule-2);transform:translateY(-3px);min-width:12px}
+.v{text-align:right}.v.hot{color:var(--accent)}
+.sheet-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule-2)}
+.sheet-meta div{padding:.8rem var(--s2);border-right:1px solid var(--rule)}.sheet-meta div:last-child{border-right:0}
+.sheet-meta dt{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.sheet-meta dd{font-family:var(--mono);font-size:.8rem}
+
+/* sections */
+section{padding:var(--s6) 0}
+.sec-head{display:flex;align-items:baseline;gap:var(--s2);padding-bottom:var(--s2);border-bottom:1px solid var(--rule-2);margin-bottom:var(--s4);flex-wrap:wrap}
+.num{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;color:var(--accent)}
+h2{font-size:1.5rem;font-weight:600;letter-spacing:-.015em}
+.note{margin-left:auto}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--s5)}
+.about-lede{font-size:1.35rem;line-height:1.45;font-weight:500;letter-spacing:-.01em}
+.about p+p{margin-top:var(--s2)}
+.about-body p{color:var(--ink-2);line-height:1.75;max-width:62ch}
+.callout{border-left:2px solid var(--accent);background:rgba(var(--accent-rgb),.06);padding:var(--s2) var(--s3);margin-top:var(--s3);color:var(--ink-2)!important}
+.callout strong{color:var(--ink)}
+
+.about-sheet{border:1px solid var(--rule-2);background:var(--card);position:relative}
+.about-sheet::before,.about-sheet::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--accent)}
+.about-sheet::before{top:-1px;left:-1px;border-top:2px solid;border-left:2px solid}
+.about-sheet::after{bottom:-1px;right:-1px;border-bottom:2px solid;border-right:2px solid}
+.about-sheet .about{padding:clamp(24px,4vw,48px)}
+.lede-wrap{position:relative;padding-left:22px;align-self:start}
+.lede-wrap::before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:1px;background:var(--accent)}
+.lede-wrap::after{content:"";position:absolute;left:-5px;top:.35em;bottom:.35em;width:11px;border-top:1px solid var(--accent);border-bottom:1px solid var(--accent)}
+.about-sheet .about-lede{font-size:clamp(1.35rem,2.4vw,1.7rem);line-height:1.4;font-weight:500;letter-spacing:-.015em}
+.about-lede mark{background:linear-gradient(transparent 62%,rgba(var(--accent-rgb),.22) 62%);color:inherit;padding:0 .1em}
+.about-body p.note{position:relative;padding-left:3rem;color:var(--ink)}
+.nn{position:absolute;left:0;top:.2em;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 45%,transparent);border-radius:50%;width:2rem;height:2rem;display:grid;place-items:center}
+@media(max-width:600px){.about-body p.note{padding-left:2.5rem}}
+.seek{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;border-top:1px solid var(--rule-2);background:rgba(var(--accent-rgb),.06);padding:var(--s3) clamp(24px,4vw,48px)}
+.seek-k{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);white-space:nowrap;padding-right:var(--s3);border-right:1px solid rgba(var(--accent-rgb),.35)}
+.seek p{flex:1 1 300px;font-size:1.02rem;font-weight:500;line-height:1.5}
+@media(max-width:600px){.seek-k{border-right:0;padding-right:0}}
+/* project cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:var(--s3)}
+.card{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--r);text-decoration:none;display:flex;flex-direction:column;position:relative;transition:border-color .18s,transform .18s}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card::before,.card::after{content:"";position:absolute;width:10px;height:10px;border-color:var(--accent);opacity:0;transition:opacity .18s;z-index:2}
+.card::before{top:-1px;left:-1px;border-top:2px solid;border-left:2px solid}
+.card::after{bottom:-1px;right:-1px;border-bottom:2px solid;border-right:2px solid}
+.card:hover::before,.card:hover::after{opacity:1}
+.img{aspect-ratio:16/10;background:var(--paper-2);border-bottom:1px solid var(--rule);overflow:hidden;position:relative;display:grid;place-items:center}
+.img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .img img{transform:scale(1.03)}
+.idx{position:absolute;top:0;left:0;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;padding:.3rem .55rem;z-index:1}
+.ph{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);text-align:center;padding:1rem}
+.body{padding:var(--s3);display:flex;flex-direction:column;flex:1}
+.meta{display:flex;justify-content:space-between;gap:.5rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.7rem}
+h3{font-size:1.14rem;font-weight:600;letter-spacing:-.01em;margin-bottom:.55rem}
+.desc{font-size:.88rem;color:var(--ink-2);line-height:1.65;margin-bottom:var(--s2)}
+.specs{margin-top:auto;border-top:1px solid var(--rule);padding-top:.7rem}
+.specs div{display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:.72rem;padding:.16rem 0}
+.specs span:first-child{color:var(--ink-3)}.specs span:last-child{text-align:right}
+.cta{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:var(--s2);transition:letter-spacing .18s}
+.card:hover .cta{letter-spacing:.18em}
+
+.cards.feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.feat h3{font-size:1.3rem}
+.cards.more-c{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.cards.more-c .body{padding:var(--s2)}.cards.more-c .desc{font-size:.82rem}.cards.more-c h3{font-size:1rem}
+.sub-head{margin:var(--s5) 0 var(--s2);padding-bottom:.5rem;border-bottom:1px solid var(--rule)}
+@media(max-width:1000px){.cards.more-c{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cards.feat,.cards.more-c{grid-template-columns:1fr}}
+.next-up{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4);padding:var(--s2) var(--s3);border:1px dashed var(--rule-2);border-radius:var(--r);background:repeating-linear-gradient(135deg,transparent 0 10px,var(--grid) 10px 11px),var(--card)}
+.nu-k{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);white-space:nowrap}
+.next-up ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;flex:1}
+.next-up li{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem .9rem .45rem .5rem;border:1px solid var(--rule-2);border-radius:999px;background:var(--card);font-weight:500;font-size:.92rem}
+.nu-n{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--card);background:var(--blue);border-radius:999px;padding:.15rem .45rem}
+.nu-s{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+/* experience */
+.tl{border:1px solid var(--rule-2);background:var(--card)}
+.tl-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s3);padding:var(--s3);border-bottom:1px solid var(--rule)}
+.tl-row:last-child{border-bottom:0}.tl-row:hover{background:var(--paper)}
+.tl-date{font-family:var(--mono);font-size:.74rem;color:var(--ink-3);white-space:nowrap}
+.tl-role{font-weight:600}.tl-org{font-family:var(--mono);font-size:.74rem;color:var(--blue);margin:.1rem 0 .45rem}
+.tl-desc{font-size:.9rem;color:var(--ink-2);line-height:1.65}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1px solid var(--rule-2);background:var(--card)}
+.contact-main{padding:clamp(28px,5vw,56px);border-right:1px solid var(--rule-2)}
+.contact h2{font-size:clamp(2rem,4.5vw,3rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:var(--s2);text-wrap:balance}
+.contact p{color:var(--ink-2);max-width:46ch;margin-bottom:var(--s4)}
+.contact .row{padding:1rem var(--s3);font-size:.8rem}
+.contact .row a{text-decoration:none}.contact .row a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--rule-2);margin-top:var(--s5)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:var(--s3)}
+
+@media(max-width:860px){.sheet-top,.about,.contact{grid-template-columns:1fr}
+  .hero-main,.contact-main{border-right:0;border-bottom:1px solid var(--rule-2)}
+  .sheet-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-meta div:nth-child(2){border-right:0}
+  .sheet-meta div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+  .tl-row{grid-template-columns:1fr;gap:.35rem}.portrait{min-height:320px}}
+@media(max-width:600px){.links{gap:.9rem}.note{margin-left:0}.row{font-size:.72rem}.v{white-space:normal}}
+
+
+/* interests: bill of materials */
+.bom{margin-top:var(--s5);border:1px solid var(--rule-2);background:var(--card)}
+.bom-top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-bottom:1px solid var(--rule-2)}
+.bom-top h3{margin:0;font-size:1.05rem}
+.bom-top .lbl{margin-right:auto}
+.flt{display:flex;flex-wrap:wrap;gap:.4rem}
+.flt button{font:500 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.55rem .8rem;min-height:36px;border:1px solid var(--rule-2);border-radius:var(--r);background:transparent;color:var(--ink-2);cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.flt button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.parts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--rule)}
+@media(max-width:1000px){.parts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.part{background:var(--card);padding:var(--s2);display:flex;flex-direction:column;gap:.55rem;position:relative;transition:opacity .25s,background .18s}
+.part:hover{background:var(--paper)}
+.part.dim{opacity:.18}
+.part::before,.part::after{content:"";position:absolute;width:8px;height:8px;border-color:var(--accent);opacity:0;transition:opacity .18s}
+.part::before{top:4px;left:4px;border-top:2px solid;border-left:2px solid}.part::after{bottom:4px;right:4px;border-bottom:2px solid;border-right:2px solid}
+.part:hover::before,.part:hover::after{opacity:1}
+.part-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--ink-3)}
+.part svg{width:34px;height:34px;stroke:var(--blue);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.part:hover svg{stroke:var(--accent)}
+.part-name{font-weight:600;font-size:.98rem;line-height:1.2}
+.part-cat{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.part.more{border:0;background:repeating-linear-gradient(135deg,transparent 0 8px,var(--grid) 8px 9px),var(--card)}
+.part.more .part-name{color:var(--ink-2)}
+.part[data-c=Build]{--g:light-dark(#c2410c,#f08a4b)}
+.part[data-c=Frontier]{--g:light-dark(#5b3fc4,#a996ff)}
+.part[data-c=Impact]{--g:light-dark(#18794e,#5cd29a)}
+.part[data-c=Outside]{--g:light-dark(#0b6fa4,#6cc4f0)}
+.part[data-c]:not(.more) .part-cat{color:var(--g)}
+.part[data-c]:not(.more)::before,.part[data-c]:not(.more)::after{border-color:var(--g)}
+.part[data-c]:not(.more):hover svg{stroke:var(--g)}
+.part[data-c]:not(.more):hover{background:color-mix(in srgb,var(--g) 7%,var(--card))}
+.part-cat::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:.45em;vertical-align:1px}
+.part.more .part-cat::before{display:none}
+.flt button[data-c=Build]{--g:light-dark(#c2410c,#f08a4b)}.flt button[data-c=Frontier]{--g:light-dark(#5b3fc4,#a996ff)}
+.flt button[data-c=Impact]{--g:light-dark(#18794e,#5cd29a)}.flt button[data-c=Outside]{--g:light-dark(#0b6fa4,#6cc4f0)}
+.flt button[data-c]:not([data-c=All]){border-color:color-mix(in srgb,var(--g) 55%,transparent);color:var(--g)}
+.flt button[data-c]:not([data-c=All])[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--card)}
+.bom-foot{padding:.6rem var(--s3);border-top:1px solid var(--rule);font-family:var(--mono);font-size:.68rem;color:var(--ink-3);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.part{transition:none}}
+
+/* project page */
+#pv{display:none}body.proj #pv{display:block}body.proj #hv{display:none}
+.back{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;display:inline-block;padding:.7rem 0;margin-top:var(--s4)}
+.back:hover{color:var(--accent)}
+.ph-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--rule-2);background:var(--card);margin:var(--s2) 0 var(--s5)}
+.ph-txt{padding:clamp(28px,5vw,56px);border-right:1px solid var(--rule-2);display:flex;flex-direction:column;justify-content:center}
+.ph-txt h1{font-size:clamp(2.4rem,5.5vw,4rem);margin-bottom:var(--s2)}
+.ph-img{position:relative;min-height:320px;background:var(--paper-2)}
+.ph-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule-2);grid-column:1/-1}
+.kpis div{padding:var(--s2) var(--s3);border-right:1px solid var(--rule)}.kpis div:last-child{border-right:0}
+.kpis b{display:block;font-family:var(--mono);font-size:clamp(1.2rem,2.6vw,1.7rem);font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+.pbody{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--s5);align-items:start}
+.pmain h2{font-size:1.15rem;margin:var(--s4) 0 var(--s1);display:flex;gap:.8rem;align-items:baseline}
+.pmain h2:first-child{margin-top:0}
+.pmain h2 .num{font-size:.66rem}
+.pmain p{color:var(--ink-2);line-height:1.75;max-width:64ch}.pmain p+p{margin-top:var(--s2)}
+.figs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s3);margin-top:var(--s5)}
+.figs .wide{grid-column:2}.figs .tall{grid-row:span 2}
+.fig2{border:1px solid var(--rule-2);background:var(--card);display:flex;flex-direction:column;margin:0}
+.fig2 .fi{flex:1;background:var(--paper-2);overflow:hidden;min-height:200px;position:relative}
+.fig2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fig2 figcaption{display:flex;gap:.7rem;padding:.6rem var(--s2);border-top:1px solid var(--rule);font-family:var(--mono);font-size:.72rem;color:var(--ink-2)}
+.fig2 figcaption b{color:var(--accent);font-weight:500;white-space:nowrap}
+.frow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--s2);margin:var(--s3) 0 var(--s2)}
+.fig2 .fi{min-height:0}
+.frow.tall{max-width:560px}
+.phx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;padding:1rem;border:1px dashed var(--rule-2);margin:10px;font-family:var(--mono);font-size:.8rem;color:var(--ink-2);background:repeating-linear-gradient(135deg,transparent 0 10px,var(--grid) 10px 11px)}
+@media(max-width:520px){.frow{grid-template-columns:1fr}}
+.dgm{width:100%;height:auto;display:block;padding:10px;background:var(--card)}
+.dgm .bx rect{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
+.dgm text{text-anchor:middle;font-family:var(--mono);fill:var(--ink)}
+.dgm .t1 text{font-size:14px;font-weight:600;font-family:var(--sans)}.dgm .t2 text{font-size:11.5px;fill:var(--ink-2)}
+.dgm .t3 text,.dgm text.t3{font-size:11px;fill:var(--blue)}
+.dgm .ln path{stroke:var(--accent);stroke-width:1.5;fill:none}.dgm .af{fill:var(--accent)}
+.fig2 .fi.auto{aspect-ratio:auto!important;min-height:0}
+.fig2 figcaption b,.row .k,.specs span:first-child,.meta span:first-child{flex:none}
+.fig2 figcaption span,.row .v{overflow-wrap:anywhere}
+.fig2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+pre.code{font-family:var(--mono);font-size:.8rem;line-height:1.7;background:var(--card);border:1px solid var(--rule-2);border-left:2px solid var(--blue);padding:var(--s2) var(--s3);margin:var(--s3) 0;overflow-x:auto;color:var(--ink)}
+pre.code .lbl{display:block;margin-bottom:.4rem}
+.pmain p.dp{background:light-dark(rgba(255,196,0,.16),rgba(255,196,0,.09));border-left:2px dashed light-dark(#b07f00,#e0b84a);padding:.7rem 1rem;max-width:none}
+.dp-tag{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:light-dark(#8a6400,#e0b84a);margin-bottom:.3rem}
+.draft i{display:inline-block;background:rgba(255,196,0,.35);border-left:2px dashed #e0b84a;padding:0 .4rem;font-style:normal}
+.ph-txt .lede.dl{background:light-dark(rgba(255,196,0,.16),rgba(255,196,0,.09));border-left:2px dashed light-dark(#b07f00,#e0b84a);padding:.6rem .9rem}
+.more-me{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.9rem;margin:var(--s3) 0 0 3rem;min-height:46px;padding:.8rem 1.1rem .8rem 1.3rem;border:1px solid var(--accent);border-radius:var(--r);background:var(--card);font-family:var(--mono);font-size:.76rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;isolation:isolate;transition:color .3s ease}
+.more-me::before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.65,0,.35,1);z-index:-1}
+.more-me .arr{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid currentColor;border-radius:50%;transition:transform .35s cubic-bezier(.65,0,.35,1)}
+.more-me:hover,.more-me:focus-visible{color:#fff}
+.more-me:hover::before,.more-me:focus-visible::before{transform:scaleX(1)}
+.more-me:hover .arr,.more-me:focus-visible .arr{transform:translateX(5px) rotate(-45deg)}
+@media(max-width:600px){.more-me{margin-left:0}}
+.more-me.soon{cursor:default}
+.more-me.soon .lbl-a,.more-me.soon .lbl-b{transition:transform .35s cubic-bezier(.65,0,.35,1),opacity .25s}
+.more-me.soon{display:inline-grid;grid-template-columns:auto auto}
+.more-me.soon .lbl-a,.more-me.soon .lbl-b{grid-row:1;grid-column:1}
+.more-me.soon .arr{grid-row:1;grid-column:2}
+.more-me.soon .lbl-b{opacity:0;transform:translateY(110%)}
+.more-me.soon:hover .lbl-a,.more-me.soon:focus-visible .lbl-a{opacity:0;transform:translateY(-110%)}
+.more-me.soon:hover .lbl-b,.more-me.soon:focus-visible .lbl-b{opacity:1;transform:none}
+.more-me.soon:hover .arr,.more-me.soon:focus-visible .arr{transform:none}
+.side{position:sticky;top:76px;display:flex;flex-direction:column;gap:var(--s3)}
+.box{border:1px solid var(--rule-2);background:var(--card)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:var(--s2)}
+.tag{font-family:var(--mono);font-size:.7rem;padding:.3rem .65rem;border:1px solid var(--rule-2);border-radius:var(--r);color:var(--ink-2)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:1rem;border:1px solid var(--rule-2);background:var(--card);padding:var(--s3) var(--s4);margin:var(--s6) 0 0;text-decoration:none;transition:border-color .18s}
+.next:hover{border-color:var(--ink)}.next strong{font-size:1.3rem;letter-spacing:-.01em}.next span.arr{font-family:var(--mono);color:var(--accent);font-size:1.4rem}
+@media(max-width:860px){.ph-hero,.pbody{grid-template-columns:1fr}.ph-txt{border-right:0;border-bottom:1px solid var(--rule-2)}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(2){border-right:0}.kpis div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+ .side{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#home">EVAN STRATEMEYER<span>.</span></a>
+  <ul class="links">
+    <li><a href="#about">About Me</a></li><li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<main class="wrap">
+ <div id="hv">
+  <div class="hero" id="home">
+    <div class="sheet">
+      <div class="sheet-top">
+        <div class="hero-main">
+          <div class="lbl kicker">Mechanical Engineering · Boston University '28</div>
+          <h1>Evan<br>Stratemeyer</h1>
+          <p class="lede">I design, machine, and fly things: drones, go-karts, competition aircraft, and precision parts. My favourite part is when the CAD stops being a drawing and starts being a thing that moves.</p>
+          <div class="btns">
+            <a href="assets/Evan_Stratemeyer_Resume.pdf" target="_blank" rel="noopener" class="btn btn-p">View Resume</a>
+            <a href="#contact" class="btn btn-g">Contact</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="portrait"><img src="assets/images/site/profile.jpg" alt="Portrait of Evan Stratemeyer"></div>
+          <div class="spec-head"><span>At a glance</span><span>2026</span></div>
+          <div class="row"><span class="k">Focus</span><span class="dots"></span><span class="v">Design · Manufacturing</span></div>
+          <div class="row"><span class="k">CAD</span><span class="dots"></span><span class="v">Onshape · SolidWorks</span></div>
+          <div class="row"><span class="k">Shop</span><span class="dots"></span><span class="v">Mill · Lathe · MIG · FDM</span></div>
+          <div class="row"><span class="k">Code</span><span class="dots"></span><span class="v">Python · MATLAB</span></div>
+          <div class="row"><span class="k">Seeking</span><span class="dots"></span><span class="v hot">Spring '27 co-op · Summer '27 internship</span></div>
+        </div>
+      </div>
+      <dl class="sheet-meta">
+        <div><dt>Projects</dt><dd>8+</dd></div>
+        <div><dt>Now building</dt><dd><a href="#robotic-arm" style="text-decoration:none;color:var(--accent)">Robotic arm →</a></dd></div>
+        <div><dt>Based</dt><dd>Boston, MA</dd></div>
+        <div><dt>Class</dt><dd>BU ENG 2028</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="sec-head"><span class="num">01 //</span><h2>About</h2></div>
+    <div class="about-sheet">
+      <div class="spec-head"><span>About · general notes</span><span>Sheet 01</span></div>
+      <div class="about">
+        <div class="lede-wrap"><p class="about-lede">I'm a junior in mechanical engineering at Boston University who loves <mark>designing, building, and iterating</mark> on problems that have a real impact.</p></div>
+        <div class="about-body">
+          <p class="note"><span class="nn">N1</span>I'm drawn to problems that need an understanding of the whole system, whether that's building a go-kart from scratch, reconstructing a robotic arm, or helping put a competition aircraft in the air. My favourite projects don't stop at the CAD model: they become real, usable things.</p>
+          <p class="note"><span class="nn">N2</span>Outside the shop I'm on the golf course or the tennis court, and if it's too cold, skiing. I've coached all three for years. Golf taught me patience, tennis taught me strategy and persistence, and skiing taught me quick thinking and, above all, safety.</p>
+          <span class="more-me soon" tabindex="0" aria-label="More about me: page coming soon"><span class="lbl-a">Read more about me</span><span class="lbl-b" aria-hidden="true">Page coming soon</span><span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </div>
+      <div class="seek">
+        <span class="seek-k">Looking for</span>
+        <p>A Spring 2027 co-op or Summer 2027 internship in mechanical design, robotics, or manufacturing.</p>
+        <a href="#contact" class="btn btn-p">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="bom" id="interests">
+      <div class="bom-top">
+        <h3>Interests</h3><span class="lbl">Bill of materials · what I'm made of</span>
+        <div class="flt" role="group" aria-label="Filter interests" id="flt"></div>
+      </div>
+      <div class="parts" id="parts"></div>
+      <div class="bom-foot"><span>Listed in no particular order</span><span id="bomct"></span></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><span class="num">02 //</span><h2>Projects</h2><span class="lbl note">4 featured · 4 more</span></div>
+    <div class="cards feat" id="cards"></div>
+    <div class="sub-head lbl">More projects</div>
+    <div class="cards more-c" id="cards2"></div>
+    <div class="next-up">
+      <span class="nu-k">On the drawing board</span>
+      <ul>
+        <li><span class="nu-n">Q-01</span>Electric guitar</li>
+        <li><span class="nu-n">Q-02</span>FPV micro drone</li>
+        <li><span class="nu-n">Q-03</span>Long-range drone</li>
       </ul>
-    </nav>
+      <span class="nu-s">Starting soon</span>
+    </div>
+  </section>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <p class="hero-kicker reveal">Mechanical Engineering · Boston University</p>
-        <h1 class="hero-title reveal">
-          Evan<br />
-          <span class="hero-lastname">Stratemeyer</span>
-        </h1>
-        <p class="hero-subtitle reveal">
-          I design, machine, and fly things — drones, go-karts, and precision
-          parts. BU Mechanical Engineering '28.
-        </p>
-        <div
-          style="
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            opacity: 0;
-            animation: fadeUp 0.6s ease forwards 0.8s;
-          "
-        >
-          <a
-            href="assets/Evan_Stratemeyer_Resume.pdf"
-            target="_blank"
-            class="btn btn-primary"
-            >View Resume</a
-          >
-          <a href="#contact" class="btn btn-secondary">Contact Me</a>
-        </div>
+  <section id="experience">
+    <div class="sec-head"><span class="num">03 //</span><h2>Experience</h2></div>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><span class="num">04 //</span><h2>Contact</h2></div>
+    <div class="contact">
+      <div class="contact-main">
+        <h2>Let's build something together.</h2>
+        <p>Open to internships, research positions, and collaborative projects in mechanical and systems engineering, robotics, or manufacturing.</p>
+        <div class="btns"><a href="assets/Evan_Stratemeyer_Resume.pdf" target="_blank" rel="noopener" class="btn btn-p">View Resume</a></div>
       </div>
-      <div class="hero-photo reveal">
-        <img
-          class="hero-photo-img"
-          src="Eprofile.png"
-          alt="Photo of Evan Stratemeyer"
-        />
+      <div>
+        <div class="spec-head"><span>Contact sheet</span><span>Rev A</span></div>
+        <div class="row"><span class="k">Email</span><span class="dots"></span><span class="v"><a href="mailto:evanstratemeyer@icloud.com">evanstratemeyer@icloud.com</a></span></div>
+        <div class="row"><span class="k">LinkedIn</span><span class="dots"></span><span class="v"><a href="https://linkedin.com/in/evanstratemeyer">/in/evanstratemeyer</a></span></div>
+        <div class="row"><span class="k">Location</span><span class="dots"></span><span class="v">Arlington, MA</span></div>
+        <div class="row"><span class="k">School</span><span class="dots"></span><span class="v">Boston University '28</span></div>
       </div>
-    </section>
+    </div>
+  </section>
+ </div>
+ <div id="pv"></div>
+</main>
 
-    <!-- ABOUT ME -->
-    <section id="aboutme" class="section-surface">
-      <div class="section-header reveal">
-        <span class="section-num">01 //</span>
-        <h2 class="section-title">About Me</h2>
-      </div>
+<footer><div class="wrap lbl"><span>© 2026 Evan Stratemeyer · Mechanical Engineering</span><span>Boston University · College of Engineering</span></div></footer>
 
-      <div class="about-layout reveal">
-        <p class="about-lede">
-          Hi! I’m a junior studying mechanical engineering at Boston University
-          who loves designing, building, and iterating. I enjoy solving real
-          problems that have a real impact.
-        </p>
-        <div class="about-details">
-          <p>
-            I’m drawn to problems that require a strong understanding of the
-            entire system, whether that’s building a go&#8209;kart from
-            scratch, reconstructing a robotic arm, or helping put a competition
-            aircraft in the air. Being part of every step of the engineering
-            process is my favorite part of the work: I love seeing a product
-            start as an idea and gradually become a real thing. My most
-            enjoyable projects don’t stop at the CAD model: they become real,
-            usable products.
-          </p>
-          <p>
-            Outside the shop, you can find me on the golf course or playing
-            tennis — and if it’s too cold, I’m definitely skiing. I’ve spent
-            years coaching all three, and I love the unique challenge each one
-            brings, plus the even greater challenge of teaching them to athletes
-            of all ages. The competitive nature of each sport has taught me
-            something different: golf taught me patience and etiquette, tennis
-            taught me strategy and persistence, and skiing taught me quick
-            thinking, adaptability, and, most importantly, safety.
-          </p>
-          <p class="about-callout">
-            I’m looking for a Spring 2027 co&#8209;op or Summer 2027 internship
-            in mechanical design, robotics, or manufacturing.
-          </p>
-        </div>
-      </div>
-    </section>
+<script>
+{
+const P=[
+ {id:"go-kart",t:"Gas-Powered Go-Kart",d:"Sep 2023 – Apr 2024",tag:"Design lead",img:"card-go-kart.jpg",x:"Modelled the frame, steering, and drivetrain in Onshape, sourced parts from 5+ suppliers, and MIG-welded the frame on a two-person team.",s:[["Top speed","30 mph"],["Weight","< 150 lb"],["Budget","$1,000"]]},
+ {id:"poker-chip-sorter",t:"Poker Chip Dealer",d:"Sep – Oct 2026",tag:"ME360 · Team of 4",img:"pk-hero-dealer.jpg",x:"A three-axis Cartesian robot that pulls chips from colour-sorted storage sleeves and deals them out to players, built from aluminium extrusion, steppers, timing belts, and 3D-printed parts, driven by G-code.",s:[["DOF","3 · Cartesian"],["Drive","Stepper + GT2 belt"],["My part","X-axis stage"]]},
+ {id:"robotic-arm",t:"Robotic Arm Rebuild",d:"Jul 2026 – Present",tag:"Personal",img:"card-robotic-arm.jpg",x:"Tearing down a Thermo CRS Catalyst-5 five-axis lab robot to harvest its servos, optical encoders, and harmonic drives, then rebuilding a new arm around a Raspberry Pi + RP2040 control stack.",s:[["Axes","5"],["Control","Pi · RP2040"],["Status","In progress"]]},
+ {id:"fpv-drone",t:"FPV Drones",d:"Nov 2022 – Jun 2023",tag:"Club co-lead",img:"card-fpv.jpg",x:"Taught myself to solder to build a 5-inch FPV racing drone from scratch, then designed 3+ micro-drone templates that got new club members building and racing.",s:[["Frame","5-inch"],["Templates","3+"],["CAD","SolidWorks"]]},
+ {id:"design-build-fly",t:"AIAA Design/Build/Fly",d:"Sep 2024 – Apr 2025",tag:"AIAA",img:"card-dbf.jpg",x:"Designed the battery housing and the latch mount that couples an autonomous drone to the main aircraft, and assembled 3D-printed wings on carbon-fibre spars with servo-driven flaps.",s:[["Role","Structures"],["CAD","Onshape"],["Spars","Carbon fibre"]]},
+ {id:"tap-holder",t:"Precision-Machined Tap Holder",d:"Jan – Apr 2025",tag:"Machining",img:"card-tap-holder.jpg",x:"Machined a mill-mounted steel tap holder from raw stock on the band saw, manual mill, lathe, and drill press, holding every critical dimension to ±0.001″.",s:[["Tolerance","±0.001″"],["Ops","Mill · Lathe · Tap"],["Material","Steel"]]},
+ {id:"rubiks-cube",t:"Rubik's Cube CAD Study",d:"Sep 2022 – Apr 2023",tag:"Personal",img:"card-rubiks.jpg",x:"Modelled a working Rubik's cube in Onshape and dialled in tolerances over several 3D-printed prototypes until it turned smoothly.",s:[["CAD","Onshape"],["Process","FDM"],["Focus","Tolerancing"]]},
+ {id:"additional",t:"Additional Projects",d:"Various",tag:"Mixed",img:"card-additional.jpg",x:"A MATLAB truss analysis program, a balloon-powered car, a marble run, and a laser-cut board game, spanning structural computation, propulsion, and fabrication.",s:[["Count","4"],["Code","MATLAB"],["Fab","Laser · FDM"]]}
+];
+const E=[
+ ["Sep 2023 – May 2024","Senior CAD Instructor","High School Engineering Program","Co-led a team of 8 seniors across 5 classes, preparing curriculum and supporting projects. Managed 3+ 3D printers and ran competitive events including a CO₂ car race and a design-build challenge."],
+ ["Dec 2021 – Present","Head Ski Instructor","Quechee Ski School","Teach private and group ski lessons to children ages 3–14, adapting instruction to a wide range of ability levels."],
+ ["Jun 2020 – Present","Tennis & Golf Coach","The Quechee Club","Coach junior golf and tennis programs, managing 10+ private lesson clients per summer through word-of-mouth referrals."],
+ ["Jul 2022 – Aug 2023","Leader in Training","Vermont Institute of Natural Science","Volunteered 120+ hours over two summers running lessons and managing camp groups during live wildlife demonstrations."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-    <!-- PROJECTS -->
-    <section id="projects">
-      <div class="section-header reveal">
-        <span class="section-num">02 //</span>
-        <h2 class="section-title">Projects</h2>
-      </div>
+const D={"fpv-drone":{
+ kicker:"Personal build · Club leadership",title:"FPV<br>Drones",
+ lede:"Built a 5-inch FPV racing drone from scratch, teaching myself to solder along the way, and co-led a high school drone program where I designed micro-drone templates and taught new builders.",
+ hero:["fpv-hero.jpg","Micro-drone build in hand with its battery strapped on"],
+ kpi:[["5-inch","FPV racer"],["3+","Micro-drone templates"],["Co-lead","Drone club"],["Self-taught","Soldering"]],
+ sec:[["5-inch FPV racing drone",["This was my own personal project: researching, selecting, and assembling a full 5-inch FPV (first person view) racing drone from scratch. It's one of the more capable and complex classes of drone in the hobby, and I wanted to understand why.","The most involved part was getting the component balance right. Motor KV, ESC current ratings, battery C-rating: it all has to work together at this power level, and getting it wrong means fried electronics or a drone that won't fly. I spent a lot of time researching before ordering anything."],
+   [{r:"3/4",i:[["fpv-bench.jpg","Every part on the bench before the build."],["fpv-solder.jpg","Soldering the XT60 battery lead."]]}]],
+  ["Wiring and setup",["I didn't know how to solder when I started, so I taught myself. All the wiring (flight controller, ESCs, motor leads, and video transmitter) was done by hand.","~Once everything was wired, I configured the flight controller in Betaflight: setting motor order and direction, then checking the gyro by tilting the frame and watching the on-screen model follow it before any props went on."],
+   [{r:"16/10",i:[["fpv-wired.jpg","Fully wired: flight controller stack, ESC, receiver antennas."],["fpv-frame.jpg","Carbon frame with motors mounted, before the stack went in."]]},
+    {r:"9/16",i:[{vid:"fpv-gyro.mp4",cap:"Gyro check in Betaflight: the model follows the frame."},{ph:"Flight footage: the drone in the air, or a goggle-view frame"}]}]],
+  ["Propeller design study",["As part of a class project on the physics of drones, I modelled and compared propeller designs in SolidWorks, looking specifically at toroidal propeller geometry, which reduces tip vortices and noise compared to conventional blades.","I modelled both a 2-blade and a 3-blade toroidal configuration and used the renders to compare blade geometry and airfoil shape across designs."],
+   [{r:"4/3",i:[["fpv-toroid-2.jpg","Two-blade toroidal propeller, SolidWorks."],["fpv-toroid-3.jpg","Three-blade toroidal propeller, SolidWorks."]]}]],
+  ["Micro-drone program",["Separately from the personal build, I co-led the high school drone club and was responsible for getting new members up and flying. I designed templates for three different micro-drone setups (frame, parts list, and wiring) so beginners didn't have to figure out compatibility from scratch.","The CAD side of this involved modelling the micro-drone frames and component layouts. Most new members were flying within a few sessions using the templates."],
+   [{r:"3/4",i:[["fpv-micro-1.jpg","Micro-drone template build with ducted guards."],["fpv-micro-2.jpg","3D-printed micro frame with flight controller installed."]]},
+    {r:"16/10",i:[{ph:"Club members building or racing their micro-drones"},{ph:"CAD screenshot of one micro-drone frame template"}]}]]],
+ spec:[["Timeline","Nov 2022 – Jun 2023"],["Personal build","5-inch FPV racer"],["Firmware","Betaflight"],["Soldering","Self-taught"],["Club role","Co-leader"],["Templates","3+"],["CAD","SolidWorks"]],
+ tags:["FPV systems","Soldering","Electronics","SolidWorks","Drone design","Parts research","Leadership","Teaching"],
+ next:"robotic-arm"},
+"poker-chip-sorter":{
+ kicker:"ME360 · Team of 4",title:"Poker Chip<br>Dealer",
+ lede:"A three-axis Cartesian robot that pulls chips from colour-sorted storage sleeves and deals them out to players, built from aluminium extrusion, stepper motors, timing belts, and 3D-printed parts, and driven by G-code.",
+ hero:["pk-hero-dealer.jpg","Finished poker chip dealer on green felt with chip storage sleeves on the backboard"],
+ kpi:[["3","Degrees of freedom"],["150 × 290 mm","X × Y travel"],["≤ 10 min","Assembly target"],["6 weeks","Concept to demo"]],
+ sec:[["Overview",["Most machines that move things precisely, like 3D printers, laser cutters, and pick-and-place robots, are built on the same idea: separate motors move a tool along straight X, Y, and Z axes. For this six-week ME360 team project we designed and built our own Cartesian robot, chose a task for it, and demonstrated it working in class.","Our team (Russell, Julian, Ethan, and me) built a poker chip dealer. Chips are stored by colour in sleeves along the back of the table. The carriage drives a delivery sleeve under a storage sleeve, a rotary sweeper pushes chips from the bottom of the stack into it, and the machine carries the stack out to a player's spot on the felt. A rack and pinion then lifts the delivery sleeve to leave the chips behind.","The brief: move an end effector in 3 DOF over at least 2.5 × 2.5 in, fit in a backpack, be assembled by one person in 10 minutes or less, use aluminium extrusion as both frame and linear guide, and join every custom 3D-printed or laser-cut part with fasteners and snap fits (no tape or glue)."]],
+  ["Warm-up: pen plotter",["Before the project, each team built a quick two-axis pen plotter from foam board, aluminium extrusion, and lead-screw stepper stages. It was our first time getting stepper motors, a control board, and G-code working together, and the dealer reuses the same X-Y layout."],
+   [{r:"16/10",i:[["pk-plotter-build.jpg","Lead-screw stage for the plotter, Sep 17."],["pk-plotter-drawing.jpg","Plotter drawing from G-code, Sep 19."]]}]],
+  ["Concept and design",["We brainstormed a long list of tasks (a braille embosser, a pancake batter dropper, a cookie decorator, a dice roller) before settling on the chip dealer. Our unified concept sketch split the problem into two chip transfers: storage sleeve to delivery sleeve using a rotating sweeper, and delivery sleeve to player using a rack and pinion that lifts the sleeve off the stack.","Each axis uses a carriage that rides directly on the aluminium extrusion and is pulled by a GT2 timing belt looped around a pulley on the stepper at one end and an idler at the other. Using the extrusion as the guide rail kept the part count and machining to a minimum."],
+   [{r:"1800/1264",i:[["pk-concept-sketch.jpg","Unified team concept sketch, Sep 29."]]},
+    {r:"16/10",i:[{ph:"Screenshot of the full CAD assembly in Onshape"}]}]],
+  ["My part: the X-axis stage",["I designed the 3D-printed parts for the X-axis linear stage: the motor mount that holds the stepper at one end of the rail, the pulley mount that holds the idler at the other end, and the carriage that slides along the extrusion and clamps the belt.","~The carriage wraps around the extrusion profile with a printed clearance fit, so it rides directly on the rail faces without separate bearings, and both belt ends clamp into slots on its top. Belt tension is set at the idler end by sliding the pulley mount along the extrusion before locking it down with its T-nut screws. Between versions I adjusted the clearances until the carriage slid freely without rocking."],
+   [{r:"4/3",i:[{ph:"Onshape screenshot of the X-axis carriage with belt clamp"},{ph:"Onshape screenshot of the stepper and idler mounts"}]}]],
+  ["Build and motion tests",["Parts were 3D printed and assembled onto the extrusion with standard screws and T-nuts. Each stage was tested on its own before the three axes and the end effector were joined into the full machine."],
+   [{r:"16/10",i:[["pk-first-stage.jpg","First belt-driven linear stage."],["pk-printed-parts.jpg","Printed parts before assembly, including the sweeper and delivery sleeve."]]},
+    {r:"16/10",i:[["pk-assembly-top.jpg","All three axes assembled, before wiring."]]},
+    {r:"16/10",i:[{vid:"pk-motion-1.mp4",cap:"First motion test, Oct 13."},{vid:"pk-motion-2.mp4",cap:"Motion test with the delivery sleeve mounted."}]}]],
+  ["End effector and control",["The delivery sleeve rides on the carriage with its own stepper. A three-arm rotor sweeps a chip out from under a storage sleeve into the delivery sleeve, and a pinion on the motor drives a rack on the sleeve to raise it and release the stack at a player's spot.","The steppers are driven by a 3D-printer control board running printer firmware, mounted on the backboard. Paths were written as G-code and sent from Repetier Host, with tool changes (T0, T1) switching between the two end-effector motors.","~Under T0 the E value drives the sweeper, which pushes chips from the bottom of a storage sleeve into the delivery sleeve. Under T1 it drives the rack-and-pinion lift. The program sweeps chips in, carries the loaded sleeve out to the player's spot at X140 Y140, lowers it onto the felt, lifts the sleeve with T1 to leave the stack behind, then returns home.","```T0 F1500\nG1 E60\nG1 X100 Y100 F12000\nG1 Z135\nG1 X0 Y0\nG1 E100 F1500\nG1 X100 Y100 F10000\nG1 X140 Y140 Z100 E2\nT1\nG1 E42\nG1 X140 Y140 Z0 E2\nT0\nG1 E0\nG1 X0 Y0"],
+   [{r:"16/10",i:[["pk-end-effector.jpg","Delivery sleeve with rack-and-pinion lift."],["pk-control-board.jpg","Control board and stepper drivers on the backboard."]]}]],
+  ["Demo day",["We demonstrated the dealer in class on Oct 22."],
+   [{r:"16/9",i:[{ph:"Demo day video: chips being dealt to a player"}]}]],
+  ["Evaluation and future work",["~The dealer met the core brief: three axes of motion over well beyond the minimum work area, a frame that breaks down small enough to carry in a backpack, and assembly with fasteners and snap fits only. At the demo it pulled chips from storage and delivered a stack to a player's spot under G-code control.","~The weakest link was the sweeper: feeding exactly one chip at a time depends on the stack sitting square in the sleeve, so the count could drift. In a second version I would add limit switches so the machine homes itself, a sensor to confirm each chip as it is swept, and enclosed belt tensioners, then move control from printer firmware to our own microcontroller code so it could deal to several players in one program."]]],
+ spec:[["Timeline","Sep 22 – Oct 22, 2026"],["Course","BU ME360"],["Team","4"],["My role","X-axis stage design"],["Travel","X 150 · Y 290 mm"],["Motion","Steppers · GT2 belts"],["Controller","Printer board"],["Software","Repetier Host · G-code"],["Structure","Aluminium extrusion"]],
+ tags:["Onshape","SolidWorks","3D printing","Linear stages","Stepper motors","G-code","Design for assembly","Teamwork"],
+ next:"design-build-fly"},
+"robotic-arm":{
+ kicker:"Personal project · In progress",title:"Robotic Arm<br>Rebuild",
+ lede:"Tearing down a five-axis industrial lab robot and reusing its servos, encoders, and harmonic drives to build a new arm of my own.",
+ hero:["arm-2.jpg","Shoulder housing with servos, encoders, and wiring exposed"],
+ kpi:[["5","Axes"],["3","Part types harvested"],["Pi + RP2040","Control stack"],["Jul 2026","Started"]],
+ sec:[["Overview",["The Thermo CRS Catalyst-5 is a five-axis articulated arm built for lab automation. Instead of trying to revive the original controller, I'm tearing the robot down to its core motion hardware and using those parts as the foundation for a new arm."],
+   [{r:"16/10",i:[["card-robotic-arm.jpg","The donor robot: a Thermo CRS Catalyst-5 five-axis lab arm."]]}]],
+  ["Teardown and harvesting",["I've been disassembling the arm axis by axis and harvesting the parts worth reusing: Tamagawa brushed DC servo motors, HEDL-5540 optical encoders, and harmonic drive gearboxes.","Harmonic drives are the expensive heart of a robot joint. They give high reduction with almost zero backlash, so recovering them intact is the priority."],
+   [{r:"16/10",i:[["arm-1.jpg","Joint opened up, showing the belt drive, servo, and encoder."],["arm-3.jpg","Upper arm link with its cover off, showing the belt run."]]},
+    {r:"4/3",i:[{ph:"Harvested parts laid out on the bench: servos, encoders, and harmonic drives"},{ph:"Close-up of a harmonic drive, ideally pulled apart to show the flexspline"}]}]],
+  ["Control architecture",["I'm scoping a two-tier control stack for the rebuild. A Raspberry Pi handles high-level motion planning, while an RP2040 microcontroller runs the real-time PID loops that close each servo's position loop off its encoder.","Splitting the work this way keeps the timing-critical control off the Pi's operating system."],
+   [{r:"auto",i:[{svg:`<svg viewBox="0 0 640 300" class="dgm" role="img" aria-label="Control stack: Raspberry Pi plans motion and sends setpoints to an RP2040, which runs PID loops driving each servo through a motor driver, with the optical encoder feeding position back.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="af"/></marker></defs>
+<g class="bx"><rect x="20" y="40" width="150" height="70"/><rect x="245" y="40" width="150" height="70"/><rect x="470" y="40" width="150" height="70"/><rect x="470" y="190" width="150" height="70"/><rect x="245" y="190" width="150" height="70"/></g>
+<g class="t1"><text x="95" y="72">Raspberry Pi</text><text x="320" y="72">RP2040</text><text x="545" y="72">Motor driver</text><text x="545" y="222">Brushed DC servo</text><text x="320" y="222">HEDL-5540 encoder</text></g>
+<g class="t2"><text x="95" y="93">Motion planning</text><text x="320" y="93">Real-time PID</text><text x="545" y="93">PWM / H-bridge</text><text x="545" y="243">+ harmonic drive</text><text x="320" y="243">Optical, quadrature</text></g>
+<g class="ln"><path d="M170 75H243" marker-end="url(#ah)"/><path d="M395 75H468" marker-end="url(#ah)"/><path d="M545 110V188" marker-end="url(#ah)"/><path d="M470 225H397" marker-end="url(#ah)"/><path d="M320 190V112" marker-end="url(#ah)"/></g>
+<g class="t3"><text x="207" y="64">setpoints</text><text x="432" y="64">duty</text><text x="553" y="154" style="text-anchor:start">drive</text><text x="434" y="214">shaft</text><text x="312" y="154" style="text-anchor:end">position</text></g>
+<text x="320" y="292" class="t3">× 5 axes · Pi handles planning, RP2040 keeps timing-critical loops off the OS</text>
+</svg>`,cap:"Planned control stack for one axis, repeated for all five."}]},
+    {r:"4/3",i:[{ph:"Bench test: RP2040 driving one salvaged servo, encoder wired up"}]}]]],
+ spec:[["Timeline","Jul 2026 – Present"],["Type","Personal project"],["Donor","Thermo CRS Catalyst-5"],["Axes","5"],["Servos","Tamagawa brushed DC"],["Encoders","HEDL-5540 optical"],["Gearing","Harmonic drive"],["Planning","Raspberry Pi"],["Real-time","RP2040 · PID"]],
+ tags:["Teardown","Reverse engineering","Brushed DC servos","Optical encoders","Harmonic drives","PID control","Raspberry Pi","RP2040"],
+ next:"go-kart"},
+"go-kart":{
+ kicker:"Design lead · Team of 2",title:"Gas-Powered<br>Go-Kart",
+ lede:"Designed and built a gas-powered go-kart to a 30 mph top speed and a sub-150 lb weight target, on a budget under $1,000.",
+ hero:["kart-hero.jpg","Evan with the finished go-kart at a project showcase"],
+ kpi:[["30 mph","Top speed"],["< 150 lb","Weight target"],["< $1,000","Budget"],["212 cc","Engine"]],
+ sec:[["Overview",["I spent most of my junior year of high school designing and building a go-kart with a friend. The goal was simple: hit 30 mph, keep it under 150 lb, and spend less than $1,000. As design lead I handled all the CAD and research; we built the frame together."]],
+  ["Design and modelling",["It started on paper: rough sketches of the frame, seat, and side panels with the key dimensions worked out by hand.","Before ordering anything or cutting metal, I modelled the whole kart in Onshape, with the frame, steering, and drive system in one assembly, building it up one subsystem at a time. Having it all in CAD let me catch clearance problems early and build a cut list directly from the model.","For the powertrain I specified a 212 cc (6.5 hp) engine driving through a centrifugal clutch and a chain final drive, with a band brake for stopping. I also brought the frame into SolidWorks to run structural simulations and check the steering geometry, and spent a lot of time on the Ackermann angle so the kart would turn properly at low speed."],
+   [{r:"4/5",i:[["gk-sketch.jpg","First hand sketches of the frame, seat, and panels."],["gk-cad-steps.jpg","Onshape model, built up one subsystem at a time."]]},
+    {r:"4/3",i:[["gk-render-front.jpg","Final assembly, front three-quarter view."],["gk-render-rear.jpg","Final assembly, rear view with engine block."]]}]],
+  ["Sourcing and budget",["Sourcing parts from 5+ vendors while staying under $1,000 meant a lot of trade-offs between cost and quality. I kept a spreadsheet tracking every part, price, lead time, and status, and when something was backordered or too expensive I had to find an alternative fast.","Every frame member came off a dimensioned cut list generated from the model, so the raw steel tube could be cut to length with no guesswork."],
+   [{r:"3/4",i:[["gk-drawing.jpg","Frame cut-list drawing exported from Onshape."],["gk-stock.jpg","Raw square steel tube on the way to the shop."]]}]],
+  ["Build and testing",["I learned MIG welding to build the frame, practising on scrap steel until the welds looked right. After cutting every member to length, we laid the frame out flat and tack-welded it to check alignment before running full welds on every joint.","With the frame done we added the seat, steering column and tie rods, then mounted the engine. Once everything was assembled, we got it up to 30 mph."],
+   [{r:"3/4",i:[["gk-grinding.jpg","Cutting and prepping frame members."],["gk-weld-test.jpg","MIG practice welds on scrap steel."]]},
+    {r:"3/4",i:[["gk-layout.jpg","Base frame laid out and tacked for alignment."],["gk-frame.jpg","Fully welded frame with seat back and roll hoop."]]},
+    {r:"4/3",i:[["gk-finished.jpg","Finished kart with the 212 cc engine mounted."],{ph:"Action shot of the kart running at speed"}]}]]],
+ spec:[["Timeline","Sep 2023 – Apr 2024"],["Role","Design lead"],["Team","2"],["Engine","212 cc · 6.5 hp"],["Drive","Clutch + chain"],["Brake","Band"],["Top speed","30 mph"],["Weight","< 150 lb"],["Budget","< $1,000"],["Suppliers","5+"],["CAD","Onshape · SolidWorks"]],
+ tags:["Onshape","Frame design","Steering geometry","Drive systems","Sourcing","Budgeting","MIG welding","Fabrication"],
+ next:"fpv-drone"}};
+const card=(p,i)=>`
+ <a class="card" href="#${p.id}" aria-label="${esc(p.t)}">
+  <div class="img"><span class="idx">P-${String(i+1).padStart(2,"0")}</span>
+   ${p.img?`<img src="assets/images/site/${p.img}" alt="${esc(p.t)}" loading="lazy">`:`<span class="ph">Photo needed</span>`}</div>
+  <div class="body">
+   <div class="meta"><span>${esc(p.d)}</span><span>${esc(p.tag)}</span></div>
+   <h3>${esc(p.t)}</h3><p class="desc">${esc(p.x)}</p>
+   <div class="specs">${p.s.map(r=>`<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join("")}</div>
+   <span class="cta">${D[p.id]?"Open →":"Page coming soon"}</span>
+  </div></a>`;
+document.getElementById("cards").innerHTML=P.slice(0,4).map((p,i)=>card(p,i)).join("");
+document.getElementById("cards2").innerHTML=P.slice(4).map((p,i)=>card(p,i+4)).join("");
+document.getElementById("tl").innerHTML=E.map(e=>`
+ <div class="tl-row"><div class="tl-date">${esc(e[0])}</div>
+  <div><p class="tl-role">${esc(e[1])}</p><p class="tl-org">${esc(e[2])}</p><p class="tl-desc">${esc(e[3])}</p></div></div>`).join("");
+const IC={
+ robot:'<rect x="7" y="8" width="10" height="9" rx="1"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="12" r="1"/><path d="M12 8V5M10.5 4.5h3M7 12H4M17 12h3M9 17v3M15 17v3"/>',
+ ai:'<rect x="6" y="6" width="12" height="12" rx="1"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/>',
+ ml:'<circle cx="5" cy="7" r="1.6"/><circle cx="5" cy="17" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="12" r="1.6"/><path d="M6.5 7.5 10.5 5.5M6.5 7.5l4 4M6.5 16.5l4-4M6.5 16.5l4 2M13.5 5.5l4 5.5M13.5 12h4M13.5 18.5l4-5.5"/>',
+ mfg:'<path d="M3 20h18M5 20V9l5 3V9l5 3V5h4v15"/><path d="M8 16h2M13 16h2"/>',
+ cad:'<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M12 12 20 7.5M12 12 4 7.5M12 12v9"/>',
+ aero:'<path d="M21 4 3 11l7 2 2 7 9-16z"/><path d="M10 13 21 4"/>',
+ mech:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="6"/>',
+ nuc:'<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-60 12 12)"/>',
+ pros:'<path d="M9 3h6l-1 7h-4z"/><path d="M10 10v4l-2 7M14 10v4l2 7"/><circle cx="12" cy="14" r="1.3"/>',
+ golf:'<path d="M8 21V3l8 3.5L8 10"/><ellipse cx="12" cy="21" rx="7" ry="1"/><circle cx="17" cy="18" r="1.2"/>',
+ tennis:'<circle cx="12" cy="12" r="9"/><path d="M5.5 5.8C9 8.5 9 15.5 5.5 18.2M18.5 5.8C15 8.5 15 15.5 18.5 18.2"/>',
+ ski:'<path d="M3 17 21 9M4 20l17-7.5"/><path d="M8 14l3-7M14 12l-1-6"/><circle cx="13" cy="4" r="1.3"/>',
+ hike:'<path d="M2 20 9 8l4 6 3-4 6 10z"/><path d="M7.5 10.5 9 12l1.5-1.5"/>',
+ sus:'<path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15z"/><path d="M5 19 13 11"/>',
+ teach:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M7 20l3-4M17 20l-3-4M7 9h6M7 12h4"/>',
+ learn:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
+ trans:'<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 20l-1.5-3M16 20l1.5-3"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/>',
+ more:'<path d="M12 5v14M5 12h14"/>'};
+const IN=[["AI","Frontier","ai"],["Robotics","Build","robot"],["Prosthetics","Impact","pros"],["Skiing","Outside","ski"],["Aerospace","Frontier","aero"],["3D design","Build","cad"],["Teaching","Impact","teach"],["Golf","Outside","golf"],["Machine learning","Frontier","ml"],["Manufacturing","Build","mfg"],["Sustainability","Impact","sus"],["Hiking","Outside","hike"],["Transportation","Frontier","trans"],["Mechanical systems","Build","mech"],["Learning","Impact","learn"],["Tennis","Outside","tennis"],["Nuclear","Frontier","nuc"]];
+const CATS=["All","Build","Frontier","Impact","Outside"];
+document.getElementById("parts").innerHTML=IN.map((x,i)=>`<div class="part" data-c="${x[1]}"><div class="part-top"><span>ITEM ${String(i+1).padStart(2,"0")}</span><span>QTY 1</span></div><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x[2]]}</svg><div class="part-name">${esc(x[0])}</div><div class="part-cat">${esc(x[1])}</div></div>`).join("")+`<div class="part more" data-c="*"><div class="part-top"><span>ITEM ${IN.length+1}+</span><span>QTY TBD</span></div><svg viewBox="0 0 24 24" aria-hidden="true">${IC.more}</svg><div class="part-name">And more</div><div class="part-cat">Always adding</div></div>`;
+const flt=document.getElementById("flt"),ct=document.getElementById("bomct");
+flt.innerHTML=CATS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c==="All"}">${c}</button>`).join("");
+function filt(c){let n=0;document.querySelectorAll(".part").forEach(p=>{const on=c==="All"||p.dataset.c===c||p.dataset.c==="*";p.classList.toggle("dim",!on);if(on&&p.dataset.c!=="*")n++});
+ flt.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));ct.textContent=`${n} of ${IN.length} items shown`}
+flt.addEventListener("click",e=>{const b=e.target.closest("button");if(b)filt(b.dataset.c)});filt("All");
 
-      <div class="projects-grid">
-        <a href="projects/me360-cartesian-robot.html" class="project-card reveal">
-          <div class="project-card-image">
-            <img
-              src="assets/images/me360/cartesian/hero-dealer.jpg"
-              alt="Poker chip dealer robot on a green felt table"
-            />
-          </div>
-          <div class="project-card-body">
-            <p class="project-date">Sep 2026 — Oct 2026</p>
-            <h3 class="project-name">Poker Chip Dealer</h3>
-            <p class="project-desc">
-              A three-axis Cartesian robot that sweeps chips out of
-              color-sorted sleeves and deals them to players. Team project for
-              BU's ME360 Electromechanical Design.
-            </p>
-            <ul class="project-skills">
-              <li>Stepper Motors</li>
-              <li>3D Printing</li>
-              <li>G-code</li>
-            </ul>
-            <span class="project-view-link">View project →</span>
-          </div>
-        </a>
-
-        <a href="projects/design-build-fly.html" class="project-card reveal">
-          <div class="project-card-image">
-            <img
-              src="assets/images/design-build-fly/IMG_3533.jpeg"
-              alt="Design Build Fly competition aircraft"
-            />
-          </div>
-          <div class="project-card-body">
-            <p class="project-date">Sep 2024 — Apr 2025</p>
-            <h3 class="project-name">Design Build Fly · AIAA Competition</h3>
-            <p class="project-desc">
-              Designed battery housing and a latch mechanism mount for an
-              autonomous drone, and assembled 3D-printed carbon-fiber-reinforced
-              wings with active servo flap control.
-            </p>
-            <ul class="project-skills">
-              <li>Onshape CAD</li>
-              <li>Carbon Fiber Layup</li>
-              <li>Servo Systems</li>
-            </ul>
-            <span class="project-view-link">View project →</span>
-          </div>
-        </a>
-
-        <a href="projects/tap-holder.html" class="project-card reveal">
-          <div class="project-card-image">
-            <img
-              src="assets/images/tap-holder/tap-holder.png"
-              alt="Machined tap holder"
-            />
-          </div>
-          <div class="project-card-body">
-            <p class="project-date">Jan 2025 — Apr 2025</p>
-            <h3 class="project-name">Machined Tap Holder</h3>
-            <p class="project-desc">
-              Manufactured a precision tap holder from raw metal stock,
-              achieving tolerances of ±0.001″ across all milling, threading, and
-              lathe operations.
-            </p>
-            <ul class="project-skills">
-              <li>Manual Milling</li>
-              <li>Lathe Operations</li>
-              <li>Precision Manufacturing</li>
-            </ul>
-            <span class="project-view-link">View project →</span>
-          </div>
-        </a>
-
-        <a href="projects/go-kart.html" class="project-card reveal">
-          <div class="project-card-image">
-            <img
-              src="assets/images/go-kart/IMG_9382.jpeg"
-              alt="Finished go-kart"
-            />
-          </div>
-          <div class="project-card-body">
-            <p class="project-date">Sep 2023 — Apr 2024</p>
-            <h3 class="project-name">Go-Kart · Personal Project</h3>
-            <p class="project-desc">
-              Led a two-person team to design and build a go-kart capable of 30
-              mph under 200 lbs, modeling all major systems in Onshape within a
-              $1,000 budget.
-            </p>
-            <ul class="project-skills">
-              <li>Onshape CAD</li>
-              <li>Systems Design</li>
-              <li>Fabrication</li>
-            </ul>
-            <span class="project-view-link">View project →</span>
-          </div>
-        </a>
-
-        <a href="projects/fpv-drone.html" class="project-card reveal">
-          <div class="project-card-image">
-            <img
-              src="assets/images/fpv-drone/70293165103__4E50DEF9-37DD-492E-A39E-81FB7CC3E664.jpeg"
-              alt="FPV racing drone build"
-            />
-          </div>
-          <div class="project-card-body">
-            <p class="project-date">Nov 2022 — Jun 2023</p>
-            <h3 class="project-name">FPV Drone Program · Co-Leader</h3>
-            <p class="project-desc">
-              Designed 3+ micro-drone templates and self-taught soldering to
-              build a 5-inch propeller FPV racing drone from scratch.
-            </p>
-            <ul class="project-skills">
-              <li>Drone Design</li>
-              <li>Soldering</li>
-              <li>FPV Systems</li>
-            </ul>
-            <span class="project-view-link">View project →</span>
-          </div>
-        </a>
-
-        <a href="projects/rubiks-cube.html" class="project-card reveal">
-          <div class="project-card-image">
-            <img
-              src="assets/images/rubiks-cube/rubiks-cube.png"
-              alt="Rubik's Cube CAD model"
-            />
-          </div>
-          <div class="project-card-body">
-            <p class="project-date">Sep 2022 — Apr 2023</p>
-            <h3 class="project-name">Rubik's Cube · CAD Study</h3>
-            <p class="project-desc">
-              Modeled all four core components of a functional Rubik's cube in
-              Onshape and iterated through multiple 3D-printed prototypes to
-              refine connection geometry.
-            </p>
-            <ul class="project-skills">
-              <li>Onshape CAD</li>
-              <li>Assembly Design</li>
-              <li>3D Printing</li>
-            </ul>
-            <span class="project-view-link">View project →</span>
-          </div>
-        </a>
-
-        <a href="projects/additional.html" class="project-card reveal">
-          <div class="project-card-image">
-            <img
-              src="assets/images/ballon-car/IMG_4455.jpeg"
-              alt="Balloon propulsion car"
-            />
-          </div>
-          <div class="project-card-body">
-            <p class="project-date">Various</p>
-            <h3 class="project-name">Additional Projects</h3>
-            <p class="project-desc">
-              Truss Analysis Program, Balloon Propulsion Car, Marble Run, and
-              Board Game — spanning structural computation, thermodynamics, and
-              product fabrication.
-            </p>
-            <ul class="project-skills">
-              <li>Python / MATLAB</li>
-              <li>Structural Analysis</li>
-              <li>Product Fabrication</li>
-            </ul>
-            <span class="project-view-link">View project →</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <div class="section-header reveal">
-        <span class="section-num">03 //</span>
-        <h2 class="section-title">Experience</h2>
-      </div>
-      <div class="exp-list reveal">
-        <div class="exp-item">
-          <div class="exp-date">Sep 2023 — May 2024</div>
-          <div>
-            <p class="exp-role">Senior CAD Instructor</p>
-            <p class="exp-org">High School Engineering Program</p>
-            <p class="exp-desc">
-              Co-led a team of 8 seniors across 5 classes, preparing curriculum
-              and supporting projects. Managed 3+ 3D printers and ran
-              competitive events including a CO₂ car race and design-build
-              challenge.
-            </p>
-          </div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-date">Dec 2021 — Present</div>
-          <div>
-            <p class="exp-role">Head Ski Instructor</p>
-            <p class="exp-org">Quechee Ski School</p>
-            <p class="exp-desc">
-              Taught private and group ski lessons to children ages 3–14,
-              adapting instruction to a wide range of ability levels.
-            </p>
-          </div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-date">Jun 2020 — Present</div>
-          <div>
-            <p class="exp-role">Tennis & Golf Coach</p>
-            <p class="exp-org">The Quechee Club</p>
-            <p class="exp-desc">
-              Coached junior golf and tennis programs, managing 10+ private
-              lesson clients per summer through word-of-mouth referrals.
-            </p>
-          </div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-date">Jul 2022 — Aug 2023</div>
-          <div>
-            <p class="exp-role">Leader in Training</p>
-            <p class="exp-org">Vermont Institute of Natural Science</p>
-            <p class="exp-desc">
-              Volunteered 120+ hours over two summers running lessons and
-              managing camp groups during live wildlife demonstrations.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="contact-section">
-      <div class="contact-grid">
-        <div class="reveal">
-          <h2 class="contact-headline">
-            Let's build<br /><span>something</span><br />together.
-          </h2>
-          <p class="contact-body">
-            Open to internships, research positions, and collaborative projects
-            in mechanical and systems engineering, robotics, or manufacturing.
-            Based in Boston, MA.
-          </p>
-          <a
-            href="assets/Evan_Stratemeyer_Resume.pdf"
-            target="_blank"
-            class="btn btn-primary"
-            >View Resume</a
-          >
-        </div>
-        <div class="contact-links reveal">
-          <a href="mailto:evanstratemeyer@icloud.com" class="contact-link"
-            ><span class="contact-link-icon">✉</span
-            >evanstratemeyer@icloud.com</a
-          >
-          <a href="tel:7816588872" class="contact-link"
-            ><span class="contact-link-icon">✆</span>781.658.8872</a
-          >
-          <a
-            href="https://linkedin.com/in/evanstratemeyer"
-            target="_blank"
-            class="contact-link"
-            ><span class="contact-link-icon">in</span
-            >linkedin.com/in/evanstratemeyer</a
-          >
-          <div class="contact-link contact-link-static">
-            <span class="contact-link-icon">📍</span>Arlington, MA · Boston
-            University '28
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <p>© 2026 Evan Stratemeyer · Mechanical Engineering</p>
-      <p>Boston University · College of Engineering</p>
-    </footer>
-
-    <script src="js/main.js"></script>
-  </body>
+const row=(k,v)=>`<div class="row"><span class="k">${esc(k)}</span><span class="dots"></span><span class="v">${esc(v)}</span></div>`;
+const pv=document.getElementById("pv");
+let fn=0;
+const fig=(f,r)=>{fn++;const n=`FIG ${String(fn).padStart(2,"0")}`;
+ if(f.vid)return `<figure class="fig2"><div class="fi" style="aspect-ratio:${r}"><video src="assets/images/site/${f.vid}" autoplay muted loop playsinline aria-label="${esc(f.cap)}"></video></div><figcaption><b>${n}</b><span>${esc(f.cap)}</span></figcaption></figure>`;
+ if(f.svg)return `<figure class="fig2"><div class="fi auto">${f.svg}</div><figcaption><b>${n}</b><span>${esc(f.cap)}</span></figcaption></figure>`;
+ if(f.ph)return `<figure class="fig2 phf"><div class="fi" style="aspect-ratio:${r}"><div class="phx"><span class="lbl">Photo needed</span><span>${esc(f.ph)}</span></div></div><figcaption><b>${n}</b><span>Placeholder</span></figcaption></figure>`;
+ return `<figure class="fig2"><div class="fi" style="aspect-ratio:${r}"><img src="assets/images/site/${f[0]}" alt="${esc(f[1])}" loading="lazy"></div><figcaption><b>${n}</b><span>${esc(f[1])}</span></figcaption></figure>`};
+function show(){fn=0;
+ const id=location.hash.slice(1),d=D[id];
+ if(!d){const was=document.body.classList.contains("proj");document.body.classList.remove("proj");const el=id&&document.getElementById(id);if(el){if(was)el.scrollIntoView()}else if(was)scrollTo(0,0);return}
+ const i=P.findIndex(p=>p.id===id),p=P[i]||{id,t:d.short||"",d:""},nx=d.page?{id:"projects",t:"See the engineering work"}:(P.find(q=>q.id===d.next&&D[q.id])||P.slice(i+1).concat(P).find(q=>D[q.id]&&q.id!==id)||p);
+ pv.innerHTML=`<a class="back" href="${d.page?"#about":"#projects"}">${d.page?"← Back to home":"← All projects"}</a>
+ <div class="ph-hero"><div class="ph-txt"><div class="lbl kicker">${d.page?esc(d.kicker):`P-${String(i+1).padStart(2,"0")} · ${esc(p.d)} · ${esc(d.kicker)}`}</div>
+  <h1>${d.title}</h1><p class="lede ${d.lede.startsWith("~")?"dl":""}" style="margin:0">${esc(d.lede.replace(/^~/,""))}</p></div>
+  <div class="ph-img">${d.hero.ph?`<div class="phx"><span class="lbl">Photo needed</span><span>${esc(d.hero.ph)}</span></div>`:`<img src="assets/images/site/${d.hero[0]}" alt="${esc(d.hero[1])}">`}</div>
+  <div class="kpis">${d.kpi.map(k=>`<div><b>${esc(k[0])}</b><span class="lbl">${esc(k[1])}</span></div>`).join("")}</div></div>
+ <div class="pbody"><div class="pmain">
+  ${d.sec.filter(s=>s[1].some(t=>!t.startsWith("~"))||(s[2]||[]).length).map((s,j)=>`<h2><span class="num">${String(j+1).padStart(2,"0")}</span>${esc(s[0])}</h2>${s[1].map(t=>t.startsWith("```")?`<pre class="code"><span class="lbl">G-code · dealing program</span>${esc(t.slice(3))}</pre>`:t.startsWith("~")?"":`<p>${esc(t)}</p>`).join("")}${(s[2]||[]).map(rw=>`<div class="frow${rw.r==="9/16"?" tall":""}" style="--n:${rw.i.length}">${rw.i.map(f=>fig(f,rw.r)).join("")}</div>`).join("")}`).join("")}
+ </div><aside class="side">
+  <div class="box"><div class="spec-head"><span>${d.specT||"Specification"}</span><span>${esc(d.specR||p.t.split(" ").pop())}</span></div>${d.spec.map(r=>row(r[0],r[1])).join("")}</div>
+  <div class="box"><div class="spec-head"><span>${d.tagsT||"Skills used"}</span><span>${d.tags.length}</span></div><div class="tags">${d.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>
+ </aside></div>
+ <a class="next" href="#${nx.id}"><div><div class="lbl">${d.page?"Next":"Next project"}</div><strong>${esc(nx.t)}</strong></div><span class="arr">→</span></a>`;
+ document.body.classList.add("proj");scrollTo(0,0);
+}
+addEventListener("hashchange",show);show();
+}
+</script>
+</body>
 </html>
