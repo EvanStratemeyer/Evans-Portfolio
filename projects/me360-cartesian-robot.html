@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cartesian Motion System · ME360 — Evan Stratemeyer</title>
+    <title>Poker Chip Dealer · ME360 — Evan Stratemeyer</title>
     <link rel="stylesheet" href="../css/styles.css" />
   </head>
   <body>
@@ -33,19 +33,21 @@
           <span class="project-hero-date">Sep 2026 — Oct 2026</span>
           <span class="tag">ME360 · Entry 01 · Team</span>
         </div>
-        <h1 class="project-hero-title">Cartesian Motion System</h1>
+        <h1 class="project-hero-title">Poker Chip Dealer</h1>
         <p class="project-hero-subtitle">
-          A three-axis robot small enough to carry in a backpack, built from
-          aluminum extrusion, stepper motors, timing belts and 3D-printed
-          parts, and driven by G-code.
+          A three-axis Cartesian robot that pulls chips from color-sorted
+          storage sleeves and deals them out to players, built from aluminum
+          extrusion, stepper motors, timing belts and 3D-printed parts, and
+          driven by G-code.
         </p>
       </div>
       <div style="position: relative; z-index: 1">
-        <!-- HERO: replace with the best photo of the finished machine -->
-        <div class="photo-placeholder" style="margin-bottom: 0">
-          <span class="photo-icon">📷</span>
-          <span>Finished machine photo</span>
-        </div>
+        <img
+          src="../assets/images/me360/cartesian/hero-dealer.jpg"
+          alt="Finished poker chip dealer: red 3D-printed parts on aluminum extrusion over a green felt table, with chip storage sleeves on the backboard"
+          class="project-image"
+          style="margin-bottom: 0"
+        />
       </div>
     </div>
 
@@ -69,10 +71,16 @@
             demonstrated it working in class.
           </p>
         </div>
-        <div class="todo-box">
-          <strong>Evan to write</strong>
-          One or two sentences on the task your robot performed and what the
-          end effector was (gripper, pen, extruder, etc.).
+        <div class="project-text">
+          <p>
+            Our team (Russell, Julian, Ethan and me) built a poker chip
+            dealer. Chips are stored by color in sleeves along the back of the
+            table. The carriage drives a delivery sleeve under a storage
+            sleeve, a rotary sweeper pushes chips from the bottom of the stack
+            into it, and the machine carries the stack out to a player's spot
+            on the felt. A rack and pinion then lifts the delivery sleeve to
+            leave the chips behind.
+          </p>
         </div>
 
         <p class="project-section-title">Objectives</p>
@@ -86,10 +94,43 @@
           </ul>
         </div>
 
+        <p class="project-section-title">Warm-Up: Plotter Exercise</p>
+        <div class="project-text">
+          <p>
+            Before the project, each team built a quick two-axis pen plotter
+            from foam board, aluminum extrusion and lead-screw stepper stages.
+            It was our first time getting stepper motors, a control board and
+            G-code working together, and the dealer reuses the same X-Y layout.
+          </p>
+        </div>
+        <div class="media-grid">
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/cartesian/plotter-build.jpg"
+              alt="Lead-screw linear stage with stepper motor on foam board"
+              class="project-image"
+            />
+            <figcaption>Lead-screw stage for the plotter, Sep 17</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/cartesian/plotter-drawing.jpg"
+              alt="Finished pen plotter drawing on paper"
+              class="project-image"
+            />
+            <figcaption>Plotter drawing from G-code, Sep 19</figcaption>
+          </figure>
+        </div>
+
         <p class="project-section-title">Concept &amp; Design</p>
         <div class="project-text">
           <p>
-            We started with sketches of possible layouts and then modeled the
+            We brainstormed a long list of tasks (a braille embosser, a pancake
+            batter dropper, a cookie decorator, a dice roller) before settling
+            on the chip dealer. Our unified concept sketch split the problem
+            into two chip transfers: storage sleeve to delivery sleeve, using a
+            rotating sweeper, and delivery sleeve to player, using a rack and
+            pinion that lifts the sleeve off the stack. We then modeled the
             first linear stage in CAD. Each axis uses a carriage that rides
             directly on the aluminum extrusion and is pulled by a GT2 timing
             belt looped around a pulley on the stepper motor at one end and an
@@ -97,13 +138,17 @@
             kept the part count and machining to a minimum.
           </p>
         </div>
-        <div class="media-grid">
-          <div class="photo-placeholder">
-            <span class="photo-icon">✏️</span><span>Concept sketch</span>
-          </div>
-          <div class="photo-placeholder">
-            <span class="photo-icon">🖥</span><span>Full assembly CAD</span>
-          </div>
+        <figure class="media-figure">
+          <img
+            src="../assets/images/me360/cartesian/concept-sketch.jpg"
+            alt="Team concept sketch showing chip sweeper designs, sleeve lift mechanism, isometric view and delivery path"
+            class="project-image"
+            style="aspect-ratio: auto; object-fit: contain; background: #fff"
+          />
+          <figcaption>Unified concept sketch, Sep 29</figcaption>
+        </figure>
+        <div class="photo-placeholder">
+          <span class="photo-icon">🖥</span><span>Screenshot of the full CAD assembly (Onshape)</span>
         </div>
 
         <p class="project-section-title">My Parts: X-Axis Stage</p>
@@ -161,37 +206,109 @@
           </p>
         </div>
         <div class="media-grid">
-          <div class="photo-placeholder">
-            <span class="photo-icon">📷</span><span>Printed parts / first stage</span>
-          </div>
-          <div class="photo-placeholder">
-            <span class="photo-icon">📷</span><span>Assembly in progress</span>
-          </div>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/cartesian/first-stage.jpg"
+              alt="First belt-driven linear stage on aluminum extrusion"
+              class="project-image"
+            />
+            <figcaption>First belt-driven stage</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/cartesian/printed-parts.jpg"
+              alt="3D-printed red parts laid out before assembly, including the sweeper and delivery sleeve"
+              class="project-image"
+            />
+            <figcaption>Printed parts before assembly</figcaption>
+          </figure>
         </div>
+        <figure class="media-figure">
+          <img
+            src="../assets/images/me360/cartesian/assembly-top.jpg"
+            alt="Top-down view of the three axes assembled on the table"
+            class="project-image"
+          />
+          <figcaption>All three axes assembled, before wiring</figcaption>
+        </figure>
+        <div class="media-grid">
+          <figure class="media-figure">
+            <div class="video-embed" style="aspect-ratio: 16/10">
+              <video src="../assets/images/me360/cartesian/motion-test-7962.mp4" autoplay muted loop playsinline></video>
+            </div>
+            <figcaption>First motion test, Oct 13</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <div class="video-embed" style="aspect-ratio: 16/10">
+              <video src="../assets/images/me360/cartesian/motion-test-7964.mp4" autoplay muted loop playsinline></video>
+            </div>
+            <figcaption>Motion test with the delivery sleeve mounted</figcaption>
+          </figure>
+        </div>
+
+        <p class="project-section-title">End Effector</p>
+        <div class="project-text">
+          <p>
+            The delivery sleeve rides on the carriage with its own stepper. A
+            three-arm rotor sweeps a chip out from under a storage sleeve and
+            into the delivery sleeve, and a pinion on the motor drives a rack
+            on the sleeve to raise it and release the stack at a player's spot.
+          </p>
+        </div>
+        <figure class="media-figure">
+          <img
+            src="../assets/images/me360/cartesian/end-effector.jpg"
+            alt="Close-up of the delivery sleeve, stepper and yellow pinion on the carriage"
+            class="project-image"
+          />
+          <figcaption>Delivery sleeve with rack-and-pinion lift</figcaption>
+        </figure>
 
         <p class="project-section-title">Electronics &amp; Control</p>
         <div class="project-text">
           <p>
-            The stepper motors are driven by an MKS Base control board running
-            3D-printer firmware. Paths were written as G-code and sent from
-            Repetier Host, which turns each line of code into coordinated
-            moves of the three motors.
+            The steppers are driven by a 3D-printer control board running
+            printer firmware, mounted on the backboard. Paths were written as
+            G-code and sent from Repetier Host. The end-effector motors run on
+            the board's extruder outputs, so the program switches between them
+            with tool changes (<code>T0</code>, <code>T1</code>) and moves them
+            with <code>E</code> values. Our dealing program:
           </p>
         </div>
+        <pre class="code-block"><code>T0 F1500
+G1 E60
+G1 X100 Y100 F12000
+G1 Z135
+G1 X0 Y0
+G1 E100 F1500
+G1 X100 Y100 F10000
+G1 X140 Y140 Z100 E2
+T1
+G1 E42
+G1 X140 Y140 Z0 E2
+T0
+G1 E0
+G1 X0 Y0</pre>
         <div class="todo-box">
           <strong>Evan to check</strong>
-          Which firmware configuration did you use (Configuration_02 at 80
-          steps/mm, or Configuration_05)? Add the steps/mm and how the end
-          effector was switched (servo, solenoid on a PWM pin, etc.).
+          The extruder-output wiring is inferred from the G-code. Confirm it,
+          add a sentence on what each move does (which axis lifts the sleeve,
+          what <code>E</code> drives under <code>T0</code> vs <code>T1</code>),
+          and the firmware configuration and steps/mm you used.
         </div>
-        <div class="photo-placeholder">
-          <span class="photo-icon">📷</span><span>Wiring / control board photo</span>
-        </div>
+        <figure class="media-figure">
+          <img
+            src="../assets/images/me360/cartesian/control-board.jpg"
+            alt="Control board with plug-in stepper drivers mounted in a printed enclosure"
+            class="project-image"
+          />
+          <figcaption>Control board and stepper drivers on the backboard</figcaption>
+        </figure>
 
         <p class="project-section-title">Demo Day</p>
         <!-- Replace with: <div class="video-embed"><iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe></div> -->
         <div class="photo-placeholder" style="aspect-ratio: 16/9">
-          <span class="photo-icon">🎬</span><span>Demo video, Oct 22</span>
+          <span class="photo-icon">🎬</span><span>Demo day video, Oct 22 (chips being dealt to a player)</span>
         </div>
 
         <p class="project-section-title">Evaluation &amp; Future Work</p>
@@ -214,10 +331,13 @@
             <strong>My Role</strong>X-axis stage design
           </div>
           <div class="detail-item">
+            <strong>Travel</strong>X 150 mm · Y 290 mm
+          </div>
+          <div class="detail-item">
             <strong>Motion</strong>Stepper motors, GT2 belts
           </div>
           <div class="detail-item">
-            <strong>Controller</strong>MKS Base + Repetier Host
+            <strong>Controller</strong>Printer board + Repetier Host
           </div>
           <div class="detail-item">
             <strong>Structure</strong>Aluminum extrusion
@@ -226,6 +346,7 @@
 
         <p class="project-section-title">Skills Used</p>
         <div class="sidebar-tags">
+          <span class="sidebar-tag">Onshape</span>
           <span class="sidebar-tag">SolidWorks</span>
           <span class="sidebar-tag">3D Printing</span>
           <span class="sidebar-tag">Linear Stages</span>

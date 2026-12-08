@@ -1238,3 +1238,18 @@ footer p {
     grid-template-columns: 1fr;
   }
 }
+
+.code-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+  margin: 0 0 1.5rem;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.project-text code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}

@@ -187,13 +187,44 @@
           speed.
         </div>
         <div class="media-grid">
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/base-plate-drawing.jpg"
+              alt="Dimensioned drawing of the cart base plate, 3.937 by 8.465 inches, with motor and wheel mounting holes"
+              class="project-image"
+              style="object-fit: contain; background: #fff"
+            />
+            <figcaption>Cart base plate drawing (in), exported to DXF for cutting</figcaption>
+          </figure>
           <div class="photo-placeholder">
-            <span class="photo-icon">📷</span><span>Build in progress</span>
-          </div>
-          <div class="photo-placeholder">
-            <span class="photo-icon">📷</span><span>Drivetrain / electronics</span>
+            <span class="photo-icon">📷</span><span>Isometric shot of the finished cart with the bar on it</span>
           </div>
         </div>
+        <div class="photo-placeholder">
+          <span class="photo-icon">📷</span><span>Close-up of the drivetrain and electronics (motor, encoder, Arduino, driver)</span>
+        </div>
+
+        <p class="project-section-title">Encoder Exercises</p>
+        <div class="project-text">
+          <p>
+            Two short labs set up the feedback loop used on the cart. The gear
+            motor's encoder gives 240 pulses per output-shaft revolution
+            (1.5° each, after the 20:1 gearbox). An interrupt on one encoder
+            channel counts pulses up or down depending on the other channel,
+            and the first sketch turns the change in count over 100 ms into
+            speed in rpm. The second used the same count for proportional
+            position control: drive the motor with a PWM signal equal to a gain
+            (K<sub>p</sub> = 3) times the remaining error, in the direction of
+            the target, capped at full duty.
+          </p>
+        </div>
+        <pre class="code-block"><code>double getSpeed() {
+  long c0 = counter;
+  delay(100);                        // 0.1 s window
+  long c1 = counter;
+  double w = (c1 - c0) / 0.1;        // pulses per second
+  return w * 60.0 * 1.5 / 360.0;     // rpm (1.5 deg per pulse)
+}</code></pre>
 
         <p class="project-section-title">Speed Control</p>
         <div class="project-text">
