@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motor Speed Control Cart · ME360 — Evan Stratemeyer</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="nav-logo" href="../index.html">Evan Stratemeyer</a>
+      <ul class="nav-links">
+        <li><a href="../index.html#home">Home</a></li>
+        <li><a href="../index.html#aboutme">About Me</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div
+      class="project-hero"
+      style="
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      "
+    >
+      <div class="project-hero-content">
+        <a href="me360.html" class="back-link">← Back to ME360</a>
+        <div class="project-hero-meta">
+          <span class="project-hero-date">Nov 2026 — Dec 2026</span>
+          <span class="tag">ME360 · Entry 03 · Individual + Team</span>
+        </div>
+        <h1 class="project-hero-title">Motor Speed Control Cart</h1>
+        <p class="project-hero-subtitle">
+          A motorized cart that carries a loose, standing 1 ft aluminum bar 10
+          ft and back as fast as possible without letting it tip over,
+          designed in simulation first and then built and raced in class.
+        </p>
+      </div>
+      <div style="position: relative; z-index: 1">
+        <!-- HERO: the finished cart with the bar standing on it -->
+        <div class="photo-placeholder" style="margin-bottom: 0">
+          <span class="photo-icon">📷</span>
+          <span>Finished cart with bar</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-body">
+      <div class="project-main">
+        <!-- Fill in the numbers once you have them -->
+        <div class="highlight-box">
+          <p>
+            Simulated 10 ft cycle: __ s · Measured 10 ft cycle: __ s ·
+            Competition run (__ ft): __ s
+          </p>
+        </div>
+
+        <p class="project-section-title">What Is This Project About?</p>
+        <div class="project-text">
+          <p>
+            Imagine carrying a tall glass on a tray: speed up too fast and it
+            falls backward, stop too hard and it falls forward. This project
+            is the same problem in engineering form. A 1 ft piece of 80/20
+            aluminum extrusion stands loose on a platform, held only by gravity
+            and friction at its base, with no glue, fasteners or side
+            supports. The cart has to carry it to a point 5–10 ft away and back,
+            stop to stop, in the shortest time possible, and the bar must still
+            be standing at the end.
+          </p>
+          <p>
+            The project had two halves: an individual design and simulation in
+            SolidWorks Motion, and a team build in which we turned the best
+            design into a real cart with closed-loop motor speed control.
+          </p>
+        </div>
+
+        <p class="project-section-title">Objectives</p>
+        <div class="project-text">
+          <ul>
+            <li>Find the fastest acceleration the bar can survive, by hand and in simulation</li>
+            <li>Design a cart in SolidWorks and find its minimum cycle time with a motion study</li>
+            <li>Choose wheel size and motor speed for the fastest velocity profile</li>
+            <li>Build the cart and control its speed with feedback on an Arduino</li>
+            <li>Compete on a 10 ft test and a random 5–10 ft distance set on demo day</li>
+          </ul>
+        </div>
+
+        <p class="project-section-title">Stage 1: How Fast Can It Accelerate?</p>
+        <div class="project-text">
+          <p>
+            Before any CAD, I modeled the bar as a rigid block on an
+            accelerating platform. When the platform accelerates, the bar's
+            inertia tries to rotate it about its back edge; it tips once that
+            moment is larger than the moment of its weight about the same edge.
+            Setting the two equal gives the largest acceleration the cart can
+            use, which became the number every later stage was checked against.
+          </p>
+        </div>
+        <div class="todo-box">
+          <strong>Evan to add</strong>
+          Your free-body diagram (photo of the sketch), the equation you got,
+          and your value of the maximum acceleration in ft/s² and m/s².
+        </div>
+        <div class="photo-placeholder">
+          <span class="photo-icon">✏️</span><span>Free-body diagram sketch</span>
+        </div>
+
+        <p class="project-section-title">Stages 2–3: Simulating the Tipping Point</p>
+        <div class="project-text">
+          <p>
+            I built a simple SolidWorks assembly of a floor, a platform and the
+            bar, attaching the bar with mates that let it tip without
+            over-constraining the model (no contact forces, which are slow and
+            unstable). A linear motor drove the platform at increasing
+            accelerations while I monitored the vertical reaction forces at the
+            front and back of the bar's base. The bar starts to tip when the
+            force at one edge drops to zero, so the model finds the limit
+            without the bar actually falling.
+          </p>
+        </div>
+        <div class="todo-box">
+          <strong>Evan to add</strong>
+          The acceleration where the simulation showed tipping, how it
+          compared with Stage 1, and what you changed if they disagreed.
+        </div>
+        <div class="media-grid">
+          <div class="photo-placeholder">
+            <span class="photo-icon">🖥</span><span>Assembly screenshot</span>
+          </div>
+          <div class="photo-placeholder">
+            <span class="photo-icon">📈</span><span>Reaction force plot</span>
+          </div>
+        </div>
+
+        <p class="project-section-title">Stages 4–5: Wheels and the Fastest Profile</p>
+        <div class="project-text">
+          <p>
+            Next I put my own cart design on wheels in SolidWorks. The wheels
+            are tied together with 1:1 gear mates and to the floor with a rack
+            and pinion mate, so a single rotary motor on one wheel drives the
+            whole cart.
+          </p>
+          <p>
+            The fastest way to cover a distance with a capped acceleration is
+            to accelerate as hard as allowed, hold top speed if the motor limits
+            it, and brake as hard as allowed. Using that velocity profile and a
+            motor top speed of 240 rpm, I solved for the wheel diameter that
+            gives the needed linear speed and ran the full 10 ft and back cycle
+            in the motion study to confirm the bar never tips.
+          </p>
+        </div>
+        <div class="todo-box">
+          <strong>Evan to add</strong>
+          Wheel diameter, top speed, the motor speed profile you applied, and
+          your record simulated cycle time. Send Claude the numbers and a plot
+          of the velocity profile can be drawn for this spot.
+        </div>
+        <div class="media-grid">
+          <div class="photo-placeholder">
+            <span class="photo-icon">🖥</span><span>Cart CAD with wheels</span>
+          </div>
+          <div class="photo-placeholder">
+            <span class="photo-icon">📈</span><span>Velocity profile</span>
+          </div>
+        </div>
+        <div class="photo-placeholder" style="aspect-ratio: 16/9">
+          <span class="photo-icon">🎬</span><span>Motion study animation</span>
+        </div>
+
+        <p class="project-section-title">Team Build</p>
+        <div class="project-text">
+          <p>
+            The team picked the strongest individual design to build. The cart
+            is made from foam board and 3D-printed parts, with O-ring tires,
+            driven by a 12 V gear motor with an encoder and controlled by an
+            Arduino UNO with a motor driver.
+          </p>
+        </div>
+        <div class="todo-box">
+          <strong>Evan to write</strong>
+          Whose design was picked and why, what you personally built or
+          programmed, and the final wheel radius for the real motor's top
+          speed.
+        </div>
+        <div class="media-grid">
+          <div class="photo-placeholder">
+            <span class="photo-icon">📷</span><span>Build in progress</span>
+          </div>
+          <div class="photo-placeholder">
+            <span class="photo-icon">📷</span><span>Drivetrain / electronics</span>
+          </div>
+        </div>
+
+        <p class="project-section-title">Speed Control</p>
+        <div class="project-text">
+          <p>
+            The motor's speed is held with proportional feedback control. Every
+            100 ms the Arduino counts encoder pulses to measure the actual
+            speed in rpm, compares it with the target speed from the velocity
+            profile, and corrects the PWM output to the motor by a gain times
+            that error. Because the competition distance is only announced on
+            demo day, the target distance is a single variable in the sketch
+            that can be changed and re-uploaded in seconds.
+          </p>
+        </div>
+        <div class="todo-box">
+          <strong>Evan to add</strong>
+          Your gain value and how you tuned it, and a short excerpt of the
+          final code if you want to show it.
+        </div>
+
+        <p class="project-section-title">Competition</p>
+        <!-- Replace with: <div class="video-embed"><iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe></div> -->
+        <div class="photo-placeholder" style="aspect-ratio: 16/9">
+          <span class="photo-icon">🎬</span><span>Competition run video, Dec 10</span>
+        </div>
+
+        <p class="project-section-title">Results</p>
+        <div class="todo-box">
+          <strong>Evan to write</strong>
+          Simulated vs. measured cycle time for the 10 ft test, your
+          competition distance and time, and your own explanation of why the
+          real cart was faster or slower than the model.
+        </div>
+
+        <p class="project-section-title">Evaluation &amp; Future Work</p>
+        <div class="todo-box">
+          <strong>Evan to write</strong>
+          What worked, what didn't, and what you would change to go faster.
+        </div>
+      </div>
+
+      <div class="project-sidebar">
+        <p class="project-section-title">Details</p>
+        <div class="detail-list">
+          <div class="detail-item">
+            <strong>Timeline</strong>Nov 2 — Dec 10, 2026
+          </div>
+          <div class="detail-item">
+            <strong>Format</strong>Individual simulation + team build
+          </div>
+          <div class="detail-item">
+            <strong>Load</strong>1 ft 80/20 1010 bar, free-standing
+          </div>
+          <div class="detail-item">
+            <strong>Distance</strong>10 ft and back; 5–10 ft competition
+          </div>
+          <div class="detail-item">
+            <strong>Drive</strong>12 V gear motor with encoder
+          </div>
+          <div class="detail-item">
+            <strong>Controller</strong>Arduino UNO, proportional control
+          </div>
+          <div class="detail-item"><strong>Record Time</strong>__ s</div>
+        </div>
+
+        <p class="project-section-title">Skills Used</p>
+        <div class="sidebar-tags">
+          <span class="sidebar-tag">SolidWorks Motion</span>
+          <span class="sidebar-tag">Dynamics</span>
+          <span class="sidebar-tag">Motion Profiling</span>
+          <span class="sidebar-tag">Arduino</span>
+          <span class="sidebar-tag">Feedback Control</span>
+          <span class="sidebar-tag">Encoders</span>
+          <span class="sidebar-tag">Prototyping</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="me360.html" class="next-project">
+      <div>
+        <p class="next-label">Back to</p>
+        <p class="next-title">ME360 Overview</p>
+      </div>
+      <span class="next-arrow">→</span>
+    </a>
+
+    <footer>
+      <p>© 2026 Evan Stratemeyer · Mechanical Engineering</p>
+      <p>Boston University · College of Engineering</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>
