@@ -39,13 +39,13 @@ Evan reviews the preview and this branch in the morning.
 - [x] Site test script committed as `tools/check_site.js` (run on the branch build: 88 checks, 0 issues). Usage is in its header.
 - [x] Dark-mode review by eye. Fixed: the 4-up Rubik's render row is now 2×2 on phones (`.frow.quad`), and the DBF KPI label is shortened to "Carrier + drone" so it no longer wraps to 3 lines. White-background CAD renders in dark mode were left as-is, to match the existing go-kart and dealer renders.
 - [x] Videos over 500 KB looked at; **left unchanged** (see Decisions)
-- [ ] Final pass: update the morning report with the local-only commits; make sure the branch build still equals a fresh build of the master draft
+- [x] Final pass: the morning report now covers the local-only commits and the video decision. Branch `index.html` still equals a fresh build of the master draft (`cmp`). All 81 assets referenced by the production build exist. Preview republished (version `1796715898-43d8`).
 
 ## Done
 See the checked items. Branch `index.html` = a fresh build of the master draft, verified with `cmp`.
 
 ## In progress
-Nothing half-done.
+Nothing half-done. **All checklist items are complete.** What remains is Evan's review, then the release steps in section 5 of the morning report.
 
 ## Decisions
 - **Branch:** reused `overnight-drafts` instead of creating a new `overnight-*` branch. It already holds tonight's work, the original task named it, and it fits the naming pattern.
