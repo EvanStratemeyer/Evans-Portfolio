@@ -257,8 +257,8 @@ pre.code .lbl{display:block;margin-bottom:.4rem}
 .more-me{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.9rem;margin:var(--s3) 0 0 3rem;min-height:46px;padding:.8rem 1.1rem .8rem 1.3rem;border:1px solid var(--accent);border-radius:var(--r);background:var(--card);font-family:var(--mono);font-size:.76rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;isolation:isolate;transition:color .3s ease}
 .more-me::before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.65,0,.35,1);z-index:-1}
 .more-me .arr{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid currentColor;border-radius:50%;transition:transform .35s cubic-bezier(.65,0,.35,1)}
-.more-me:hover,.more-me:focus-visible{color:#fff}
-.more-me:hover::before,.more-me:focus-visible::before{transform:scaleX(1)}
+.more-me:hover,.more-me:focus-visible,.more-me.soon:focus{color:#fff}
+.more-me:hover::before,.more-me:focus-visible::before,.more-me.soon:focus::before{transform:scaleX(1)}
 .more-me:hover .arr,.more-me:focus-visible .arr{transform:translateX(5px) rotate(-45deg)}
 @media(max-width:600px){.more-me{margin-left:0}}
 .more-me.soon{cursor:default}
@@ -267,8 +267,8 @@ pre.code .lbl{display:block;margin-bottom:.4rem}
 .more-me.soon .lbl-a,.more-me.soon .lbl-b{grid-row:1;grid-column:1}
 .more-me.soon .arr{grid-row:1;grid-column:2}
 .more-me.soon .lbl-b{opacity:0;transform:translateY(110%)}
-.more-me.soon:hover .lbl-a,.more-me.soon:focus-visible .lbl-a{opacity:0;transform:translateY(-110%)}
-.more-me.soon:hover .lbl-b,.more-me.soon:focus-visible .lbl-b{opacity:1;transform:none}
+.more-me.soon:hover .lbl-a,.more-me.soon:focus .lbl-a{opacity:0;transform:translateY(-110%)}
+.more-me.soon:hover .lbl-b,.more-me.soon:focus .lbl-b{opacity:1;transform:none}
 .more-me.soon:hover .arr,.more-me.soon:focus-visible .arr{transform:none}
 .side{position:sticky;top:76px;display:flex;flex-direction:column;gap:var(--s3)}
 .box{border:1px solid var(--rule-2);background:var(--card)}
