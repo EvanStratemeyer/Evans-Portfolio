@@ -100,10 +100,10 @@
             use, which became the number every later stage was checked against.
           </p>
         </div>
-        <div class="todo-box">
-          <strong>Evan to add</strong>
-          Your free-body diagram (photo of the sketch), the equation you got,
-          and your value of the maximum acceleration in ft/s² and m/s².
+        <div class="project-text draft">
+          <p>
+            With the bar's weight acting at its center and the reaction at the back edge of its 1 in × 1 in base, tipping starts when <em>m·a·(h/2) = m·g·(w/2)</em>, so the largest safe acceleration is <strong>a<sub>max</sub> = g·w/h</strong>. For a 12 in tall, 1 in wide 80/20 1010 bar that gives <strong>a<sub>max</sub> ≈ 2.68 ft/s² (0.82 m/s²)</strong>, about 1/12 of g. This assumes the base doesn't slide first, which holds as long as the friction coefficient is above w/h ≈ 0.08.
+          </p>
         </div>
         <div class="photo-placeholder">
           <span class="photo-icon">✏️</span><span>Free-body diagram sketch</span>
@@ -122,10 +122,10 @@
             without the bar actually falling.
           </p>
         </div>
-        <div class="todo-box">
-          <strong>Evan to add</strong>
-          The acceleration where the simulation showed tipping, how it
-          compared with Stage 1, and what you changed if they disagreed.
+        <div class="project-text draft">
+          <p>
+            In the motion study the reaction force at the front edge of the base reached zero at <span class="blank">__ ft/s²</span>, <span class="blank">within __%</span> of the hand calculation. <span class="blank">If they disagreed: what you changed (mates, contact point, bar dimensions).</span>
+          </p>
         </div>
         <div class="media-grid">
           <div class="photo-placeholder">
@@ -153,11 +153,13 @@
             in the motion study to confirm the bar never tips.
           </p>
         </div>
-        <div class="todo-box">
-          <strong>Evan to add</strong>
-          Wheel diameter, top speed, the motor speed profile you applied, and
-          your record simulated cycle time. Send Claude the numbers and a plot
-          of the velocity profile can be drawn for this spot.
+        <div class="project-text draft">
+          <p>
+            For the 10 ft leg, the fastest profile accelerating and braking at a<sub>max</sub> is a triangle: peak speed √(a·d) ≈ 5.2 ft/s reached at the 5 ft mark, about 3.9 s per leg and 7.7 s for the round trip. At a top motor speed of 240 rpm, reaching 5.2 ft/s takes a wheel about 4.9 in in diameter. A smaller wheel adds a cruise segment at top speed instead.
+          </p>
+          <p>
+            My design used <span class="blank">__ in</span> wheels, and its best simulated cycle time was <span class="blank">__ s</span>.
+          </p>
         </div>
         <div class="media-grid">
           <div class="photo-placeholder">
@@ -180,11 +182,10 @@
             Arduino UNO with a motor driver.
           </p>
         </div>
-        <div class="todo-box">
-          <strong>Evan to write</strong>
-          Whose design was picked and why, what you personally built or
-          programmed, and the final wheel radius for the real motor's top
-          speed.
+        <div class="project-text draft">
+          <p>
+            We built <span class="blank">name's</span> design because <span class="blank">reason, e.g. lowest simulated cycle time or simplest to build</span>. My part of the build was <span class="blank">what you built or programmed</span>. The real motor tops out at <span class="blank">__ rpm</span>, so we resized the wheels to <span class="blank">__ in</span> radius to keep the same peak speed.
+          </p>
         </div>
         <div class="media-grid">
           <figure class="media-figure">
@@ -238,10 +239,10 @@
             that can be changed and re-uploaded in seconds.
           </p>
         </div>
-        <div class="todo-box">
-          <strong>Evan to add</strong>
-          Your gain value and how you tuned it, and a short excerpt of the
-          final code if you want to show it.
+        <div class="project-text draft">
+          <p>
+            We started from the encoder labs (K<sub>p</sub> = 3 for position) and tuned the speed gain on the cart. Too low and the cart lagged the profile, too high and the speed oscillated and jerked the bar. The final gain was K<sub>p</sub> = <span class="blank">__</span>.
+          </p>
         </div>
 
         <p class="project-section-title">Competition</p>
@@ -251,17 +252,17 @@
         </div>
 
         <p class="project-section-title">Results</p>
-        <div class="todo-box">
-          <strong>Evan to write</strong>
-          Simulated vs. measured cycle time for the 10 ft test, your
-          competition distance and time, and your own explanation of why the
-          real cart was faster or slower than the model.
+        <div class="project-text draft">
+          <p>
+            The 10 ft test took <span class="blank">__ s</span> against <span class="blank">__ s</span> in simulation. On demo day the distance was <span class="blank">__ ft</span> and our run took <span class="blank">__ s</span>. The real cart was <span class="blank">slower/faster</span>, mostly because <span class="blank">motor lag, wheel slip, a conservative acceleration margin, etc.</span>
+          </p>
         </div>
 
         <p class="project-section-title">Evaluation &amp; Future Work</p>
-        <div class="todo-box">
-          <strong>Evan to write</strong>
-          What worked, what didn't, and what you would change to go faster.
+        <div class="project-text draft">
+          <p>
+            The hand calculation and the simulation gave a trustworthy acceleration limit, and closed-loop speed control kept the cart on its profile. <span class="blank">What didn't work.</span> To go faster I would <span class="blank">e.g. tune closer to a_max, use a stronger motor, add a derivative term</span>
+          </p>
         </div>
       </div>
 
