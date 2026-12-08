@@ -260,6 +260,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 pre.code{font-family:var(--mono);font-size:.8rem;line-height:1.7;background:var(--card);border:1px solid var(--rule-2);border-left:2px solid var(--blue);padding:var(--s2) var(--s3);margin:var(--s3) 0;overflow-x:auto;color:var(--ink)}
 pre.code .lbl{display:block;margin-bottom:.4rem}
 .pmain p.dp{background:light-dark(rgba(255,196,0,.16),rgba(255,196,0,.09));border-left:2px dashed light-dark(#b07f00,#e0b84a);padding:.7rem 1rem;max-width:none}
+mark.blank{background:light-dark(rgba(255,196,0,.45),rgba(255,196,0,.3));color:inherit;padding:0 .35em;border-radius:2px;font-family:var(--mono)}
 .dp-tag{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:light-dark(#8a6400,#e0b84a);margin-bottom:.3rem}
 .draft i{display:inline-block;background:rgba(255,196,0,.35);border-left:2px dashed #e0b84a;padding:0 .4rem;font-style:normal}
 .ph-txt .lede.dl{background:light-dark(rgba(255,196,0,.16),rgba(255,196,0,.09));border-left:2px dashed light-dark(#b07f00,#e0b84a);padding:.6rem .9rem}
@@ -268,8 +269,6 @@ pre.code .lbl{display:block;margin-bottom:.4rem}
 .more-me .arr{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid currentColor;border-radius:50%;transition:transform .35s cubic-bezier(.65,0,.35,1)}
 .more-me:hover,.more-me:focus-visible,.more-me.soon:focus{color:#fff}
 .more-me:hover::before,.more-me:focus-visible::before,.more-me.soon:focus::before{transform:scaleX(1)}
-.more-me:hover .arr,.more-me:focus-visible .arr{transform:translateX(5px) rotate(-45deg)}
-@media(max-width:600px){.more-me{margin-left:0}}
 .more-me.soon{cursor:default}
 .more-me.soon .lbl-a,.more-me.soon .lbl-b{transition:transform .35s cubic-bezier(.65,0,.35,1),opacity .25s}
 .more-me.soon{display:inline-grid;grid-template-columns:auto auto}
@@ -279,6 +278,8 @@ pre.code .lbl{display:block;margin-bottom:.4rem}
 .more-me.soon:hover .lbl-a,.more-me.soon:focus .lbl-a{opacity:0;transform:translateY(-110%)}
 .more-me.soon:hover .lbl-b,.more-me.soon:focus .lbl-b{opacity:1;transform:none}
 .more-me.soon:hover .arr,.more-me.soon:focus-visible .arr{transform:none}
+.more-me:hover .arr,.more-me:focus-visible .arr{transform:translateX(5px) rotate(-45deg)}
+@media(max-width:600px){.more-me{margin-left:0}}
 .side{position:sticky;top:76px;display:flex;flex-direction:column;gap:var(--s3)}
 .box{border:1px solid var(--rule-2);background:var(--card)}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:var(--s2)}
@@ -416,8 +417,9 @@ const P=[
  {id:"fpv-drone",t:"FPV Drones",d:"Nov 2022 – 2024",tag:"Club co-lead",img:"card-fpv.jpg",x:"Taught myself to solder to build a 5-inch FPV racing drone from scratch, then designed 3+ micro-drone templates that got new club members building and racing.",s:[["Frame","5-inch"],["Templates","3+"],["CAD","Onshape · SolidWorks"]]},
  {id:"design-build-fly",t:"AIAA Design/Build/Fly",d:"Sep 2024 – Apr 2025",tag:"AIAA",img:"card-dbf.jpg",x:"Designed the battery housing and the latch mount that couples an autonomous drone to the main aircraft, and assembled 3D-printed wings on carbon-fiber spars with servo-driven flaps.",s:[["Role","Structures"],["CAD","Onshape"],["Spars","Carbon fiber"]]},
  {id:"tap-holder",t:"Precision-Machined Tap Holder",d:"Jan – Apr 2025",tag:"Machining",img:"card-tap-holder.jpg",x:"Machined a mill-mounted steel tap holder from raw stock on the band saw, manual mill, lathe, and drill press, holding every critical dimension to ±0.001″.",s:[["Tolerance","±0.001″"],["Ops","Mill · Lathe · Tap"],["Material","Steel"]]},
- {id:"rubiks-cube",t:"Rubik's Cube CAD Study",d:"Sep 2022 – Apr 2023",tag:"Personal",img:"card-rubiks.jpg",x:"Modeled a working Rubik's cube in Onshape and dialed in tolerances over several 3D-printed prototypes until it turned smoothly.",s:[["CAD","Onshape"],["Process","FDM"],["Focus","Tolerancing"]]},
- {id:"additional",t:"Additional Projects",d:"Various",tag:"Mixed",img:"card-additional.jpg",x:"A MATLAB truss analysis program, a balloon-powered car, a marble run, and a laser-cut board game, spanning structural computation, propulsion, and fabrication.",s:[["Count","4"],["Code","MATLAB"],["Fab","Laser · FDM"]]}
+ {id:"rubiks-cube",t:"Rubik's Cube CAD Study",d:"2021 – 2023",tag:"Personal",img:"card-rubiks.jpg",x:"Designed all four parts of a working Rubik's cube, starting in SolidWorks and finishing in Onshape, then dialed in tolerances over several rounds of 3D prints.",s:[["CAD","SolidWorks · Onshape"],["Process","FDM"],["Focus","Tolerancing"]]},
+ {id:"additional",t:"Additional Projects",d:"Various",tag:"Mixed",img:"card-additional.jpg",x:"A MATLAB truss solver, a balloon-powered car, a marble run, a laser-cut board game, and my first CAD project.",s:[["Count","5"],["Code","MATLAB"],["Fab","Laser · FDM"]]},
+ {id:"co2-car",t:"CO₂ Race Car",d:"Apr – Jun 2022",tag:"Team of 2",hide:1,back:["additional","← Additional projects"],x:"",s:[]}
 ];
 const E=[
  ["Sep 2023 – May 2024","Senior CAD Instructor","High School Engineering Program","Co-led a team of 8 seniors across 5 classes, preparing curriculum and supporting projects. Managed 3+ 3D printers and ran competitive events including a CO₂ car race and a design-build challenge."],
@@ -425,6 +427,9 @@ const E=[
  ["Jun 2020 – Present","Tennis & Golf Coach","The Quechee Club","Coach junior golf and tennis programs, managing 10+ private lesson clients per summer through word-of-mouth referrals."],
  ["Jul 2022 – Aug 2023","Leader in Training","Vermont Institute of Natural Science","Volunteered 120+ hours over two summers running lessons and managing camp groups during live wildlife demonstrations."]
 ];
+/* DRAFT: true in the preview (shows "~" draft text in yellow); tools/build_prod.py sets it to false.
+   ME360_LIVE: flip to true once PR 1 (me360-portfolio) is merged. */
+const DRAFT=false,ME360_LIVE=false;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const D={"fpv-drone":{
@@ -446,6 +451,80 @@ const D={"fpv-drone":{
  spec:[["Timeline","Nov 2022 – 2024"],["Personal build","5-inch FPV racer"],["Firmware","Betaflight"],["Soldering","Self-taught"],["Club role","Co-leader"],["Templates","3+"],["CAD","Onshape · SolidWorks"]],
  tags:["FPV systems","Soldering","Electronics","Onshape","SolidWorks","Drone design","Parts research","Leadership","Teaching"],
  next:"robotic-arm"},
+"additional":{
+ kicker:"Coursework and personal",title:"Additional<br>Projects",
+ lede:"Smaller projects spanning structural computation, propulsion, product design, and where my CAD started.",
+ hero:["balloon-car.jpg","Balloon-propelled car with 3D-printed spoked wheels"],
+ kpi:[["5","Projects"],["MATLAB","Truss solver"],["2021","First CAD"],["Laser · FDM","Fabrication"]],
+ sec:[["Truss analysis program",["For a BU engineering class, I built a MATLAB program to analyze two-dimensional truss structures. Given joint coordinates, member connectivity, and applied loads, it solves for every member force using the method of joints and reports whether each member is in tension or compression."]],
+  ["Balloon propulsion car",["A car propelled by the thrust of a deflating balloon. It's a classic challenge that rewards careful attention to mass, rolling resistance, and nozzle geometry, and I optimized the vehicle to go as far as possible on a single inflation."],
+   [{r:"4/3",i:[["bc-v1.jpg","An early version with a laser-cut chassis."],["bc-weigh.jpg","The 3D-printed version on the scale: every gram counts."]]},
+    {r:"16/10",i:[{ph:"Distance run: the balloon car mid-run on the floor"}]}]],
+  ["CO₂ race car",["~A race car powered by a single CO₂ cartridge, designed with a classmate for our high school CAD class in spring 2022 and 3D printed from our own CAD model.","@@#co2-car|Open the CO₂ race car page"],
+   [{r:"16/10",i:[["co2-final.jpg","Final CO₂ car body in CAD."]]}],{needs:"co2-car"}],
+  ["Marble run",["A multi-stage marble run, with each track section shaped to carry momentum into the next. The focus was the geometry of the curves and drops, so the marble keeps moving from start to finish without stalling."],
+   [{r:"16/10",i:[{ph:"The marble run, assembled, ideally with a marble mid-track"}]}]],
+  ["Board game",["A complete board game, from the structural design of the board to producing the pieces. The board was laser cut and the pieces 3D printed, ending in a finished, playable game."],
+   [{r:"16/10",i:[["board-game.jpg","Laser-cut game board with 3D-printed pieces."]]}]],
+  ["Wooden train and tracks",["My first solo CAD project, from January 2021: a toy wooden train and interlocking track pieces modeled in Onshape. It's simple, but it's where I learned sketches, extrudes, and assemblies, and everything else on this site builds on it."],
+   [{r:"4/3",i:[["add-train.jpg","The locomotive, modeled in Onshape."],["add-train-track.jpg","Interlocking track sections, with the train to scale."]]}]],
+  ["ME360 electromechanical design",["The full portfolio for BU's ME360 Electromechanical Design course: the Poker Chip Dealer, mechanism studies, and a motor speed-control cart.","@@projects/me360.html|Open the ME360 Electromechanical Design Portfolio"]]],
+ spec:[["Timeline","2021 – 2026"],["Type","Coursework · Personal"],["Code","MATLAB"],["CAD","Onshape"],["Fabrication","Laser cutting · FDM"]],
+ tags:["MATLAB","Structural analysis","Propulsion","Laser cutting","3D printing","Onshape","Product design","Fabrication"],
+ next:"robotic-arm"},
+"design-build-fly":{
+ kicker:"AIAA club · Boston University",title:"Design/Build/<br>Fly",
+ lede:"An AIAA intercollegiate competition to design, build, and fly a radio-controlled aircraft around a set mission. I designed the battery housing and the latch mount that couples an autonomous drone to the main aircraft, and assembled the wings.",
+ hero:["dbf-flightline.jpg","The team's aircraft on the flight line, with its 3D-printed wing and landing gear","30% 0%"],
+ kpi:[["2","Vehicles: carrier + drone"],["3","Parts I owned"],["Onshape","Shared team model"],["CF rod","Wing spars"]],
+ sec:[["Overview",["DBF is an AIAA intercollegiate competition where teams design and fly radio-controlled aircraft around a specific mission profile. Our BU team built a carrier plane that deployed an autonomous drone, which made the mechanical integration a lot more complex than a standard RC build.","I worked on the structural and mechanical subsystems, focused on keeping everything manufacturable and within weight budget."],
+   [{r:"3/4",i:[["dbf-bench.jpg","The aircraft on the bench in the lab, with the wing on and electronics laid out."],["dbf-carry.jpg","Carrying the aircraft out for a test."]]}]],
+  ["Battery housing",["I designed the battery housing in our shared Onshape file. It needed to hold the pack securely through takeoff and flight while still being quick to swap between missions, so the access and retention geometry took a few iterations to get right."],
+   [{r:"16/10",i:[{ph:"Onshape screenshot of the battery housing, alone and in place in the fuselage"}]}]],
+  ["Latch mounting plate",["I also designed the mounting plate for the latch that connects the autonomous drone to the carrier plane. The interface has to hold securely through taxi, takeoff, and flight, then release cleanly on cue. Getting the load paths and release geometry right took a lot of back-and-forth."],
+   [{r:"16/10",i:[{ph:"Onshape view of the latch mounting plate, ideally with the drone and fuselage around it"}]}]],
+  ["Wing assembly",["For the wings, I assembled 3D-printed sections onto carbon fiber rod spars, then integrated servo motors to drive the flaps. Getting the servos seated and the linkages moving without binding took more fitting work than I expected."],
+   [{r:"3/4",i:[["dbf-preflight.jpg","Checking the wing and tail on the pavement before a flight."],{ph:"Close-up of a flap servo and linkage set into a printed wing section"}]}]],
+  ["Testing and competition",["~We flew the aircraft for the first time in __ (month). [Say what happened on that flight and what the team changed afterward.] At the competition in __, we __ and placed __ out of __ teams."],
+   [{r:"16/9",i:[{ph:"Flight photo: the aircraft in the air, or the drone releasing from the carrier"}]}]]],
+ spec:[["Timeline","Sep 2024 – Apr 2025"],["Organization","AIAA · Boston University"],["Role","Structural · mechanical"],["CAD","Onshape (shared model)"],["Wing","Printed sections · CF spars"],["Flaps","Servo-actuated"]],
+ tags:["Onshape","3D printing","Carbon fiber","Servo systems","Collaborative design","Structural design","Assembly"],
+ next:"tap-holder"},
+"tap-holder":{
+ kicker:"BU class project · Precision manufacturing",title:"Machined<br>Tap Holder",
+ lede:"A mill-mounted tap holder machined from raw steel stock, with every critical dimension held to ±0.001″.",
+ hero:["tap-hero.jpg","The finished steel tap holder in hand, with a tap wrench bar through it"],
+ kpi:[["±0.001″","Critical tolerance"],["4","Machines used"],["Steel","Round + square stock"],["Manual","Mill and lathe"]],
+ sec:[["Overview",["I machined a tap holder from raw steel stock in my BU manufacturing class. It mounts in a milling machine to hold a tap straight and true while threading a hole, and the target was hitting all critical dimensions within ±0.001″. The part touched nearly every machine in the shop: band saws, the manual mill, the lathe, and the drill press."],
+   [{r:"16/10",i:[{ph:"The engineering drawing for the tap holder, with the ±0.001″ dimensions called out"}]}]],
+  ["Stock preparation",["Started by cutting round and square stock to rough length on the band saws. Clean cuts here matter, since bad stock prep makes everything downstream harder."]],
+  ["Milling",["Milled all flat surfaces to within a thousandth of an inch. Most of that comes down to workholding: if the part shifts at all, the tolerance is gone. I was measuring with micrometers and calipers after every operation."],
+   [{r:"4/3",i:[{ph:"The square stock clamped in the mill vise mid-cut"},{ph:"Measuring a milled face with a micrometer"}]}]],
+  ["Lathe operations",["Turned, threaded, and chamfered the round components on the lathe, holding the same ±0.001″. Threading is the least forgiving operation. The lead screw engagement has to be right or you get a bad thread and have to start over from scratch."],
+   [{r:"4/3",i:[{ph:"Threading the round stock on the lathe"}]}]],
+  ["Drilling and tapping",["Drilled holes on the drill press and cut internal threads by tapping on the mill, where the spindle keeps the tap perfectly aligned with the hole."],
+   [{r:"16/10",i:[{ph:"The finished parts laid out on the bench, before assembly"}]}]],
+  ["What it taught me",["~[One or two sentences in your words: which operation was hardest, what you would do differently, and how machining this part changed the way you dimension parts in CAD.]"]]],
+ spec:[["Timeline","Jan – Apr 2025"],["Context","BU manufacturing class"],["Tolerance","±0.001″"],["Material","Steel · round + square"],["Machines","Band saw · mill · lathe · drill press"],["Operations","Turn · thread · chamfer · tap"]],
+ tags:["Manual mill","Lathe","Band saw","Drill press","Threading","Tapping","Metrology","Precision manufacturing"],
+ next:"rubiks-cube"},
+"rubiks-cube":{
+ kicker:"Personal · High school CAD class",title:"Rubik's Cube<br>CAD Study",
+ lede:"~Designing all four parts of a Rubik's cube (core, centers, edges, and corners) so they hold together and still turn. It started as my SolidWorks learning project and ended as a set of 3D-printed pieces.",
+ hero:["rc-prints.jpg","A pile of 3D-printed Rubik's cube center, edge, and corner pieces on a workbench"],
+ kpi:[["4","Unique parts"],["2","CAD programs"],["FDM","Printed"],["2021","Started"]],
+ sec:[["Why a Rubik's cube",["I picked the Rubik's cube as a CAD project because it looks simple but isn't. Every layer rotates independently while all the pieces stay captured, which means the connection geometry has to be exactly right."],
+   [{r:"4/3",i:[["rc-teardown.jpg","A store-bought cube taken apart for reference, showing how the core holds the centers."]]}]],
+  ["Starting in SolidWorks",["~I started the cube in my high school CAD class in fall 2021, partly as a way to teach myself SolidWorks. I set the problem as designing each of the four pieces, and started with the core, since every other piece depends on it.","~My first core test print failed, most likely because it didn't have enough support material. When I moved on to the center piece, the dimensions of the two parts didn't line up, so I redesigned both around simpler, matching dimensions and added connector holes to the core with a matching boss on the center."],
+   [{r:"1/1",i:[["rc-core-sw.jpg","Core piece in SolidWorks, with holes for the center connectors."],["rc-core-print.jpg","The first core test print, which failed from too little support."]]}]],
+  ["All four pieces",["I modeled four components in Onshape: the core, center pieces, edge pieces, and corner pieces. The trickiest part was the connection geometry: pieces have to rotate freely in any axis but still stay in.","Working in a multipart file was also a good exercise; any change to shared geometry ripples through everything, so you have to think a few steps ahead before making edits."],
+   [{r:"1/1",i:[["rc-core.jpg","Core, with snap tips for the centers."],["rc-middle.jpg","Center piece."],["rc-edge.jpg","Edge piece."],["rc-corner.jpg","Corner piece."]]},
+    {r:"1/1",i:[["rc-assembly.jpg","Core, edge, and corner pieces assembled in Onshape."],{ph:"Cross-section of the assembled cube showing how the pieces interlock"}]}]],
+  ["3D printing and iteration",["The first few prints didn't work. Tolerances were off, so pieces were either too tight to move or too loose to hold together. I went through several rounds adjusting clearances and radii until the cube actually turned the way it's supposed to."],
+   [{r:"16/10",i:[{ph:"The finished printed cube, assembled, ideally mid-turn"}]}]]],
+ spec:[["Timeline","2021 – 2023"],["Started in","High school CAD class"],["CAD","SolidWorks → Onshape"],["Parts","Core · center · edge · corner"],["Process","FDM 3D printing"],["Focus","Tolerancing · snap fits"]],
+ tags:["SolidWorks","Onshape","Multipart design","Assembly design","Connection geometry","3D printing","Tolerancing","Design iteration"],
+ next:"additional"},
 "poker-chip-sorter":{
  kicker:"ME360 · Team of 4",title:"Poker Chip<br>Dealer",
  lede:"A three-axis Cartesian robot that pulls chips from color-sorted storage sleeves and deals them out to players, built from aluminum extrusion, stepper motors, timing belts, and 3D-printed parts, and driven by G-code.",
@@ -508,12 +587,14 @@ const D={"fpv-drone":{
    [{r:"2/1",i:[["gk-evolution.jpg","Frame evolution in Onshape, Draft 1 through the final assembly."]]}]],
   ["Steering and powertrain",["For the powertrain I specified a 212 cc (6.5 hp) engine driving through a centrifugal clutch and a chain final drive, with a band brake for stopping. I also brought the frame into SolidWorks to run structural simulations and check the steering geometry, and spent a lot of time on the Ackermann angle so the kart would turn properly at low speed."],
    [{r:"1/1",i:[["gk-cad-plan.jpg","Top view of the full assembly: steering linkage up front, axle and drive at the rear."],["gk-cad-steering.jpg","Left steering knuckle: spindle, kingpin bracket, and tie-rod arm."]]},
-    {r:"4/3",i:[["gk-render-front.jpg","Final assembly, front three-quarter view."],["gk-render-rear.jpg","Final assembly, rear view with engine block."]]}]],
+    {r:"4/3",i:[["gk-render-front.jpg","Final assembly, front three-quarter view."],["gk-render-rear.jpg","Final assembly, rear view with engine block."]]},
+    {r:"1/1",i:[["gk-wheel-sketch.jpg","Steering wheel, step 1: hand sketch at 1:4 scale, 10 in across."],["gk-wheel-cad.jpg","Step 2: the wheel modeled in Onshape."],["gk-wheel-ply.jpg","Step 3: cut from plywood."]]}]],
   ["Sourcing and budget",["Sourcing parts from 5+ vendors while staying under $1,000 meant a lot of trade-offs between cost and quality. I kept a spreadsheet tracking every part, price, lead time, and status, and when something was backordered or too expensive I had to find an alternative fast.","Every frame member came off a dimensioned cut list generated from the model, so the raw steel tube could be cut to length with no guesswork."],
    [{r:"3/4",i:[["gk-drawing.jpg","Frame cut-list drawing exported from Onshape."],["gk-stock.jpg","Raw square steel tube on the way to the shop."]]}]],
   ["Build and testing",["I learned MIG welding to build the frame, practicing on scrap steel until the welds looked right. After cutting every member to length, we laid the frame out flat and tack-welded it to check alignment before running full welds on every joint.","With the frame done we added the seat, steering column and tie rods, then mounted the engine. Once everything was assembled, we got it up to 30 mph."],
    [{r:"3/4",i:[["gk-grinding.jpg","Cutting and prepping frame members."],["gk-weld-test.jpg","MIG practice welds on scrap steel."]]},
     {r:"3/4",i:[["gk-layout.jpg","Base frame laid out and tacked for alignment."],["gk-frame.jpg","Fully welded frame with seat back and roll hoop."]]},
+    {r:"3/4",i:[["gk-seat-fit.jpg","Plywood seat test-fit on the frame, before cuts."],["gk-rolling.jpg","Rolling chassis: engine, axles, and wheels mounted."]]},
     {r:"4/3",i:[["gk-finished.jpg","Finished kart with the 212 cc engine mounted."],{ph:"Action shot of the kart running at speed"}]}]]],
  spec:[["Timeline","Sep 2023 – Apr 2024"],["Role","Design lead"],["Team","2"],["Engine","212 cc · 6.5 hp"],["Drive","Clutch + chain"],["Brake","Band"],["Top speed","30 mph"],["Weight","< 150 lb"],["Budget","< $1,000"],["Suppliers","5+"],["CAD","Onshape · SolidWorks"]],
  tags:["Onshape","Frame design","Steering geometry","Drive systems","Sourcing","Budgeting","MIG welding","Fabrication"],
@@ -529,7 +610,7 @@ const card=(p,i)=>`
    <span class="cta">${D[p.id]?"Open →":"Page coming soon"}</span>
   </div>${D[p.id]?"</a>":"</div>"}`;
 document.getElementById("cards").innerHTML=P.slice(0,4).map((p,i)=>card(p,i)).join("");
-document.getElementById("cards2").innerHTML=P.slice(4).map((p,i)=>card(p,i+4)).join("");
+document.getElementById("cards2").innerHTML=P.slice(4).filter(p=>!p.hide).map((p,i)=>card(p,i+4)).join("");
 document.getElementById("tl").innerHTML=E.map(e=>`
  <div class="tl-row"><div class="tl-date">${esc(e[0])}</div>
   <div><p class="tl-role">${esc(e[1])}</p><p class="tl-org">${esc(e[2])}</p><p class="tl-desc">${esc(e[3])}</p></div></div>`).join("");
@@ -566,7 +647,8 @@ function filt(c){let n=0;document.querySelectorAll(".part").forEach(p=>{const on
  flt.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));ct.textContent=`${n} of ${IN.length} items shown`}
 flt.addEventListener("click",e=>{const b=e.target.closest("button");if(b)filt(b.dataset.c)});filt("All");
 
-const row=(k,v)=>`<div class="row"><span class="k">${esc(k)}</span><span class="dots"></span><span class="v">${esc(v)}</span></div>`;
+const blank=t=>esc(t).replace(/_{2,}/g,'<mark class="blank" title="Fill in">$&</mark>');
+const row=(k,v)=>`<div class="row"><span class="k">${esc(k)}</span><span class="dots"></span><span class="v">${blank(v)}</span></div>`;
 const pv=document.getElementById("pv");
 let fn=0;
 const fig=(f,r)=>{fn++;const n=`FIG ${String(fn).padStart(2,"0")}`;
@@ -578,13 +660,13 @@ function show(){fn=0;
  const id=location.hash.slice(1),d=D[id];
  if(!d){const was=document.body.classList.contains("proj");document.body.classList.remove("proj");const el=id&&document.getElementById(id);if(el){if(was)el.scrollIntoView()}else if(was)scrollTo(0,0);return}
  const i=P.findIndex(p=>p.id===id),p=P[i]||{id,t:d.short||"",d:""},nx=d.page?{id:"projects",t:"See the engineering work"}:(P.find(q=>q.id===d.next&&D[q.id])||P.slice(i+1).concat(P).find(q=>D[q.id]&&q.id!==id)||p);
- pv.innerHTML=`<a class="back" href="${d.page?"#about":"#projects"}">${d.page?"← Back to home":"← All projects"}</a>
+ pv.innerHTML=`<a class="back" href="${d.page?"#about":p.back?"#"+p.back[0]:"#projects"}">${d.page?"← Back to home":p.back?p.back[1]:"← All projects"}</a>
  <div class="ph-hero"><div class="ph-txt"><div class="lbl kicker">${d.page?esc(d.kicker):`P-${String(i+1).padStart(2,"0")} · ${esc(p.d)} · ${esc(d.kicker)}`}</div>
-  <h1>${d.title}</h1><p class="lede ${d.lede.startsWith("~")?"dl":""}" style="margin:0">${esc(d.lede.replace(/^~/,""))}</p></div>
-  <div class="ph-img">${d.hero.ph?`<div class="phx"><span class="lbl">Photo needed</span><span>${esc(d.hero.ph)}</span></div>`:`<img src="assets/images/site/${d.hero[0]}" alt="${esc(d.hero[1])}">`}</div>
+  <h1>${d.title}</h1>${DRAFT||!d.lede.startsWith("~")?`<p class="lede ${d.lede.startsWith("~")?"dl":""}" style="margin:0">${esc(d.lede.replace(/^~/,""))}</p>`:""}</div>
+  <div class="ph-img">${d.hero.ph?`<div class="phx"><span class="lbl">Photo needed</span><span>${esc(d.hero.ph)}</span></div>`:`<img src="assets/images/site/${d.hero[0]}" alt="${esc(d.hero[1])}"${d.hero[2]?` style="object-position:${d.hero[2]}"`:""}>`}</div>
   <div class="kpis">${d.kpi.map(k=>`<div><b>${esc(k[0])}</b><span class="lbl">${esc(k[1])}</span></div>`).join("")}</div></div>
  <div class="pbody"><div class="pmain">
-  ${d.sec.filter(s=>s[1].some(t=>!t.startsWith("~"))||(s[2]||[]).length).filter(s=>!s[1].some(t=>t.startsWith("@@projects/me360"))).map((s,j)=>`<h2><span class="num">${String(j+1).padStart(2,"0")}</span>${esc(s[0])}</h2>${s[1].map(t=>t.startsWith("@@")?(([u,l])=>`<p><a class="xlink" href="${esc(u)}">${esc(l)} →</a></p>`)(t.slice(2).split("|")):t.startsWith("```")?`<pre class="code"><span class="lbl">G-code · dealing program</span>${esc(t.slice(3))}</pre>`:t.startsWith("~")?"":`<p>${esc(t)}</p>`).join("")}${(s[2]||[]).map(rw=>`<div class="frow${rw.r==="9/16"?" tall":""}" style="--n:${rw.i.length}">${rw.i.map(f=>fig(f,rw.r)).join("")}</div>`).join("")}`).join("")}
+  ${d.sec.filter(s=>!(s[3]&&s[3].needs)||D[s[3].needs]).filter(s=>DRAFT||!s[1].length||s[1].some(t=>!t.startsWith("~")&&!t.startsWith("@@"))).filter(s=>ME360_LIVE||!s[1].some(t=>t.startsWith("@@projects/me360"))).map((s,j)=>`<h2><span class="num">${String(j+1).padStart(2,"0")}</span>${esc(s[0])}</h2>${s[1].map(t=>t.startsWith("@@")?(([u,l])=>u.startsWith("#")&&!D[u.slice(1)]?"":`<p><a class="xlink" href="${esc(u)}">${esc(l)} →</a></p>`)(t.slice(2).split("|")):t.startsWith("```")?`<pre class="code"><span class="lbl">G-code · dealing program</span>${esc(t.slice(3))}</pre>`:t.startsWith("~")?(DRAFT?`<p class="dp"><span class="dp-tag">Draft · rewrite in your words</span>${blank(t.slice(1))}</p>`:""):`<p>${esc(t)}</p>`).join("")}${(s[2]||[]).map(rw=>`<div class="frow${rw.r==="9/16"?" tall":""}" style="--n:${rw.i.length}">${rw.i.map(f=>fig(f,rw.r)).join("")}</div>`).join("")}`).join("")}
  </div><aside class="side">
   <div class="box"><div class="spec-head"><span>${d.specT||"Specification"}</span><span>${esc(d.specR||p.t.split(" ").pop())}</span></div>${d.spec.map(r=>row(r[0],r[1])).join("")}</div>
   <div class="box"><div class="spec-head"><span>${d.tagsT||"Skills used"}</span><span>${d.tags.length}</span></div><div class="tags">${d.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>
