@@ -11,8 +11,8 @@
 /* VOICE: a well-made engineering spec sheet; calm, precise, confident.
    IDEA: the homepage behaves like a drawing sheet with a title block.
    PICTURE: real project photos in numbered, captioned figure frames.
-   COLOUR and TYPE: drafting paper, ink, one annotation orange, blueprint blue; IBM Plex Sans + Mono.
-   LAYOUT: title-block hero, project grid as the centre of gravity, timeline, contact sheet footer. */
+   COLOR and TYPE: drafting paper, ink, one annotation orange, blueprint blue; IBM Plex Sans + Mono.
+   LAYOUT: title-block hero, project grid as the center of gravity, timeline, contact sheet footer. */
 :root{color-scheme:light dark;
   --paper:light-dark(#f2f1ec,#111417);--paper-2:light-dark(#e9e8e2,#181c20);--card:light-dark(#fbfaf7,#1a1e22);
   --ink:light-dark(#14181c,#ecebe6);--ink-2:light-dark(#5b6167,#a9aeb3);--ink-3:light-dark(#8d9298,#7c8288);
@@ -72,6 +72,10 @@ h1{font-size:clamp(3rem,7.5vw,5.6rem);font-weight:600;letter-spacing:-.035em;lin
 .sheet-meta dt{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
 .sheet-meta dd{font-family:var(--mono);font-size:.8rem}
 
+/* name always fits its column */
+.hero-main,.ph-txt{container-type:inline-size}
+.hero-main h1{font-size:clamp(2.2rem,calc(100cqi / 5.9),5.6rem)}
+.ph-txt h1{font-size:clamp(2rem,calc(100cqi / 6.4),4rem)}
 /* sections */
 section{padding:var(--s6) 0}
 .sec-head{display:flex;align-items:baseline;gap:var(--s2);padding-bottom:var(--s2);border-bottom:1px solid var(--rule-2);margin-bottom:var(--s4);flex-wrap:wrap}
@@ -108,6 +112,7 @@ h2{font-size:1.5rem;font-weight:600;letter-spacing:-.015em}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:var(--s3)}
 .card{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--r);text-decoration:none;display:flex;flex-direction:column;position:relative;transition:border-color .18s,transform .18s}
 .card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card.soon{cursor:default}.card.soon .cta{color:var(--ink-3)}
 .card::before,.card::after{content:"";position:absolute;width:10px;height:10px;border-color:var(--accent);opacity:0;transition:opacity .18s;z-index:2}
 .card::before{top:-1px;left:-1px;border-top:2px solid;border-left:2px solid}
 .card::after{bottom:-1px;right:-1px;border-bottom:2px solid;border-right:2px solid}
@@ -205,6 +210,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 .flt button[data-c=Impact]{--g:light-dark(#18794e,#5cd29a)}.flt button[data-c=Outside]{--g:light-dark(#0b6fa4,#6cc4f0)}
 .flt button[data-c]:not([data-c=All]){border-color:color-mix(in srgb,var(--g) 55%,transparent);color:var(--g)}
 .flt button[data-c]:not([data-c=All])[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--card)}
+.part.more{grid-column:span 3;flex-direction:row;align-items:center;gap:var(--s2)}
+.part.more .part-top{flex-direction:column;align-items:flex-start;gap:.2rem;order:3;margin-left:auto}
+@media(max-width:1000px){.part.more{grid-column:span 3}}
+@media(max-width:520px){.part.more{grid-column:span 1;flex-direction:column;align-items:stretch}.part.more .part-top{flex-direction:row;order:0;margin:0}}
 .bom-foot{padding:.6rem var(--s3);border-top:1px solid var(--rule);font-family:var(--mono);font-size:.68rem;color:var(--ink-3);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.part{transition:none}}
 
@@ -227,6 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 .pmain p{color:var(--ink-2);line-height:1.75;max-width:64ch}.pmain p+p{margin-top:var(--s2)}
 .figs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s3);margin-top:var(--s5)}
 .figs .wide{grid-column:2}.figs .tall{grid-row:span 2}
+.xlink{display:inline-block;font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;color:var(--accent);text-decoration:none;border:1px solid var(--accent);padding:.6rem 1rem;border-radius:3px}.xlink:hover{background:var(--accent);color:var(--card)}
 .fig2{border:1px solid var(--rule-2);background:var(--card);display:flex;flex-direction:column;margin:0}
 .fig2 .fi{flex:1;background:var(--paper-2);overflow:hidden;min-height:200px;position:relative}
 .fig2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -256,8 +266,8 @@ pre.code .lbl{display:block;margin-bottom:.4rem}
 .more-me{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.9rem;margin:var(--s3) 0 0 3rem;min-height:46px;padding:.8rem 1.1rem .8rem 1.3rem;border:1px solid var(--accent);border-radius:var(--r);background:var(--card);font-family:var(--mono);font-size:.76rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;isolation:isolate;transition:color .3s ease}
 .more-me::before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.65,0,.35,1);z-index:-1}
 .more-me .arr{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid currentColor;border-radius:50%;transition:transform .35s cubic-bezier(.65,0,.35,1)}
-.more-me:hover,.more-me:focus-visible{color:#fff}
-.more-me:hover::before,.more-me:focus-visible::before{transform:scaleX(1)}
+.more-me:hover,.more-me:focus-visible,.more-me.soon:focus{color:#fff}
+.more-me:hover::before,.more-me:focus-visible::before,.more-me.soon:focus::before{transform:scaleX(1)}
 .more-me:hover .arr,.more-me:focus-visible .arr{transform:translateX(5px) rotate(-45deg)}
 @media(max-width:600px){.more-me{margin-left:0}}
 .more-me.soon{cursor:default}
@@ -266,8 +276,8 @@ pre.code .lbl{display:block;margin-bottom:.4rem}
 .more-me.soon .lbl-a,.more-me.soon .lbl-b{grid-row:1;grid-column:1}
 .more-me.soon .arr{grid-row:1;grid-column:2}
 .more-me.soon .lbl-b{opacity:0;transform:translateY(110%)}
-.more-me.soon:hover .lbl-a,.more-me.soon:focus-visible .lbl-a{opacity:0;transform:translateY(-110%)}
-.more-me.soon:hover .lbl-b,.more-me.soon:focus-visible .lbl-b{opacity:1;transform:none}
+.more-me.soon:hover .lbl-a,.more-me.soon:focus .lbl-a{opacity:0;transform:translateY(-110%)}
+.more-me.soon:hover .lbl-b,.more-me.soon:focus .lbl-b{opacity:1;transform:none}
 .more-me.soon:hover .arr,.more-me.soon:focus-visible .arr{transform:none}
 .side{position:sticky;top:76px;display:flex;flex-direction:column;gap:var(--s3)}
 .box{border:1px solid var(--rule-2);background:var(--card)}
@@ -299,7 +309,7 @@ pre.code .lbl{display:block;margin-bottom:.4rem}
         <div class="hero-main">
           <div class="lbl kicker">Mechanical Engineering · Boston University '28</div>
           <h1>Evan<br>Stratemeyer</h1>
-          <p class="lede">I design, machine, and fly things: drones, go-karts, competition aircraft, and precision parts. My favourite part is when the CAD stops being a drawing and starts being a thing that moves.</p>
+          <p class="lede">I design, machine, and fly things: drones, go-karts, competition aircraft, and precision parts. My favorite part is when the CAD stops being something on my screen and becomes something physical I can use or move.</p>
           <div class="btns">
             <a href="assets/Evan_Stratemeyer_Resume.pdf" target="_blank" rel="noopener" class="btn btn-p">View Resume</a>
             <a href="#contact" class="btn btn-g">Contact</a>
@@ -331,7 +341,7 @@ pre.code .lbl{display:block;margin-bottom:.4rem}
       <div class="about">
         <div class="lede-wrap"><p class="about-lede">I'm a junior in mechanical engineering at Boston University who loves <mark>designing, building, and iterating</mark> on problems that have a real impact.</p></div>
         <div class="about-body">
-          <p class="note"><span class="nn">N1</span>I'm drawn to problems that need an understanding of the whole system, whether that's building a go-kart from scratch, reconstructing a robotic arm, or helping put a competition aircraft in the air. My favourite projects don't stop at the CAD model: they become real, usable things.</p>
+          <p class="note"><span class="nn">N1</span>I'm drawn to problems that need an understanding of the whole system, whether that's building a go-kart from scratch, reconstructing a robotic arm, or helping put a competition aircraft in the air. My favorite projects don't stop at the CAD model: they become real, usable things.</p>
           <p class="note"><span class="nn">N2</span>Outside the shop I'm on the golf course or the tennis court, and if it's too cold, skiing. I've coached all three for years. Golf taught me patience, tennis taught me strategy and persistence, and skiing taught me quick thinking and, above all, safety.</p>
           <span class="more-me soon" tabindex="0" aria-label="More about me: page coming soon"><span class="lbl-a">Read more about me</span><span class="lbl-b" aria-hidden="true">Page coming soon</span><span class="arr" aria-hidden="true">→</span></span>
         </div>
@@ -400,13 +410,13 @@ pre.code .lbl{display:block;margin-bottom:.4rem}
 <script>
 {
 const P=[
- {id:"go-kart",t:"Gas-Powered Go-Kart",d:"Sep 2023 – Apr 2024",tag:"Design lead",img:"card-go-kart.jpg",x:"Modelled the frame, steering, and drivetrain in Onshape, sourced parts from 5+ suppliers, and MIG-welded the frame on a two-person team.",s:[["Top speed","30 mph"],["Weight","< 150 lb"],["Budget","$1,000"]]},
- {id:"poker-chip-sorter",t:"Poker Chip Dealer",d:"Sep – Oct 2026",tag:"ME360 · Team of 4",img:"pk-hero-dealer.jpg",x:"A three-axis Cartesian robot that pulls chips from colour-sorted storage sleeves and deals them out to players, built from aluminium extrusion, steppers, timing belts, and 3D-printed parts, driven by G-code.",s:[["DOF","3 · Cartesian"],["Drive","Stepper + GT2 belt"],["My part","X-axis stage"]]},
+ {id:"go-kart",t:"Gas-Powered Go-Kart",d:"Sep 2023 – Apr 2024",tag:"Design lead",img:"card-go-kart.jpg",x:"Modeled the frame, steering, and drivetrain in Onshape, sourced parts from 5+ suppliers, and MIG-welded the frame on a two-person team.",s:[["Top speed","30 mph"],["Weight","< 150 lb"],["Budget","$1,000"]]},
+ {id:"poker-chip-sorter",t:"Poker Chip Dealer",d:"Sep – Oct 2026",tag:"ME360 · Team of 4",img:"pk-hero-dealer.jpg",x:"A three-axis Cartesian robot that pulls chips from color-sorted storage sleeves and deals them out to players, built from aluminum extrusion, steppers, timing belts, and 3D-printed parts, driven by G-code.",s:[["DOF","3 · Cartesian"],["Drive","Stepper + GT2 belt"],["My part","X-axis stage"]]},
  {id:"robotic-arm",t:"Robotic Arm Rebuild",d:"Jul 2026 – Present",tag:"Personal",img:"card-robotic-arm.jpg",x:"Tearing down a Thermo CRS Catalyst-5 five-axis lab robot to harvest its servos, optical encoders, and harmonic drives, then rebuilding a new arm around a Raspberry Pi + RP2040 control stack.",s:[["Axes","5"],["Control","Pi · RP2040"],["Status","In progress"]]},
- {id:"fpv-drone",t:"FPV Drones",d:"Nov 2022 – Jun 2023",tag:"Club co-lead",img:"card-fpv.jpg",x:"Taught myself to solder to build a 5-inch FPV racing drone from scratch, then designed 3+ micro-drone templates that got new club members building and racing.",s:[["Frame","5-inch"],["Templates","3+"],["CAD","SolidWorks"]]},
- {id:"design-build-fly",t:"AIAA Design/Build/Fly",d:"Sep 2024 – Apr 2025",tag:"AIAA",img:"card-dbf.jpg",x:"Designed the battery housing and the latch mount that couples an autonomous drone to the main aircraft, and assembled 3D-printed wings on carbon-fibre spars with servo-driven flaps.",s:[["Role","Structures"],["CAD","Onshape"],["Spars","Carbon fibre"]]},
+ {id:"fpv-drone",t:"FPV Drones",d:"Nov 2022 – 2024",tag:"Club co-lead",img:"card-fpv.jpg",x:"Taught myself to solder to build a 5-inch FPV racing drone from scratch, then designed 3+ micro-drone templates that got new club members building and racing.",s:[["Frame","5-inch"],["Templates","3+"],["CAD","Onshape · SolidWorks"]]},
+ {id:"design-build-fly",t:"AIAA Design/Build/Fly",d:"Sep 2024 – Apr 2025",tag:"AIAA",img:"card-dbf.jpg",x:"Designed the battery housing and the latch mount that couples an autonomous drone to the main aircraft, and assembled 3D-printed wings on carbon-fiber spars with servo-driven flaps.",s:[["Role","Structures"],["CAD","Onshape"],["Spars","Carbon fiber"]]},
  {id:"tap-holder",t:"Precision-Machined Tap Holder",d:"Jan – Apr 2025",tag:"Machining",img:"card-tap-holder.jpg",x:"Machined a mill-mounted steel tap holder from raw stock on the band saw, manual mill, lathe, and drill press, holding every critical dimension to ±0.001″.",s:[["Tolerance","±0.001″"],["Ops","Mill · Lathe · Tap"],["Material","Steel"]]},
- {id:"rubiks-cube",t:"Rubik's Cube CAD Study",d:"Sep 2022 – Apr 2023",tag:"Personal",img:"card-rubiks.jpg",x:"Modelled a working Rubik's cube in Onshape and dialled in tolerances over several 3D-printed prototypes until it turned smoothly.",s:[["CAD","Onshape"],["Process","FDM"],["Focus","Tolerancing"]]},
+ {id:"rubiks-cube",t:"Rubik's Cube CAD Study",d:"Sep 2022 – Apr 2023",tag:"Personal",img:"card-rubiks.jpg",x:"Modeled a working Rubik's cube in Onshape and dialed in tolerances over several 3D-printed prototypes until it turned smoothly.",s:[["CAD","Onshape"],["Process","FDM"],["Focus","Tolerancing"]]},
  {id:"additional",t:"Additional Projects",d:"Various",tag:"Mixed",img:"card-additional.jpg",x:"A MATLAB truss analysis program, a balloon-powered car, a marble run, and a laser-cut board game, spanning structural computation, propulsion, and fabrication.",s:[["Count","4"],["Code","MATLAB"],["Fab","Laser · FDM"]]}
 ];
 const E=[
@@ -427,37 +437,39 @@ const D={"fpv-drone":{
   ["Wiring and setup",["I didn't know how to solder when I started, so I taught myself. All the wiring (flight controller, ESCs, motor leads, and video transmitter) was done by hand.","~Once everything was wired, I configured the flight controller in Betaflight: setting motor order and direction, then checking the gyro by tilting the frame and watching the on-screen model follow it before any props went on."],
    [{r:"16/10",i:[["fpv-wired.jpg","Fully wired: flight controller stack, ESC, receiver antennas."],["fpv-frame.jpg","Carbon frame with motors mounted, before the stack went in."]]},
     {r:"9/16",i:[{vid:"fpv-gyro.mp4",cap:"Gyro check in Betaflight: the model follows the frame."},{ph:"Flight footage: the drone in the air, or a goggle-view frame"}]}]],
-  ["Propeller design study",["As part of a class project on the physics of drones, I modelled and compared propeller designs in SolidWorks, looking specifically at toroidal propeller geometry, which reduces tip vortices and noise compared to conventional blades.","I modelled both a 2-blade and a 3-blade toroidal configuration and used the renders to compare blade geometry and airfoil shape across designs."],
-   [{r:"4/3",i:[["fpv-toroid-2.jpg","Two-blade toroidal propeller, SolidWorks."],["fpv-toroid-3.jpg","Three-blade toroidal propeller, SolidWorks."]]}]],
-  ["Micro-drone program",["Separately from the personal build, I co-led the high school drone club and was responsible for getting new members up and flying. I designed templates for three different micro-drone setups (frame, parts list, and wiring) so beginners didn't have to figure out compatibility from scratch.","The CAD side of this involved modelling the micro-drone frames and component layouts. Most new members were flying within a few sessions using the templates."],
+  ["Propeller design study",["As part of a class project on the physics of drones, I modeled and compared propeller designs in Onshape, looking specifically at toroidal propeller geometry, which reduces tip vortices and noise compared to conventional blades.","I modeled a 3-blade toroidal propeller and used the renders to study its blade geometry and airfoil shape from different angles."],
+   [{r:"1/1",i:[["fpv-prop-iso.jpg","Three-blade toroidal propeller (about 154 mm), isometric view."],["fpv-prop-top.jpg","Top view: each blade loops back into the next."]]}]],
+  ["Micro-drone program",["Separately from the personal build, I co-led the high school drone club and was responsible for getting new members up and flying. I designed templates for three different micro-drone setups (frame, parts list, and wiring) so beginners didn't have to figure out compatibility from scratch.","The CAD side of this involved modeling the micro-drone frames and component layouts. Most new members were flying within a few sessions using the templates.","The frame design kept evolving. The first was a plain X-plate. Design 2 split it into a 76 mm X-plate on the bottom and a 94 mm ducted-ring plate on top. Drone 3 grew the top plate to 99 mm while thinning it to 3 mm, turned the bottom into a round ring on standoffs, and went through three battery-holder versions.","The latest, the STEAM TEAM frame, is a one-piece 80 × 80 mm frame with full prop cages above and below and a battery tray in the center. I thickened it once for stiffness and it still comes in around 9 g."],
    [{r:"3/4",i:[["fpv-micro-1.jpg","Micro-drone template build with ducted guards."],["fpv-micro-2.jpg","3D-printed micro frame with flight controller installed."]]},
-    {r:"16/10",i:[{ph:"Club members building or racing their micro-drones"},{ph:"CAD screenshot of one micro-drone frame template"}]}]]],
- spec:[["Timeline","Nov 2022 – Jun 2023"],["Personal build","5-inch FPV racer"],["Firmware","Betaflight"],["Soldering","Self-taught"],["Club role","Co-leader"],["Templates","3+"],["CAD","SolidWorks"]],
- tags:["FPV systems","Soldering","Electronics","SolidWorks","Drone design","Parts research","Leadership","Teaching"],
+    {r:"3/2",i:[["dr-evolution.jpg","Micro-drone frame evolution in Onshape, from the first X-plate to the STEAM TEAM frame."]]},
+    {r:"16/10",i:[{ph:"Club members building or racing their micro-drones"},["fpv-cad-micro.jpg","STEAM TEAM frame: one-piece, caged props, center battery tray."]]}]]],
+ spec:[["Timeline","Nov 2022 – 2024"],["Personal build","5-inch FPV racer"],["Firmware","Betaflight"],["Soldering","Self-taught"],["Club role","Co-leader"],["Templates","3+"],["CAD","Onshape · SolidWorks"]],
+ tags:["FPV systems","Soldering","Electronics","Onshape","SolidWorks","Drone design","Parts research","Leadership","Teaching"],
  next:"robotic-arm"},
 "poker-chip-sorter":{
  kicker:"ME360 · Team of 4",title:"Poker Chip<br>Dealer",
- lede:"A three-axis Cartesian robot that pulls chips from colour-sorted storage sleeves and deals them out to players, built from aluminium extrusion, stepper motors, timing belts, and 3D-printed parts, and driven by G-code.",
+ lede:"A three-axis Cartesian robot that pulls chips from color-sorted storage sleeves and deals them out to players, built from aluminum extrusion, stepper motors, timing belts, and 3D-printed parts, and driven by G-code.",
  hero:["pk-hero-dealer.jpg","Finished poker chip dealer on green felt with chip storage sleeves on the backboard"],
  kpi:[["3","Degrees of freedom"],["150 × 290 mm","X × Y travel"],["≤ 10 min","Assembly target"],["6 weeks","Concept to demo"]],
- sec:[["Overview",["Most machines that move things precisely, like 3D printers, laser cutters, and pick-and-place robots, are built on the same idea: separate motors move a tool along straight X, Y, and Z axes. For this six-week ME360 team project we designed and built our own Cartesian robot, chose a task for it, and demonstrated it working in class.","Our team (Russell, Julian, Ethan, and me) built a poker chip dealer. Chips are stored by colour in sleeves along the back of the table. The carriage drives a delivery sleeve under a storage sleeve, a rotary sweeper pushes chips from the bottom of the stack into it, and the machine carries the stack out to a player's spot on the felt. A rack and pinion then lifts the delivery sleeve to leave the chips behind.","The brief: move an end effector in 3 DOF over at least 2.5 × 2.5 in, fit in a backpack, be assembled by one person in 10 minutes or less, use aluminium extrusion as both frame and linear guide, and join every custom 3D-printed or laser-cut part with fasteners and snap fits (no tape or glue)."]],
-  ["Warm-up: pen plotter",["Before the project, each team built a quick two-axis pen plotter from foam board, aluminium extrusion, and lead-screw stepper stages. It was our first time getting stepper motors, a control board, and G-code working together, and the dealer reuses the same X-Y layout."],
+ sec:[["Overview",["Most machines that move things precisely, like 3D printers, laser cutters, and pick-and-place robots, are built on the same idea: separate motors move a tool along straight X, Y, and Z axes. For this six-week ME360 team project we designed and built our own Cartesian robot, chose a task for it, and demonstrated it working in class.","Our team (Russell, Julian, Ethan, and me) built a poker chip dealer. Chips are stored by color in sleeves along the back of the table. The carriage drives a delivery sleeve under a storage sleeve, a rotary sweeper pushes chips from the bottom of the stack into it, and the machine carries the stack out to a player's spot on the felt. A rack and pinion then lifts the delivery sleeve to leave the chips behind.","The brief: move an end effector in 3 DOF over at least 2.5 × 2.5 in, fit in a backpack, be assembled by one person in 10 minutes or less, use aluminum extrusion as both frame and linear guide, and join every custom 3D-printed or laser-cut part with fasteners and snap fits (no tape or glue)."]],
+  ["Warm-up: pen plotter",["Before the project, each team built a quick two-axis pen plotter from foam board, aluminum extrusion, and lead-screw stepper stages. It was our first time getting stepper motors, a control board, and G-code working together, and the dealer reuses the same X-Y layout."],
    [{r:"16/10",i:[["pk-plotter-build.jpg","Lead-screw stage for the plotter, Sep 17."],["pk-plotter-drawing.jpg","Plotter drawing from G-code, Sep 19."]]}]],
-  ["Concept and design",["We brainstormed a long list of tasks (a braille embosser, a pancake batter dropper, a cookie decorator, a dice roller) before settling on the chip dealer. Our unified concept sketch split the problem into two chip transfers: storage sleeve to delivery sleeve using a rotating sweeper, and delivery sleeve to player using a rack and pinion that lifts the sleeve off the stack.","Each axis uses a carriage that rides directly on the aluminium extrusion and is pulled by a GT2 timing belt looped around a pulley on the stepper at one end and an idler at the other. Using the extrusion as the guide rail kept the part count and machining to a minimum."],
+  ["Concept and design",["We brainstormed a long list of tasks (a braille embosser, a pancake batter dropper, a cookie decorator, a dice roller) before settling on the chip dealer. Our unified concept sketch split the problem into two chip transfers: storage sleeve to delivery sleeve using a rotating sweeper, and delivery sleeve to player using a rack and pinion that lifts the sleeve off the stack.","Each axis uses a carriage that rides directly on the aluminum extrusion and is pulled by a GT2 timing belt looped around a pulley on the stepper at one end and an idler at the other. Using the extrusion as the guide rail kept the part count and machining to a minimum."],
    [{r:"1800/1264",i:[["pk-concept-sketch.jpg","Unified team concept sketch, Sep 29."]]},
-    {r:"16/10",i:[{ph:"Screenshot of the full CAD assembly in Onshape"}]}]],
+    {r:"16/10",i:[["pk-cad-full.jpg","Full CAD assembly in Onshape: X/Y gantry on extrusion with the dispenser head."]]}]],
   ["My part: the X-axis stage",["I designed the 3D-printed parts for the X-axis linear stage: the motor mount that holds the stepper at one end of the rail, the pulley mount that holds the idler at the other end, and the carriage that slides along the extrusion and clamps the belt.","~The carriage wraps around the extrusion profile with a printed clearance fit, so it rides directly on the rail faces without separate bearings, and both belt ends clamp into slots on its top. Belt tension is set at the idler end by sliding the pulley mount along the extrusion before locking it down with its T-nut screws. Between versions I adjusted the clearances until the carriage slid freely without rocking."],
-   [{r:"4/3",i:[{ph:"Onshape screenshot of the X-axis carriage with belt clamp"},{ph:"Onshape screenshot of the stepper and idler mounts"}]}]],
+   [{r:"1/1",i:[["pk-cad-carriage.jpg","X-axis carriage with belt clamp slots."],["pk-cad-motor.jpg","Stepper motor mount."],["pk-cad-pulley.jpg","Idler pulley mount."]]}]],
   ["Build and motion tests",["Parts were 3D printed and assembled onto the extrusion with standard screws and T-nuts. Each stage was tested on its own before the three axes and the end effector were joined into the full machine."],
    [{r:"16/10",i:[["pk-first-stage.jpg","First belt-driven linear stage."],["pk-printed-parts.jpg","Printed parts before assembly, including the sweeper and delivery sleeve."]]},
     {r:"16/10",i:[["pk-assembly-top.jpg","All three axes assembled, before wiring."]]},
     {r:"16/10",i:[{vid:"pk-motion-1.mp4",cap:"First motion test, Oct 13."},{vid:"pk-motion-2.mp4",cap:"Motion test with the delivery sleeve mounted."}]}]],
   ["End effector and control",["The delivery sleeve rides on the carriage with its own stepper. A three-arm rotor sweeps a chip out from under a storage sleeve into the delivery sleeve, and a pinion on the motor drives a rack on the sleeve to raise it and release the stack at a player's spot.","The steppers are driven by a 3D-printer control board running printer firmware, mounted on the backboard. Paths were written as G-code and sent from Repetier Host, with tool changes (T0, T1) switching between the two end-effector motors.","~Under T0 the E value drives the sweeper, which pushes chips from the bottom of a storage sleeve into the delivery sleeve. Under T1 it drives the rack-and-pinion lift. The program sweeps chips in, carries the loaded sleeve out to the player's spot at X140 Y140, lowers it onto the felt, lifts the sleeve with T1 to leave the stack behind, then returns home.","```T0 F1500\nG1 E60\nG1 X100 Y100 F12000\nG1 Z135\nG1 X0 Y0\nG1 E100 F1500\nG1 X100 Y100 F10000\nG1 X140 Y140 Z100 E2\nT1\nG1 E42\nG1 X140 Y140 Z0 E2\nT0\nG1 E0\nG1 X0 Y0"],
-   [{r:"16/10",i:[["pk-end-effector.jpg","Delivery sleeve with rack-and-pinion lift."],["pk-control-board.jpg","Control board and stepper drivers on the backboard."]]}]],
+   [{r:"4/3",i:[["pk-cad-rotor.jpg","Dispenser head in CAD: storage sleeve, sweeper rotor, and stepper."],["pk-cad-rack.jpg","Delivery sleeve with its rack for the pinion lift."]]},
+    {r:"16/10",i:[["pk-end-effector.jpg","Delivery sleeve with rack-and-pinion lift."],["pk-control-board.jpg","Control board and stepper drivers on the backboard."]]}]],
   ["Demo day",["We demonstrated the dealer in class on Oct 22."],
    [{r:"16/9",i:[{ph:"Demo day video: chips being dealt to a player"}]}]],
   ["Evaluation and future work",["~The dealer met the core brief: three axes of motion over well beyond the minimum work area, a frame that breaks down small enough to carry in a backpack, and assembly with fasteners and snap fits only. At the demo it pulled chips from storage and delivered a stack to a player's spot under G-code control.","~The weakest link was the sweeper: feeding exactly one chip at a time depends on the stack sitting square in the sleeve, so the count could drift. In a second version I would add limit switches so the machine homes itself, a sensor to confirm each chip as it is swept, and enclosed belt tensioners, then move control from printer firmware to our own microcontroller code so it could deal to several players in one program."]]],
- spec:[["Timeline","Sep 22 – Oct 22, 2026"],["Course","BU ME360"],["Team","4"],["My role","X-axis stage design"],["Travel","X 150 · Y 290 mm"],["Motion","Steppers · GT2 belts"],["Controller","Printer board"],["Software","Repetier Host · G-code"],["Structure","Aluminium extrusion"]],
+ spec:[["Timeline","Sep 22 – Oct 22, 2026"],["Course","BU ME360"],["Team","4"],["My role","X-axis stage design"],["Travel","X 150 · Y 290 mm"],["Motion","Steppers · GT2 belts"],["Controller","Printer board"],["Software","Repetier Host · G-code"],["Structure","Aluminum extrusion"]],
  tags:["Onshape","SolidWorks","3D printing","Linear stages","Stepper motors","G-code","Design for assembly","Teamwork"],
  next:"design-build-fly"},
 "robotic-arm":{
@@ -490,12 +502,16 @@ const D={"fpv-drone":{
  hero:["kart-hero.jpg","Evan with the finished go-kart at a project showcase"],
  kpi:[["30 mph","Top speed"],["< 150 lb","Weight target"],["< $1,000","Budget"],["212 cc","Engine"]],
  sec:[["Overview",["I spent most of my junior year of high school designing and building a go-kart with a friend. The goal was simple: hit 30 mph, keep it under 150 lb, and spend less than $1,000. As design lead I handled all the CAD and research; we built the frame together."]],
-  ["Design and modelling",["It started on paper: rough sketches of the frame, seat, and side panels with the key dimensions worked out by hand.","Before ordering anything or cutting metal, I modelled the whole kart in Onshape, with the frame, steering, and drive system in one assembly, building it up one subsystem at a time. Having it all in CAD let me catch clearance problems early and build a cut list directly from the model.","For the powertrain I specified a 212 cc (6.5 hp) engine driving through a centrifugal clutch and a chain final drive, with a band brake for stopping. I also brought the frame into SolidWorks to run structural simulations and check the steering geometry, and spent a lot of time on the Ackermann angle so the kart would turn properly at low speed."],
-   [{r:"4/5",i:[["gk-sketch.jpg","First hand sketches of the frame, seat, and panels."],["gk-cad-steps.jpg","Onshape model, built up one subsystem at a time."]]},
+  ["Design and modeling",["It started on paper: rough sketches of the frame, seat, and side panels with the key dimensions worked out by hand.","Before ordering anything or cutting metal, I modeled the whole kart in Onshape, with the frame, steering, and drive system in one assembly, building it up one subsystem at a time. Having it all in CAD let me catch clearance problems early and build a cut list directly from the model."],
+   [{r:"4/5",i:[["gk-sketch.jpg","First hand sketches of the frame, seat, and panels."],["gk-cad-ergo.jpg","Early Onshape assembly with a seat model to check the driving position."]]}]],
+  ["Frame evolution",["The frame went through seven versions in Onshape before any steel was cut. Draft 1 was a flat 25 × 63 in ladder of 1 in square tube. Draft 2 added a raised seat box, and Draft 3 doubled up the lower rails with vertical posts and blocked out the engine at the rear.","Draft 4 added floor cross-members, a seat-back hoop, and a dropped front bumper. Draft 5 triangulated the sides with long diagonal rails running from the bumper to the top of the hoop, and Draft 6 added the rear axle bearing tubes and engine mount and widened the frame to 30 × 76 in.","For the final frame I added triangulated braces behind the seat hoop, shortened it to 71 in, and widened it to 42 in for a wider, more stable track. The full assembly then added the spindles, kingpin brackets, tie rods, seat, wheels, and drive."],
+   [{r:"2/1",i:[["gk-evolution.jpg","Frame evolution in Onshape, Draft 1 through the final assembly."]]}]],
+  ["Steering and powertrain",["For the powertrain I specified a 212 cc (6.5 hp) engine driving through a centrifugal clutch and a chain final drive, with a band brake for stopping. I also brought the frame into SolidWorks to run structural simulations and check the steering geometry, and spent a lot of time on the Ackermann angle so the kart would turn properly at low speed."],
+   [{r:"1/1",i:[["gk-cad-plan.jpg","Top view of the full assembly: steering linkage up front, axle and drive at the rear."],["gk-cad-steering.jpg","Left steering knuckle: spindle, kingpin bracket, and tie-rod arm."]]},
     {r:"4/3",i:[["gk-render-front.jpg","Final assembly, front three-quarter view."],["gk-render-rear.jpg","Final assembly, rear view with engine block."]]}]],
   ["Sourcing and budget",["Sourcing parts from 5+ vendors while staying under $1,000 meant a lot of trade-offs between cost and quality. I kept a spreadsheet tracking every part, price, lead time, and status, and when something was backordered or too expensive I had to find an alternative fast.","Every frame member came off a dimensioned cut list generated from the model, so the raw steel tube could be cut to length with no guesswork."],
    [{r:"3/4",i:[["gk-drawing.jpg","Frame cut-list drawing exported from Onshape."],["gk-stock.jpg","Raw square steel tube on the way to the shop."]]}]],
-  ["Build and testing",["I learned MIG welding to build the frame, practising on scrap steel until the welds looked right. After cutting every member to length, we laid the frame out flat and tack-welded it to check alignment before running full welds on every joint.","With the frame done we added the seat, steering column and tie rods, then mounted the engine. Once everything was assembled, we got it up to 30 mph."],
+  ["Build and testing",["I learned MIG welding to build the frame, practicing on scrap steel until the welds looked right. After cutting every member to length, we laid the frame out flat and tack-welded it to check alignment before running full welds on every joint.","With the frame done we added the seat, steering column and tie rods, then mounted the engine. Once everything was assembled, we got it up to 30 mph."],
    [{r:"3/4",i:[["gk-grinding.jpg","Cutting and prepping frame members."],["gk-weld-test.jpg","MIG practice welds on scrap steel."]]},
     {r:"3/4",i:[["gk-layout.jpg","Base frame laid out and tacked for alignment."],["gk-frame.jpg","Fully welded frame with seat back and roll hoop."]]},
     {r:"4/3",i:[["gk-finished.jpg","Finished kart with the 212 cc engine mounted."],{ph:"Action shot of the kart running at speed"}]}]]],
@@ -503,7 +519,7 @@ const D={"fpv-drone":{
  tags:["Onshape","Frame design","Steering geometry","Drive systems","Sourcing","Budgeting","MIG welding","Fabrication"],
  next:"fpv-drone"}};
 const card=(p,i)=>`
- <a class="card" href="#${p.id}" aria-label="${esc(p.t)}">
+ ${D[p.id]?`<a class="card" href="#${p.id}" aria-label="${esc(p.t)}">`:`<div class="card soon" aria-label="${esc(p.t)}, page coming soon">`}
   <div class="img"><span class="idx">P-${String(i+1).padStart(2,"0")}</span>
    ${p.img?`<img src="assets/images/site/${p.img}" alt="${esc(p.t)}" loading="lazy">`:`<span class="ph">Photo needed</span>`}</div>
   <div class="body">
@@ -511,7 +527,7 @@ const card=(p,i)=>`
    <h3>${esc(p.t)}</h3><p class="desc">${esc(p.x)}</p>
    <div class="specs">${p.s.map(r=>`<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join("")}</div>
    <span class="cta">${D[p.id]?"Open →":"Page coming soon"}</span>
-  </div></a>`;
+  </div>${D[p.id]?"</a>":"</div>"}`;
 document.getElementById("cards").innerHTML=P.slice(0,4).map((p,i)=>card(p,i)).join("");
 document.getElementById("cards2").innerHTML=P.slice(4).map((p,i)=>card(p,i+4)).join("");
 document.getElementById("tl").innerHTML=E.map(e=>`
@@ -535,10 +551,15 @@ const IC={
  teach:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M7 20l3-4M17 20l-3-4M7 9h6M7 12h4"/>',
  learn:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
  trans:'<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 20l-1.5-3M16 20l1.5-3"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/>',
+ assist:'<circle cx="9" cy="4.5" r="1.6"/><path d="M9 7v6h6l2 5"/><path d="M9 10h5"/><path d="M6.5 11.5A5 5 0 1 0 14 18"/>',
+ travel:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
+ mecha:'<rect x="8" y="8" width="8" height="8" rx="1"/><path d="M10 8V5M14 8V5M10 19v-3M14 19v-3M8 10H5M8 14H5M19 10h-3M19 14h-3"/><circle cx="12" cy="12" r="1.6"/>',
+ energy:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ wood:'<path d="M16 8 3 11.5V15h13"/><path d="M3 15l1 1.3 1-1.3 1 1.3 1-1.3 1 1.3 1-1.3 1 1.3 1-1.3 1 1.3 1-1.3 1 1.3 1-1.3"/><path d="M16 6.5h3.5a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-1.5 1.5H16z"/><rect x="17.6" y="9" width="1.8" height="5" rx=".9"/>',
  more:'<path d="M12 5v14M5 12h14"/>'};
-const IN=[["AI","Frontier","ai"],["Robotics","Build","robot"],["Prosthetics","Impact","pros"],["Skiing","Outside","ski"],["Aerospace","Frontier","aero"],["3D design","Build","cad"],["Teaching","Impact","teach"],["Golf","Outside","golf"],["Machine learning","Frontier","ml"],["Manufacturing","Build","mfg"],["Sustainability","Impact","sus"],["Hiking","Outside","hike"],["Transportation","Frontier","trans"],["Mechanical systems","Build","mech"],["Learning","Impact","learn"],["Tennis","Outside","tennis"],["Nuclear","Frontier","nuc"]];
+const IN=[["Robotics","Build","robot"],["Nuclear","Frontier","nuc"],["Travel","Outside","travel"],["Sustainability","Impact","sus"],["Manufacturing","Build","mfg"],["Transportation","Frontier","trans"],["Tennis","Outside","tennis"],["Assistive tech","Impact","assist"],["3D design","Build","cad"],["Machine learning","Frontier","ml"],["Golf","Outside","golf"],["Teaching & Mentoring","Impact","teach"],["Mechanical systems","Build","mech"],["AI","Frontier","ai"],["Skiing","Outside","ski"],["Prosthetics","Impact","pros"],["Woodworking","Build","wood"],["Energy","Frontier","energy"],["Aerospace","Frontier","aero"],["Hiking","Outside","hike"],["Mechatronics","Build","mecha"]];
 const CATS=["All","Build","Frontier","Impact","Outside"];
-document.getElementById("parts").innerHTML=IN.map((x,i)=>`<div class="part" data-c="${x[1]}"><div class="part-top"><span>ITEM ${String(i+1).padStart(2,"0")}</span><span>QTY 1</span></div><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x[2]]}</svg><div class="part-name">${esc(x[0])}</div><div class="part-cat">${esc(x[1])}</div></div>`).join("")+`<div class="part more" data-c="*"><div class="part-top"><span>ITEM ${IN.length+1}+</span><span>QTY TBD</span></div><svg viewBox="0 0 24 24" aria-hidden="true">${IC.more}</svg><div class="part-name">And more</div><div class="part-cat">Always adding</div></div>`;
+document.getElementById("parts").innerHTML=IN.map((x,i)=>`<div class="part" data-c="${x[1]}"><div class="part-top"><span>ITEM ${String(i+1).padStart(2,"0")}</span><span>QTY 1</span></div><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x[2]]}</svg><div class="part-name">${esc(x[0])}</div><div class="part-cat">${esc(x[1])}</div></div>`).join("")+`<div class="part more" data-c="*"><div class="part-top"><span>ITEM ${IN.length+1}+</span><span>QTY TBD</span></div><svg viewBox="0 0 24 24" aria-hidden="true">${IC.more}</svg><div><div class="part-name">And more</div><div class="part-cat">Always adding</div></div></div>`;
 const flt=document.getElementById("flt"),ct=document.getElementById("bomct");
 flt.innerHTML=CATS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c==="All"}">${c}</button>`).join("");
 function filt(c){let n=0;document.querySelectorAll(".part").forEach(p=>{const on=c==="All"||p.dataset.c===c||p.dataset.c==="*";p.classList.toggle("dim",!on);if(on&&p.dataset.c!=="*")n++});
@@ -563,7 +584,7 @@ function show(){fn=0;
   <div class="ph-img">${d.hero.ph?`<div class="phx"><span class="lbl">Photo needed</span><span>${esc(d.hero.ph)}</span></div>`:`<img src="assets/images/site/${d.hero[0]}" alt="${esc(d.hero[1])}">`}</div>
   <div class="kpis">${d.kpi.map(k=>`<div><b>${esc(k[0])}</b><span class="lbl">${esc(k[1])}</span></div>`).join("")}</div></div>
  <div class="pbody"><div class="pmain">
-  ${d.sec.filter(s=>s[1].some(t=>!t.startsWith("~"))||(s[2]||[]).length).map((s,j)=>`<h2><span class="num">${String(j+1).padStart(2,"0")}</span>${esc(s[0])}</h2>${s[1].map(t=>t.startsWith("```")?`<pre class="code"><span class="lbl">G-code · dealing program</span>${esc(t.slice(3))}</pre>`:t.startsWith("~")?"":`<p>${esc(t)}</p>`).join("")}${(s[2]||[]).map(rw=>`<div class="frow${rw.r==="9/16"?" tall":""}" style="--n:${rw.i.length}">${rw.i.map(f=>fig(f,rw.r)).join("")}</div>`).join("")}`).join("")}
+  ${d.sec.filter(s=>s[1].some(t=>!t.startsWith("~"))||(s[2]||[]).length).filter(s=>!s[1].some(t=>t.startsWith("@@projects/me360"))).map((s,j)=>`<h2><span class="num">${String(j+1).padStart(2,"0")}</span>${esc(s[0])}</h2>${s[1].map(t=>t.startsWith("@@")?(([u,l])=>`<p><a class="xlink" href="${esc(u)}">${esc(l)} →</a></p>`)(t.slice(2).split("|")):t.startsWith("```")?`<pre class="code"><span class="lbl">G-code · dealing program</span>${esc(t.slice(3))}</pre>`:t.startsWith("~")?"":`<p>${esc(t)}</p>`).join("")}${(s[2]||[]).map(rw=>`<div class="frow${rw.r==="9/16"?" tall":""}" style="--n:${rw.i.length}">${rw.i.map(f=>fig(f,rw.r)).join("")}</div>`).join("")}`).join("")}
  </div><aside class="side">
   <div class="box"><div class="spec-head"><span>${d.specT||"Specification"}</span><span>${esc(d.specR||p.t.split(" ").pop())}</span></div>${d.spec.map(r=>row(r[0],r[1])).join("")}</div>
   <div class="box"><div class="spec-head"><span>${d.tagsT||"Skills used"}</span><span>${d.tags.length}</span></div><div class="tags">${d.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>

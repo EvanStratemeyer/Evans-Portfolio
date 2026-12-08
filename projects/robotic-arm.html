@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Robotic Arm Rebuild | Evan Stratemeyer</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="nav-logo" href="../index.html">Evan Stratemeyer</a>
+      <ul class="nav-links">
+        <li><a href="../index.html#home">Home</a></li>
+        <li><a href="../index.html#aboutme">About Me</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="project-hero">
+      <div class="project-hero-content">
+        <a href="../index.html#projects" class="back-link"
+          >← Back to Projects</a
+        >
+        <div class="project-hero-meta">
+          <span class="project-hero-date">Jul 2026 – Present</span>
+          <span class="tag">Personal Project · In Progress</span>
+        </div>
+        <h1 class="project-hero-title">Robotic Arm<br />Rebuild</h1>
+        <p class="project-hero-subtitle">
+          Tearing down a five-axis industrial lab robot and reusing its servos,
+          encoders, and harmonic drives to build a new arm of my own.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-body">
+      <div class="project-main">
+        <div class="highlight-box">
+          <p>
+            🦾 &nbsp; Salvaging industrial-grade motion hardware from a Thermo
+            CRS Catalyst-5 and pairing it with a Raspberry Pi + RP2040 control
+            stack.
+          </p>
+        </div>
+
+        <p class="project-section-title">Overview</p>
+        <div class="project-text">
+          <p>
+            The Thermo CRS Catalyst-5 is a five-axis articulated arm built for
+            lab automation. Instead of trying to revive the original controller,
+            I'm tearing the robot down to its core motion hardware and using
+            those parts as the foundation for a new arm.
+          </p>
+        </div>
+
+        <p class="project-section-title">Teardown &amp; Harvesting</p>
+        <div class="project-text">
+          <p>
+            I've been disassembling the arm axis by axis and harvesting the
+            parts worth reusing: Tamagawa brushed DC servo motors, HEDL-5540
+            optical encoders, and harmonic drive gearboxes. Harmonic drives are
+            the expensive heart of a robot joint. They give high reduction with almost zero backlash, so recovering them intact is the priority.
+          </p>
+        </div>
+
+        <p class="project-section-title">Control Architecture</p>
+        <div class="project-text">
+          <p>
+            I'm scoping a two-tier control stack for the rebuild. A Raspberry Pi
+            handles high-level motion planning, while an RP2040 microcontroller
+            runs the real-time PID loops that close each servo's position loop
+            off its encoder. Splitting the work this way keeps the
+            timing-critical control off the Pi's operating system.
+          </p>
+        </div>
+
+        <p class="project-section-title project-section-title-spaced">Photos</p>
+        <img src="../assets/images/web/arm-1.jpg" alt="Thermo CRS arm shoulder with servo motor and belt drive" class="project-image" />
+        <img src="../assets/images/web/arm-2.jpg" alt="Opened arm joint showing servo motors and wiring" class="project-image" />
+        <img src="../assets/images/web/arm-3.jpg" alt="Arm link and servo motors during teardown" class="project-image" />
+      </div>
+
+      <div class="project-sidebar">
+        <p class="project-section-title">Details</p>
+        <div class="detail-list">
+          <div class="detail-item">
+            <strong>Timeline</strong>Jul 2026 – Present
+          </div>
+          <div class="detail-item"><strong>Type</strong>Personal Project</div>
+          <div class="detail-item">
+            <strong>Donor Robot</strong>Thermo CRS Catalyst-5 (5-axis)
+          </div>
+          <div class="detail-item">
+            <strong>Controls</strong>Raspberry Pi + RP2040
+          </div>
+        </div>
+
+        <p class="project-section-title">Skills Used</p>
+        <div class="sidebar-tags">
+          <span class="sidebar-tag">Teardown &amp; Reverse Engineering</span>
+          <span class="sidebar-tag">Brushed DC Servos</span>
+          <span class="sidebar-tag">Optical Encoders</span>
+          <span class="sidebar-tag">Harmonic Drives</span>
+          <span class="sidebar-tag">PID Control</span>
+          <span class="sidebar-tag">Raspberry Pi</span>
+          <span class="sidebar-tag">RP2040</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="poker-chip-sorter.html" class="next-project">
+      <div>
+        <p class="next-label">Next Project</p>
+        <p class="next-title">Automated Poker Chip Sorter</p>
+      </div>
+      <span class="next-arrow">→</span>
+    </a>
+
+    <footer>
+      <p>© 2026 Evan Stratemeyer · Mechanical Engineering</p>
+      <p>Boston University · College of Engineering</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>
