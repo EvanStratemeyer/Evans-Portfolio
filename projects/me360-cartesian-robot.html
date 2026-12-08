@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cartesian Motion System · ME360 — Evan Stratemeyer</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="nav-logo" href="../index.html">Evan Stratemeyer</a>
+      <ul class="nav-links">
+        <li><a href="../index.html#home">Home</a></li>
+        <li><a href="../index.html#aboutme">About Me</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div
+      class="project-hero"
+      style="
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      "
+    >
+      <div class="project-hero-content">
+        <a href="me360.html" class="back-link">← Back to ME360</a>
+        <div class="project-hero-meta">
+          <span class="project-hero-date">Sep 2026 — Oct 2026</span>
+          <span class="tag">ME360 · Entry 01 · Team</span>
+        </div>
+        <h1 class="project-hero-title">Cartesian Motion System</h1>
+        <p class="project-hero-subtitle">
+          A three-axis robot small enough to carry in a backpack, built from
+          aluminum extrusion, stepper motors, timing belts and 3D-printed
+          parts, and driven by G-code.
+        </p>
+      </div>
+      <div style="position: relative; z-index: 1">
+        <!-- HERO: replace with the best photo of the finished machine -->
+        <div class="photo-placeholder" style="margin-bottom: 0">
+          <span class="photo-icon">📷</span>
+          <span>Finished machine photo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-body">
+      <div class="project-main">
+        <div class="highlight-box">
+          <p>
+            3 degrees of freedom · ≥ 2.5 in × 2.5 in work area · Fits in a
+            backpack · Assembles in under 10 minutes
+          </p>
+        </div>
+
+        <p class="project-section-title">What Is This Project About?</p>
+        <div class="project-text">
+          <p>
+            Most of the machines around us that move things precisely, like 3D
+            printers, laser cutters and pick-and-place robots, are built on the
+            same idea: separate motors move a tool along straight X, Y and Z
+            axes. For this six-week team project we designed and built our own
+            version of one of these Cartesian robots, chose a task for it, and
+            demonstrated it working in class.
+          </p>
+        </div>
+        <div class="todo-box">
+          <strong>Evan to write</strong>
+          One or two sentences on the task your robot performed and what the
+          end effector was (gripper, pen, extruder, etc.).
+        </div>
+
+        <p class="project-section-title">Objectives</p>
+        <div class="project-text">
+          <ul>
+            <li>Move an end effector in 3 degrees of freedom over a work area of at least 2.5 in × 2.5 in</li>
+            <li>Be small and light enough to carry in a backpack</li>
+            <li>Be assembled by one person in 10 minutes or less</li>
+            <li>Use aluminum extrusion as both the frame and the linear guides</li>
+            <li>Design every custom part for 3D printing or laser cutting, joined with fasteners and snap fits (no tape or glue)</li>
+          </ul>
+        </div>
+
+        <p class="project-section-title">Concept &amp; Design</p>
+        <div class="project-text">
+          <p>
+            We started with sketches of possible layouts and then modeled the
+            first linear stage in CAD. Each axis uses a carriage that rides
+            directly on the aluminum extrusion and is pulled by a GT2 timing
+            belt looped around a pulley on the stepper motor at one end and an
+            idler pulley at the other. Using the extrusion as the guide rail
+            kept the part count and machining to a minimum.
+          </p>
+        </div>
+        <div class="media-grid">
+          <div class="photo-placeholder">
+            <span class="photo-icon">✏️</span><span>Concept sketch</span>
+          </div>
+          <div class="photo-placeholder">
+            <span class="photo-icon">🖥</span><span>Full assembly CAD</span>
+          </div>
+        </div>
+
+        <p class="project-section-title">My Parts: X-Axis Stage</p>
+        <div class="project-text">
+          <p>
+            I designed the 3D-printed parts for the X-axis linear stage: the
+            motor mount that holds the stepper at one end of the rail, the
+            pulley mount that holds the idler at the other end, and the
+            carriage that slides along the extrusion and clamps the belt.
+          </p>
+        </div>
+        <div class="todo-box">
+          <strong>Evan to check</strong>
+          Confirm these were your parts and add a sentence on the design
+          choices (how the carriage grips the rail, how belt tension is set,
+          what changed between versions).
+        </div>
+        <figure class="media-figure">
+          <img
+            src="../assets/images/me360/cartesian/render-carriage.jpg"
+            alt="3D-printed X-axis carriage CAD model"
+            class="project-image"
+            style="object-fit: contain"
+          />
+          <figcaption>X-axis carriage with belt clamp (print file)</figcaption>
+        </figure>
+        <div class="media-grid">
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/cartesian/render-motor-mount.jpg"
+              alt="Stepper motor mount CAD model"
+              class="project-image"
+              style="object-fit: contain"
+            />
+            <figcaption>Stepper motor mount, v2</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/cartesian/render-pulley-mount.jpg"
+              alt="Idler pulley mount CAD model"
+              class="project-image"
+              style="object-fit: contain"
+            />
+            <figcaption>Idler pulley mount</figcaption>
+          </figure>
+        </div>
+
+        <p class="project-section-title">Build</p>
+        <div class="project-text">
+          <p>
+            Parts were 3D printed and assembled onto the extrusion with
+            standard screws and T-nuts. Each stage was tested on its own before
+            the three axes and the end effector were joined into the full
+            machine.
+          </p>
+        </div>
+        <div class="media-grid">
+          <div class="photo-placeholder">
+            <span class="photo-icon">📷</span><span>Printed parts / first stage</span>
+          </div>
+          <div class="photo-placeholder">
+            <span class="photo-icon">📷</span><span>Assembly in progress</span>
+          </div>
+        </div>
+
+        <p class="project-section-title">Electronics &amp; Control</p>
+        <div class="project-text">
+          <p>
+            The stepper motors are driven by an MKS Base control board running
+            3D-printer firmware. Paths were written as G-code and sent from
+            Repetier Host, which turns each line of code into coordinated
+            moves of the three motors.
+          </p>
+        </div>
+        <div class="todo-box">
+          <strong>Evan to check</strong>
+          Which firmware configuration did you use (Configuration_02 at 80
+          steps/mm, or Configuration_05)? Add the steps/mm and how the end
+          effector was switched (servo, solenoid on a PWM pin, etc.).
+        </div>
+        <div class="photo-placeholder">
+          <span class="photo-icon">📷</span><span>Wiring / control board photo</span>
+        </div>
+
+        <p class="project-section-title">Demo Day</p>
+        <!-- Replace with: <div class="video-embed"><iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe></div> -->
+        <div class="photo-placeholder" style="aspect-ratio: 16/9">
+          <span class="photo-icon">🎬</span><span>Demo video, Oct 22</span>
+        </div>
+
+        <p class="project-section-title">Evaluation &amp; Future Work</p>
+        <div class="todo-box">
+          <strong>Evan to write</strong>
+          How well did it perform at the demo? Go through the grading points:
+          did it do its task, meet the size and 10-minute assembly limits, hold
+          together reliably? What would you change in a second version?
+        </div>
+      </div>
+
+      <div class="project-sidebar">
+        <p class="project-section-title">Details</p>
+        <div class="detail-list">
+          <div class="detail-item">
+            <strong>Timeline</strong>Sep 22 — Oct 22, 2026
+          </div>
+          <div class="detail-item"><strong>Team Size</strong>4 people</div>
+          <div class="detail-item">
+            <strong>My Role</strong>X-axis stage design
+          </div>
+          <div class="detail-item">
+            <strong>Motion</strong>Stepper motors, GT2 belts
+          </div>
+          <div class="detail-item">
+            <strong>Controller</strong>MKS Base + Repetier Host
+          </div>
+          <div class="detail-item">
+            <strong>Structure</strong>Aluminum extrusion
+          </div>
+        </div>
+
+        <p class="project-section-title">Skills Used</p>
+        <div class="sidebar-tags">
+          <span class="sidebar-tag">SolidWorks</span>
+          <span class="sidebar-tag">3D Printing</span>
+          <span class="sidebar-tag">Linear Stages</span>
+          <span class="sidebar-tag">Stepper Motors</span>
+          <span class="sidebar-tag">G-code</span>
+          <span class="sidebar-tag">Design for Assembly</span>
+          <span class="sidebar-tag">Teamwork</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="me360-mechanisms.html" class="next-project">
+      <div>
+        <p class="next-label">Next Entry</p>
+        <p class="next-title">Mechanisms &amp; Motion Simulation</p>
+      </div>
+      <span class="next-arrow">→</span>
+    </a>
+
+    <footer>
+      <p>© 2026 Evan Stratemeyer · Mechanical Engineering</p>
+      <p>Boston University · College of Engineering</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

@@ -38,3 +38,12 @@
 2. The repo root should contain `index.html`
 3. Enable GitHub Pages from Settings → Pages → Deploy from main branch
 4. Site will be live at `https://yourusername.github.io`
+
+## ME360 – Electromechanical Design section
+
+- Hub: `projects/me360.html` (this is the link to submit on the course form)
+- Entries: `projects/me360-cartesian-robot.html`, `projects/me360-mechanisms.html`, `projects/me360-motor-speed-control.html`
+- Images go in `assets/images/me360/<entry>/` as JPEG (browsers can't show HEIC).
+- Orange dashed `.todo-box` blocks are text still to write — delete the whole `<div class="todo-box">…</div>` once filled in.
+- Dashed `.photo-placeholder` boxes are media slots. Replace with an `<img class="project-image">`, or for video:
+  `<div class="video-embed"><iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe></div>`

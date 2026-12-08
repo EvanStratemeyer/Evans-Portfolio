@@ -1142,3 +1142,99 @@ footer p {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* -----------------------------------------
+   ME360 SECTION
+----------------------------------------- */
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.media-grid .project-image,
+.media-grid .photo-placeholder {
+  margin-bottom: 0;
+}
+
+.media-figure {
+  margin: 0 0 1.5rem;
+}
+.media-figure .project-image,
+.media-figure .photo-placeholder,
+.media-figure .video-embed {
+  margin-bottom: 0.5rem;
+}
+.media-figure figcaption {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  background: #000;
+  margin-bottom: 1.5rem;
+}
+.video-embed iframe,
+.video-embed video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+/* Placeholder for text Evan still needs to write.
+   Delete the whole .todo-box element once filled in. */
+.todo-box {
+  border: 1px dashed rgba(var(--amber-rgb), 0.6);
+  background: rgba(var(--amber-rgb), 0.07);
+  padding: 1rem 1.25rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.85rem;
+  color: var(--amber);
+  line-height: 1.6;
+}
+.todo-box strong {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.project-text ul {
+  margin: 0 0 1rem 1.2rem;
+}
+.project-text li {
+  margin-bottom: 0.35rem;
+}
+
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+.entry-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 768px) {
+  .media-grid {
+    grid-template-columns: 1fr;
+  }
+}
