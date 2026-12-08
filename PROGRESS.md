@@ -37,7 +37,7 @@ Evan reviews the preview and this branch in the morning.
 - [x] Morning report written and sent
 - [x] PROGRESS.md created (this file)
 - [x] Site test script committed as `tools/check_site.js` (run on the branch build: 88 checks, 0 issues). Usage is in its header.
-- [ ] Look over dark-mode screenshots of the new pages by eye and fix anything that reads badly
+- [x] Dark-mode review by eye. Fixed: the 4-up Rubik's render row is now 2×2 on phones (`.frow.quad`), and the DBF KPI label is shortened to "Carrier + drone" so it no longer wraps to 3 lines. White-background CAD renders in dark mode were left as-is, to match the existing go-kart and dealer renders.
 - [ ] Try to shrink the three videos over 500 KB (`fpv-gyro.mp4` 1.7 MB, `pk-motion-2.mp4`, `pk-motion-1.mp4`) without breaking Safari playback
 - [ ] Final pass: update the morning report with the local-only commits; make sure the branch build still equals a fresh build of the master draft
 
