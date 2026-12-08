@@ -246,7 +246,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 .fig2 .fi{min-height:0}
 .frow.tall{max-width:560px}
 .phx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;padding:1rem;border:1px dashed var(--rule-2);margin:10px;font-family:var(--mono);font-size:.8rem;color:var(--ink-2);background:repeating-linear-gradient(135deg,transparent 0 10px,var(--grid) 10px 11px)}
-@media(max-width:520px){.frow{grid-template-columns:1fr}}
+@media(max-width:520px){.frow{grid-template-columns:1fr}.frow.quad{grid-template-columns:repeat(2,minmax(0,1fr))}.frow.quad figcaption{padding:.5rem .7rem;font-size:.66rem}}
 .dgm{width:100%;height:auto;display:block;padding:10px;background:var(--card)}
 .dgm .bx rect{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
 .dgm text{text-anchor:middle;font-family:var(--mono);fill:var(--ink)}
@@ -476,7 +476,7 @@ const D={"fpv-drone":{
  kicker:"AIAA club · Boston University",title:"Design/Build/<br>Fly",
  lede:"An AIAA intercollegiate competition to design, build, and fly a radio-controlled aircraft around a set mission. I designed the battery housing and the latch mount that couples an autonomous drone to the main aircraft, and assembled the wings.",
  hero:["dbf-flightline.jpg","The team's aircraft on the flight line, with its 3D-printed wing and landing gear","30% 0%"],
- kpi:[["2","Vehicles: carrier + drone"],["3","Parts I owned"],["Onshape","Shared team model"],["CF rod","Wing spars"]],
+ kpi:[["2","Carrier + drone"],["3","Parts I owned"],["Onshape","Shared team model"],["CF rod","Wing spars"]],
  sec:[["Overview",["DBF is an AIAA intercollegiate competition where teams design and fly radio-controlled aircraft around a specific mission profile. Our BU team built a carrier plane that deployed an autonomous drone, which made the mechanical integration a lot more complex than a standard RC build.","I worked on the structural and mechanical subsystems, focused on keeping everything manufacturable and within weight budget."],
    [{r:"3/4",i:[["dbf-bench.jpg","The aircraft on the bench in the lab, with the wing on and electronics laid out."],["dbf-carry.jpg","Carrying the aircraft out for a test."]]}]],
   ["Battery housing",["I designed the battery housing in our shared Onshape file. It needed to hold the pack securely through takeoff and flight while still being quick to swap between missions, so the access and retention geometry took a few iterations to get right."],
@@ -666,7 +666,7 @@ function show(){fn=0;
   <div class="ph-img">${d.hero.ph?`<div class="phx"><span class="lbl">Photo needed</span><span>${esc(d.hero.ph)}</span></div>`:`<img src="assets/images/site/${d.hero[0]}" alt="${esc(d.hero[1])}"${d.hero[2]?` style="object-position:${d.hero[2]}"`:""}>`}</div>
   <div class="kpis">${d.kpi.map(k=>`<div><b>${esc(k[0])}</b><span class="lbl">${esc(k[1])}</span></div>`).join("")}</div></div>
  <div class="pbody"><div class="pmain">
-  ${d.sec.filter(s=>!(s[3]&&s[3].needs)||D[s[3].needs]).filter(s=>DRAFT||!s[1].length||s[1].some(t=>!t.startsWith("~")&&!t.startsWith("@@"))).filter(s=>ME360_LIVE||!s[1].some(t=>t.startsWith("@@projects/me360"))).map((s,j)=>`<h2><span class="num">${String(j+1).padStart(2,"0")}</span>${esc(s[0])}</h2>${s[1].map(t=>t.startsWith("@@")?(([u,l])=>u.startsWith("#")&&!D[u.slice(1)]?"":`<p><a class="xlink" href="${esc(u)}">${esc(l)} →</a></p>`)(t.slice(2).split("|")):t.startsWith("```")?`<pre class="code"><span class="lbl">G-code · dealing program</span>${esc(t.slice(3))}</pre>`:t.startsWith("~")?(DRAFT?`<p class="dp"><span class="dp-tag">Draft · rewrite in your words</span>${blank(t.slice(1))}</p>`:""):`<p>${esc(t)}</p>`).join("")}${(s[2]||[]).map(rw=>`<div class="frow${rw.r==="9/16"?" tall":""}" style="--n:${rw.i.length}">${rw.i.map(f=>fig(f,rw.r)).join("")}</div>`).join("")}`).join("")}
+  ${d.sec.filter(s=>!(s[3]&&s[3].needs)||D[s[3].needs]).filter(s=>DRAFT||!s[1].length||s[1].some(t=>!t.startsWith("~")&&!t.startsWith("@@"))).filter(s=>ME360_LIVE||!s[1].some(t=>t.startsWith("@@projects/me360"))).map((s,j)=>`<h2><span class="num">${String(j+1).padStart(2,"0")}</span>${esc(s[0])}</h2>${s[1].map(t=>t.startsWith("@@")?(([u,l])=>u.startsWith("#")&&!D[u.slice(1)]?"":`<p><a class="xlink" href="${esc(u)}">${esc(l)} →</a></p>`)(t.slice(2).split("|")):t.startsWith("```")?`<pre class="code"><span class="lbl">G-code · dealing program</span>${esc(t.slice(3))}</pre>`:t.startsWith("~")?(DRAFT?`<p class="dp"><span class="dp-tag">Draft · rewrite in your words</span>${blank(t.slice(1))}</p>`:""):`<p>${esc(t)}</p>`).join("")}${(s[2]||[]).map(rw=>`<div class="frow${rw.r==="9/16"?" tall":""}${rw.i.length===4?" quad":""}" style="--n:${rw.i.length}">${rw.i.map(f=>fig(f,rw.r)).join("")}</div>`).join("")}`).join("")}
  </div><aside class="side">
   <div class="box"><div class="spec-head"><span>${d.specT||"Specification"}</span><span>${esc(d.specR||p.t.split(" ").pop())}</span></div>${d.spec.map(r=>row(r[0],r[1])).join("")}</div>
   <div class="box"><div class="spec-head"><span>${d.tagsT||"Skills used"}</span><span>${d.tags.length}</span></div><div class="tags">${d.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>
