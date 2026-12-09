@@ -66,8 +66,10 @@ def build(src, hold):
     s = re.sub(r'\n<meta name="claude:search"[^\n]*', "", s, count=1)
     s = re.sub(r'\n<div class="draft">.*?</div>', "", s, count=1)
     s = rep(s, "const DRAFT=true,", "const DRAFT=false,")
-    s = rep(s, '<a href="#contact" class="btn btn-p">View Resume</a>',
-            '<a href="assets/Evan_Stratemeyer_Resume.pdf" target="_blank" rel="noopener" class="btn btn-p">View Resume</a>', 2)
+    resume = '<a href="assets/Evan_Stratemeyer_Resume.pdf" target="_blank" rel="noopener" class="btn btn-p">View Resume</a>'
+    s = s.replace('<a href="#contact" class="btn btn-p">View Resume</a>', resume)  # older drafts link #contact
+    if s.count(resume) != 2:
+        sys.exit(f"build_prod: expected 2 resume links, found {s.count(resume)}")
     s = rep(s, '<span class="v">evanstratemeyer@icloud.com</span>',
             '<span class="v"><a href="mailto:evanstratemeyer@icloud.com">evanstratemeyer@icloud.com</a></span>')
     s = re.sub(r'<span id="fnote">.*?</span>', "<span>Boston University · College of Engineering</span>", s, count=1)

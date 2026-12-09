@@ -47,6 +47,12 @@ See the checked items. Branch `index.html` = a fresh build of the master draft, 
 ## In progress
 Nothing half-done. **All checklist items are complete.** What remains is Evan's review, then the release steps in section 5 of the morning report.
 
+## Dec 9 follow-up
+- **Interests moved below Experience** (homepage), at Evan's request. The block is unchanged and now sits under the Experience timeline.
+- The preview had newer edits (version `1796750605-feee`) than the local master draft: resume links, nav offset, the FPV micro-drone story, Additional "Where it started", Rubik's images, the CO₂ flow-sim image, and go-kart seat sketches and text. The master draft was synced to it first, then the move was applied on top. The 15 images it uses were copied into `img/` and `assets/images/site/`.
+- `build_prod.py` now accepts a draft whose resume links are already set.
+- Preview republished (version `1796857205-52d6`). Branch build: 88 checks, 0 issues.
+
 ## Decisions
 - **Branch:** reused `overnight-drafts` instead of creating a new `overnight-*` branch. It already holds tonight's work, the original task named it, and it fits the naming pattern.
 - **Master draft stays outside the repo** (Desktop + artifact). In the public repo, the draft-only text would be visible on GitHub.
