@@ -89,15 +89,18 @@
         <p class="project-section-title">Part 1: Four-Bar Linkage in SolidWorks Motion</p>
         <div class="project-text">
           <p>
-            The plan: assemble a crank-rocker four-bar linkage from two bearing
-            blocks, a crank, a coupler and a rocker using hinge mates, then run
-            a motion analysis. Four hinge mates lock the same directions more
-            than once, which looks fine in CAD but gives the force solver more
-            equations than unknowns, so the solver reports redundant
-            constraints. Rather than let it discard them on its own, swap mates
-            (for example a hinge to a concentric mate, another to a spherical
-            joint) until the mechanism has exactly one degree of freedom and no
-            redundancies.
+            I assembled a crank-rocker four-bar linkage from two bearing
+            blocks set 130 mm apart, a crank, a coupler and a rocker, joined
+            with four hinge mates, then ran a motion analysis with no motor so
+            the solver would only check the joints. A planar loop of four
+            hinges locks the same out-of-plane directions more than once. That
+            looks fine in CAD, but it gives the force solver more equations
+            than unknowns, and the tutorial's version of this model reports
+            nine redundant constraints. Rather than let the solver pick which
+            ones to ignore, I fixed both bearings, changed the coupler–rocker
+            hinge to a plain concentric mate, and replaced the rocker–bearing
+            hinge with a spherical joint (a coincident mate between two
+            points), which leaves one degree of freedom and no redundancies.
           </p>
           <p>
             Then drive the crank with a rotary motor, trace the paths of points
@@ -107,8 +110,9 @@
         </div>
         <div class="todo-box">
           <strong>Evan to add</strong>
-          Record while you work: how many redundant constraints the solver
-          first reported and which mates you changed; maximum motor torque and
+          Check the paragraph above against your model (the 9 redundancies
+          and the mate swaps come from the tutorial; change them if yours
+          differed), then record: maximum motor torque and
           the crank angle where it happens; maximum vertical bearing force;
           minimum motor power at the higher speed; and one sentence on why the
           torque goes negative.
@@ -127,7 +131,11 @@
           <p>
             The design challenge: a door on a standard ISO shipping container
             has to move from closed against the end of the container to lying
-            flat on its roof. The linkage that moves it can only be anchored to
+            flat on its roof. A standard 20 ft container is 20 ft long, 8 ft
+            wide and 8 ft 6 in tall on the outside (6.06 × 2.44 × 2.59 m). The
+            door turns a quarter turn on the way up: the edge that starts at
+            the bottom ends up toward the end of the container, and the top
+            edge ends up farther along the roof. The linkage that moves it can only be anchored to
             the side wall, and the door can never pass through the body of the
             container on the way.
           </p>
