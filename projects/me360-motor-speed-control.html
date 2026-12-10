@@ -330,18 +330,25 @@
         <p class="project-section-title">Speed Control</p>
         <div class="project-text">
           <p>
-            The motor's speed is held with proportional feedback control. Every
-            100 ms the Arduino counts encoder pulses to measure the actual
-            speed in rpm, compares it with the target speed from the velocity
-            profile, and corrects the PWM output to the motor by a gain times
-            that error. Because the competition distance is only announced on
-            demo day, the target distance is a single variable in the sketch
-            that can be changed and re-uploaded in seconds.
+            The motor's speed is held with proportional feedback control,
+            starting from the course's speed-control sketch. Every 100 ms the
+            Arduino counts encoder pulses to measure the actual speed in rpm,
+            compares it with the target speed, and nudges the PWM command by a
+            gain times that error. Because each correction is added to the
+            previous command, the output keeps climbing until the error is
+            gone, so the motor settles on the target speed instead of
+            stopping short of it. Because the competition distance is only
+            announced on demo day, the target distance is a single variable in
+            the sketch that can be changed and re-uploaded in seconds.
           </p>
         </div>
+        <pre class="code-block"><code>w = getSpeed();              // measured speed, rpm
+error = target - w;          // how far from the profile
+v_out = v_out + kp * error;  // nudge the PWM command (course sketch: kp = 0.1)
+v_out = constrain(v_out, -255, 255);</code></pre>
         <div class="project-text draft">
           <p>
-            We started from the encoder labs (K<sub>p</sub> = 3 for position) and tuned the speed gain on the cart. Too low and the cart lagged the profile, too high and the speed oscillated and jerked the bar. The final gain was K<sub>p</sub> = <span class="blank">__</span>.
+            The course sketch starts at K<sub>p</sub> = 0.1. Too low a gain and the cart lags behind the profile; too high and the speed overshoots and oscillates, which jerks the bar. On our cart the final gain was K<sub>p</sub> = <span class="blank">__</span>, and the target speed followed the profile by <span class="blank">how you stepped the target: ramped every 100 ms, or a few speed steps</span>.
           </p>
         </div>
 
