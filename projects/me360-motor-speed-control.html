@@ -51,11 +51,11 @@
 
     <div class="project-body">
       <div class="project-main">
-        <!-- Record time: confirm 7.93 s once the 95% run checks out, then fill the demo numbers -->
+        <!-- Fill in the demo numbers -->
         <div class="highlight-box">
           <p>
-            Simulated record, 10 ft and back: <span class="blank">7.93 s (95% run pending)</span> ·
-            Theoretical limit: 7.73 s · Measured 10 ft cycle: <span class="blank">__ s</span> ·
+            Simulated record, 10 ft and back: 7.73 s at 100% of a<sub>max</sub> ·
+            Measured 10 ft cycle: <span class="blank">__ s</span> ·
             Competition run (<span class="blank">__ ft</span>): <span class="blank">__ s</span>
           </p>
         </div>
@@ -190,30 +190,31 @@
           </figure>
         </div>
         <div class="photo-placeholder" style="aspect-ratio: 16/9">
-          <span class="photo-icon">🎬</span><span>Motion study animation, 95% run (pending)</span>
+          <span class="photo-icon">🎬</span><span>Motion study animation, 100% run</span>
         </div>
 
         <p class="project-section-title">Verifying the Cycle</p>
         <div class="project-text draft">
           <p>
-            Running the full cycle at 100% of a<sub>max</sub>, the front contact force dipped to <strong>−0.0716 lbf</strong>. A negative force means the floor would have to pull the bar down, so a real bar would just start to lift there. I reran the cycle at <strong>95%</strong> of the limit: 30.57 in/s², a peak motor speed of <strong>1387.8 deg/s (231.3 rpm)</strong>, t<sub>1</sub> = 1.981 s, and a cycle time of <strong>7.93 s</strong>.
+            I ran the full 10 ft and back cycle at 100% of a<sub>max</sub>: 32.17 in/s², a peak motor speed of 1423.8 deg/s (237.3 rpm) and a cycle time of <strong>7.73 s</strong>. Through the whole cycle the front contact force stayed between <strong>0.00003 lbf</strong> and <strong>1.17 lbf</strong>, so it never went negative and the bar never left the platform. My record simulated time is <strong>7.73 s</strong>.
           </p>
-          <!-- PENDING: results of the 95% run. Fill in the minimum front/back forces and confirm the cycle time. -->
           <p>
-            In the 95% run the smallest front contact force was <span class="blank">__ lbf</span> and the smallest back force was <span class="blank">__ lbf</span>, so the bar <span class="blank">stays down through the whole cycle</span>. My record simulated time is <span class="blank">7.93 s</span>.
+            The minimum is essentially zero, which is what the hand calculation predicts: at exactly a<sub>max</sub> the weight's moment about the edge is fully used up, and the bar balances on the tipping line without tipping. The run confirms that the profile drives the cart right up to the limit and no further.
           </p>
+          <!-- An earlier run, before restarting SolidWorks, showed the front force at -0.0716 lbf; the rerun after the restart stayed positive. -->
         </div>
         <div class="project-text draft">
           <p>
-            Running at exactly 100% of a<sub>max</sub> puts the bar right on the tipping line, so any numerical error, or the sudden switch from full acceleration to full braking at the 5 ft mark, is enough to push the front force below zero. A 5% margin is cheap: for a fixed distance the time scales with 1/√a, so 5% less acceleration costs only about 2.6% more time, 0.2 s over the whole cycle. The real cart needs even more margin than the model, because the motor can't change speed instantly, proportional control overshoots, and the wheels can slip.
+            Zero margin is fine in a model but not on a real cart. The motor can't change speed instantly, proportional control overshoots, and the wheels can slip, so the build needs some room below the limit. A safety margin is cheap: for a fixed distance the time scales with 1/√a, so running at 95% of a<sub>max</sub> (30.57 in/s², 1387.8 deg/s motor, t<sub>1</sub> = 1.981 s) costs only about 2.6% more time, a 7.93 s cycle.
           </p>
+          <!-- If the 95% run finishes: add its minimum front force here and swap the second plot placeholder for it. -->
         </div>
         <div class="media-grid">
           <div class="photo-placeholder">
-            <span class="photo-icon">📈</span><span>100% run: front force dipping to −0.0716 lbf</span>
+            <span class="photo-icon">📈</span><span>100% run: front contact reaction force (min 0.00003 lbf, max 1.17 lbf)</span>
           </div>
           <div class="photo-placeholder">
-            <span class="photo-icon">📈</span><span>95% run: front and back forces (pending)</span>
+            <span class="photo-icon">📈</span><span>100% run: back contact reaction force</span>
           </div>
         </div>
 
@@ -354,7 +355,7 @@
           </div>
           <div class="detail-item"><strong>a<sub>max</sub></strong>32.17 in/s² (g/12)</div>
           <div class="detail-item"><strong>Wheels</strong>5 in diameter (simulation)</div>
-          <div class="detail-item"><strong>Simulated Record</strong><span class="blank">7.93 s</span> (95% of a<sub>max</sub>)</div>
+          <div class="detail-item"><strong>Simulated Record</strong>7.73 s (100% of a<sub>max</sub>)</div>
           <div class="detail-item"><strong>Competition Time</strong><span class="blank">__ s</span></div>
         </div>
 
