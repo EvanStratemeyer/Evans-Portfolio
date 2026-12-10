@@ -199,7 +199,7 @@
             I ran the full 10 ft and back cycle at 100% of a<sub>max</sub>: 32.17 in/s², a peak motor speed of 1423.8 deg/s (237.3 rpm) and a cycle time of <strong>7.73 s</strong>. Through the whole cycle the front contact force stayed between <strong>0.00003 lbf</strong> and <strong>1.17 lbf</strong>, and the back contact force between <strong>0.0002 lbf</strong> and <strong>1.17 lbf</strong>. Neither edge ever went negative, so the bar never left the platform, whether the cart was speeding up or braking. My record simulated time is <strong>7.73 s</strong>.
           </p>
           <p>
-            Both minimums are essentially zero, which is what the hand calculation predicts: at exactly a<sub>max</sub> the weight's moment about the edge is fully used up, and the bar balances on the tipping line without tipping. The run confirms that the profile drives the cart right up to the limit and no further.
+            The force plots show the weight shifting cleanly between the two edges. While the cart speeds up on the way out (0 to 1.93 s), the bar's whole 1.17 lbf weight sits on the back edge and the front carries nothing. From 1.93 to 5.79 s the acceleration points the other way, braking the outbound leg and then speeding up on the return, so the load moves entirely to the front edge. The last 1.93 s brakes the return, and at rest after 7.72 s each edge carries half the weight, 0.585 lbf. Both minimums are essentially zero, which is what the hand calculation predicts: at exactly a<sub>max</sub> the weight's moment about the edge is fully used up, and the bar balances on the tipping line without tipping. The run confirms that the profile drives the cart right up to the limit and no further.
           </p>
           <!-- An earlier run, before restarting SolidWorks, showed the front force at -0.0716 lbf; the rerun after the restart stayed positive. -->
         </div>
@@ -209,14 +209,51 @@
           </p>
           <!-- If the 95% run finishes: add its minimum front force here and swap the second plot placeholder for it. -->
         </div>
-        <div class="media-grid">
-          <div class="photo-placeholder">
-            <span class="photo-icon">📈</span><span>100% run: front contact reaction force (min 0.00003 lbf, max 1.17 lbf)</span>
-          </div>
-          <div class="photo-placeholder">
-            <span class="photo-icon">📈</span><span>100% run: back contact reaction force (min 0.0002 lbf, max 1.17 lbf)</span>
-          </div>
-        </div>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/sim-front-reaction.png"
+              alt="SolidWorks plot of the front contact force: zero from 0 to 1.93 s, 1.17 lbf from 1.93 to 5.79 s, zero again until 7.72 s, then 0.585 lbf at rest"
+              class="project-image"
+              style="object-fit: contain; background: #fff; aspect-ratio: auto; height: auto"
+            />
+            <figcaption>100% run: front contact force (lbf)</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/sim-back-reaction.png"
+              alt="SolidWorks plot of the back contact force: 1.17 lbf from 0 to 1.93 s, about zero from 1.93 to 5.79 s, 1.17 lbf until 7.72 s, then 0.585 lbf at rest"
+              class="project-image"
+              style="object-fit: contain; background: #fff; aspect-ratio: auto; height: auto"
+            />
+            <figcaption>100% run: back contact force (lbf)</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/sim-velocity.png"
+              alt="SolidWorks plot of cart velocity: triangle up to 62 in/s at 1.93 s, down to -62 in/s at 5.79 s, back to zero at 7.72 s"
+              class="project-image"
+              style="object-fit: contain; background: #fff; aspect-ratio: auto; height: auto"
+            />
+            <figcaption>100% run: cart velocity (in/s)</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/sim-acceleration.png"
+              alt="SolidWorks plot of cart acceleration switching between +32 and -32 in/s² and ending at zero at 7.72 s"
+              class="project-image"
+              style="object-fit: contain; background: #fff; aspect-ratio: auto; height: auto"
+            />
+            <figcaption>100% run: cart acceleration (in/s²)</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/sim-displacement.png"
+              alt="SolidWorks plot of cart displacement rising 120 in from -43 to 77 in and returning by 7.72 s"
+              class="project-image"
+              style="object-fit: contain; background: #fff; aspect-ratio: auto; height: auto"
+            />
+            <figcaption>100% run: cart displacement, 120 in (10 ft) out and back (in)</figcaption>
+          </figure>
 
         <p class="project-section-title">Team Build</p>
         <div class="project-text">
