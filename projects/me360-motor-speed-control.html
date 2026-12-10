@@ -266,7 +266,7 @@
         </div>
         <div class="project-text draft">
           <p>
-            We built <span class="blank">name's</span> design because <span class="blank">reason, e.g. lowest simulated cycle time or simplest to build</span>. My part of the build was <span class="blank">what you built or programmed</span>. The real motor tops out at <span class="blank">__ rpm</span>, so we resized the wheels to <span class="blank">__ in</span> radius to keep the same peak speed.
+            We built <span class="blank">name's</span> design because <span class="blank">reason, e.g. lowest simulated cycle time or simplest to build</span>. My part of the build was <span class="blank">what you built or programmed</span>. The real motor tops out at <span class="blank">__ rpm</span>, and the built cart uses wheels with a 75 mm (2.95 in) radius.
           </p>
         </div>
         <div class="media-grid">
@@ -344,11 +344,14 @@
         </div>
         <pre class="code-block"><code>w = getSpeed();              // measured speed, rpm
 error = target - w;          // how far from the profile
-v_out = v_out + kp * error;  // nudge the PWM command (course sketch: kp = 0.1)
+v_out = v_out + kp * error;  // nudge the PWM command (our final sketch: kp = 0.8)
 v_out = constrain(v_out, -255, 255);</code></pre>
         <div class="project-text draft">
           <p>
-            The course sketch starts at K<sub>p</sub> = 0.1. Too low a gain and the cart lags behind the profile; too high and the speed overshoots and oscillates, which jerks the bar. On our cart the final gain was K<sub>p</sub> = <span class="blank">__</span>, and the target speed followed the profile by <span class="blank">how you stepped the target: ramped every 100 ms, or a few speed steps</span>.
+            The course sketch starts at K<sub>p</sub> = 0.1. Too low a gain and the cart lags behind the profile; too high and the speed overshoots and oscillates, which jerks the bar. We tried K<sub>p</sub> = 3 first, and the last version of our sketch (Dec 9) runs at <strong>K<sub>p</sub> = 0.8</strong>.
+          </p>
+          <p>
+            Instead of a fixed target, the sketch recomputes the target speed on every loop from a timer, so it follows the same triangular profile as the simulation: ramp up for √(d/a) seconds, ramp down through zero into the return leg for twice that, then ramp back to zero. The distance <em>d</em>, the acceleration and the wheel radius (75 mm) are variables at the top of the sketch, which is what let us change the distance in seconds on demo day. Our team design's theoretical limit was 1.156 m/s², and the sketch scales it to <strong>17.5%</strong> of that (0.20 m/s², about 8 in/s²) to leave room for the motor's lag and the controller's overshoot. For the 5.2 ft test distance in that version, that is a peak wheel speed of about 72 rpm and an 11.2 s cycle.
           </p>
         </div>
 
