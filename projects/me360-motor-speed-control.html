@@ -129,12 +129,8 @@
           </p>
         </div>
         <div class="project-text draft">
-          <!-- Evan: in your own words, why the 0.4% gap makes sense. Talking points:
-               - ramp is applied continuously, so the solver reports the crossing a few steps late
-               - rigid bodies, no contact compliance, so the model matches the rigid-block hand calc almost exactly
-               - 31 / 34 bracket confirms the limit sits between them -->
           <p>
-            <span class="blank">Why the simulation and the hand calculation agree this closely, in your own words.</span>
+            The close match makes sense because the simulation and the hand calculation describe the same physics. Both treat the bar as a rigid block that pivots about one edge of its base, and the mates in the model add no flex or contact stiffness that the hand calculation leaves out. The bar's mass cancels out of the tipping condition, so even the material I assigned can't shift the result. The small +0.4% gap comes from the ramp itself: the acceleration keeps rising between solver steps, so the zero crossing is caught slightly after it actually happens. The constant-acceleration runs at 31 and 34 in/s² don't have that problem, and they bracket the theoretical value from both sides.
           </p>
         </div>
         <div class="media-grid">
@@ -208,12 +204,8 @@
           </p>
         </div>
         <div class="project-text draft">
-          <!-- Evan: why 95% is the right call, in your own words. Talking points:
-               - 100% sits exactly on the tipping line, so any numerical error tips it
-               - real cart adds motor lag, P-control overshoot, floor bumps
-               - 5% margin costs only 0.2 s of cycle time -->
           <p>
-            <span class="blank">Why you chose a 5% margin and what it costs, in your own words.</span>
+            Running at exactly 100% of a<sub>max</sub> puts the bar right on the tipping line, so any numerical error, or the sudden switch from full acceleration to full braking at the 5 ft mark, is enough to push the front force below zero. A 5% margin is cheap: for a fixed distance the time scales with 1/√a, so 5% less acceleration costs only about 2.6% more time, 0.2 s over the whole cycle. The real cart needs even more margin than the model, because the motor can't change speed instantly, proportional control overshoots, and the wheels can slip.
           </p>
         </div>
         <div class="media-grid">
@@ -331,7 +323,10 @@
         <p class="project-section-title">Evaluation &amp; Future Work</p>
         <div class="project-text draft">
           <p>
-            The hand calculation and the simulation gave a trustworthy acceleration limit, and closed-loop speed control kept the cart on its profile. <span class="blank">What didn't work.</span> To go faster I would <span class="blank">e.g. tune closer to a_max, use a stronger motor, add a derivative term</span>
+            Checking the simulation against a hand calculation first was what made the rest of the project trustworthy: once the two agreed within 0.4%, every later result could be read against a known limit instead of guessed at. The biggest lesson from the model was that the bar's proportions, not the motor, set the speed limit. With a<sub>max</sub> = g·b/h fixed at g/12, no amount of motor power shortens the cycle below 7.73 s, and the triangular profile is already the fastest shape possible under that cap.
+          </p>
+          <p>
+            The simulation is also optimistic in ways the real cart isn't. It switches from full acceleration to full braking instantly, the rack and pinion mate never slips, and the motor follows the commanded speed exactly. <span class="blank">What didn't work on the real cart.</span> To get closer to the simulated time, I would improve how well the cart tracks the profile rather than raise the target: add feedforward or an integral term to the proportional controller so it doesn't lag behind the profile, and then shrink the safety margin as the tracking error comes down.
           </p>
         </div>
       </div>
