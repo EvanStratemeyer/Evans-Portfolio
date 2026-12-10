@@ -51,11 +51,12 @@
 
     <div class="project-body">
       <div class="project-main">
-        <!-- Fill in the numbers once you have them -->
+        <!-- Fill in the demo numbers -->
         <div class="highlight-box">
           <p>
-            Simulated 10 ft cycle: __ s · Measured 10 ft cycle: __ s ·
-            Competition run (__ ft): __ s
+            Simulated record, 10 ft and back: 7.73 s at 100% of a<sub>max</sub> ·
+            Measured 10 ft cycle: <span class="blank">__ s</span> ·
+            Competition run (<span class="blank">__ ft</span>): <span class="blank">__ s</span>
           </p>
         </div>
 
@@ -102,7 +103,7 @@
         </div>
         <div class="project-text draft">
           <p>
-            With the bar's weight acting at its center and the reaction at the back edge of its 1 in × 1 in base, tipping starts when <em>m·a·(h/2) = m·g·(w/2)</em>, so the largest safe acceleration is <strong>a<sub>max</sub> = g·w/h</strong>. For a 12 in tall, 1 in wide 80/20 1010 bar that gives <strong>a<sub>max</sub> ≈ 2.68 ft/s² (0.82 m/s²)</strong>, about 1/12 of g. This assumes the base doesn't slide first, which holds as long as the friction coefficient is above w/h ≈ 0.08.
+            With the bar's weight acting at its center and the reaction at the back edge of its 1 in × 1 in base, tipping starts when <em>m·a·(h/2) = m·g·(b/2)</em>, so the largest safe acceleration is <strong>a<sub>max</sub> = g·b/h</strong> (equivalently g·b/(2h<sub>cg</sub>) with the center of mass at h<sub>cg</sub> = 6 in). For a 12 in tall, 1 in wide 80/20 1010 bar that gives <strong>a<sub>max</sub> = 32.17 in/s² (2.68 ft/s², 0.82 m/s²)</strong>, exactly 1/12 of g. The mass cancels, so only the bar's proportions matter. This assumes the base doesn't slide first, which holds as long as the friction coefficient is above b/h ≈ 0.083.
           </p>
         </div>
         <div class="photo-placeholder">
@@ -124,7 +125,12 @@
         </div>
         <div class="project-text draft">
           <p>
-            In the motion study the reaction force at the front edge of the base reached zero at <span class="blank">__ ft/s²</span>, <span class="blank">within __%</span> of the hand calculation. <span class="blank">If they disagreed: what you changed (mates, contact point, bar dimensions).</span>
+            I ran the platform two ways. In a ramp test, where the linear motor's acceleration rises steadily, the front-edge reaction force reached zero at about <strong>32.3 in/s²</strong>, only <strong>+0.4%</strong> from the 32.17 in/s² hand calculation. As a check, I then ran constant accelerations on either side of the limit: at <strong>31 in/s²</strong> both edge forces stayed positive and the bar stayed upright, while at <strong>34 in/s²</strong> the front force went negative and the bar tipped.
+          </p>
+        </div>
+        <div class="project-text draft">
+          <p>
+            The close match makes sense because the simulation and the hand calculation describe the same physics. Both treat the bar as a rigid block that pivots about one edge of its base, and the mates in the model add no flex or contact stiffness that the hand calculation leaves out. The bar's mass cancels out of the tipping condition, so even the material I assigned can't shift the result. The small +0.4% gap comes from the ramp itself: the acceleration keeps rising between solver steps, so the zero crossing is caught slightly after it actually happens. The constant-acceleration runs at 31 and 34 in/s² don't have that problem, and they bracket the theoretical value from both sides.
           </p>
         </div>
         <div class="media-grid">
@@ -139,10 +145,10 @@
         <p class="project-section-title">Stages 4–5: Wheels and the Fastest Profile</p>
         <div class="project-text">
           <p>
-            Next I put my own cart design on wheels in SolidWorks. The wheels
-            are tied together with 1:1 gear mates and to the floor with a rack
-            and pinion mate, so a single rotary motor on one wheel drives the
-            whole cart.
+            Next I put my own cart design on wheels in SolidWorks. The
+            assignment suggests tying the wheels together with 1:1 gear mates
+            and to the floor with a rack and pinion mate, so a single rotary
+            motor on one wheel drives the whole cart.
           </p>
           <p>
             The fastest way to cover a distance with a capped acceleration is
@@ -155,12 +161,15 @@
         </div>
         <div class="project-text draft">
           <p>
-            For the 10 ft leg, the fastest profile accelerating and braking at a<sub>max</sub> is a triangle: peak speed √(a·d) ≈ 5.2 ft/s reached at the 5 ft mark, about 3.9 s per leg and 7.7 s for the round trip. At a top motor speed of 240 rpm, reaching 5.2 ft/s takes a wheel about 4.9 in in diameter. A smaller wheel adds a cruise segment at top speed instead.
-          </p>
-          <p>
-            My design used <span class="blank">__ in</span> wheels, and its best simulated cycle time was <span class="blank">__ s</span>.
+            Getting the model to solve took a few changes. The gear mates between the wheels created redundant constraints, so I deleted them and kept a single driven wheel: the rotary motor sits on the wheel that carries the rack and pinion mate, and the other wheels just roll. I also turned bushings off, and changing the integrator and its accuracy setting removed the chatter that showed up in the reaction-force plots.
           </p>
         </div>
+        <div class="project-text draft">
+          <p>
+            For each 10 ft leg, the fastest profile that never exceeds a<sub>max</sub> is a triangle: accelerate for the first 5 ft, then brake for the last 5 ft. At 32.17 in/s² that takes t<sub>1</sub> = √(2·60 in / a) = <strong>1.931 s</strong> to reach a peak of <strong>62.14 in/s (5.18 ft/s)</strong>, 3.86 s per leg and <strong>7.73 s</strong> for the round trip. With a 240 rpm motor the wheel would need to be 4.94 in in diameter; I used <strong>5 in wheels</strong>, which need only <strong>237.3 rpm</strong> at the peak, so the motor never saturates and the profile stays triangular.
+          </p>
+        </div>
+
         <div class="media-grid">
   <figure class="media-figure">
               <img
@@ -170,13 +179,81 @@
               />
               <figcaption>Cart with the bar, motion study model</figcaption>
             </figure>
-          <div class="photo-placeholder">
-            <span class="photo-icon">📈</span><span>Velocity profile</span>
-          </div>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/velocity-profile.svg"
+              alt="Triangular velocity profile: speed rises linearly to 62 in/s at 1.93 s, falls to zero at 3.86 s, then repeats in reverse for the return leg"
+              class="project-image"
+              style="object-fit: contain; background: #fff"
+            />
+            <figcaption>Velocity profile, 10 ft and back, at 100% and 95% of a<sub>max</sub></figcaption>
+          </figure>
         </div>
         <div class="photo-placeholder" style="aspect-ratio: 16/9">
-          <span class="photo-icon">🎬</span><span>Motion study animation</span>
+          <span class="photo-icon">🎬</span><span>Motion study animation, 100% run</span>
         </div>
+
+        <p class="project-section-title">Verifying the Cycle</p>
+        <div class="project-text draft">
+          <p>
+            I ran the full 10 ft and back cycle at 100% of a<sub>max</sub>: 32.17 in/s², a peak motor speed of 1423.8 deg/s (237.3 rpm) and a cycle time of <strong>7.73 s</strong>. Through the whole cycle the front contact force stayed between <strong>0.00003 lbf</strong> and <strong>1.17 lbf</strong>, and the back contact force between <strong>0.0002 lbf</strong> and <strong>1.17 lbf</strong>. Neither edge ever went negative, so the bar never left the platform, whether the cart was speeding up or braking. My record simulated time is <strong>7.73 s</strong>.
+          </p>
+          <p>
+            The force plots show the weight shifting cleanly between the two edges. While the cart speeds up on the way out (0 to 1.93 s), the bar's whole 1.17 lbf weight sits on the back edge and the front carries nothing. From 1.93 to 5.79 s the acceleration points the other way, braking the outbound leg and then speeding up on the return, so the load moves entirely to the front edge. The last 1.93 s brakes the return, and at rest after 7.72 s each edge carries half the weight, 0.585 lbf. Both minimums are essentially zero, which is what the hand calculation predicts: at exactly a<sub>max</sub> the weight's moment about the edge is fully used up, and the bar balances on the tipping line without tipping. The run confirms that the profile drives the cart right up to the limit and no further.
+          </p>
+          <!-- An earlier run, before restarting SolidWorks, showed the front force at -0.0716 lbf; the rerun after the restart stayed positive. -->
+        </div>
+        <div class="project-text draft">
+          <p>
+            Zero margin is fine in a model but not on a real cart. The motor can't change speed instantly, proportional control overshoots, and the wheels can slip, so the build needs some room below the limit. A safety margin is cheap: for a fixed distance the time scales with 1/√a, so running at 95% of a<sub>max</sub> (30.57 in/s², 1387.8 deg/s motor, t<sub>1</sub> = 1.981 s) costs only about 2.6% more time, a 7.93 s cycle.
+          </p>
+          <!-- If the 95% run finishes: add its minimum front force here and swap the second plot placeholder for it. -->
+        </div>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/sim-front-reaction.png"
+              alt="SolidWorks plot of the front contact force: zero from 0 to 1.93 s, 1.17 lbf from 1.93 to 5.79 s, zero again until 7.72 s, then 0.585 lbf at rest"
+              class="project-image"
+              style="object-fit: contain; background: #fff; aspect-ratio: auto; height: auto"
+            />
+            <figcaption>100% run: front contact force (lbf)</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/sim-back-reaction.png"
+              alt="SolidWorks plot of the back contact force: 1.17 lbf from 0 to 1.93 s, about zero from 1.93 to 5.79 s, 1.17 lbf until 7.72 s, then 0.585 lbf at rest"
+              class="project-image"
+              style="object-fit: contain; background: #fff; aspect-ratio: auto; height: auto"
+            />
+            <figcaption>100% run: back contact force (lbf)</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/sim-velocity.png"
+              alt="SolidWorks plot of cart velocity: triangle up to 62 in/s at 1.93 s, down to -62 in/s at 5.79 s, back to zero at 7.72 s"
+              class="project-image"
+              style="object-fit: contain; background: #fff; aspect-ratio: auto; height: auto"
+            />
+            <figcaption>100% run: cart velocity (in/s)</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/sim-acceleration.png"
+              alt="SolidWorks plot of cart acceleration switching between +32 and -32 in/s² and ending at zero at 7.72 s"
+              class="project-image"
+              style="object-fit: contain; background: #fff; aspect-ratio: auto; height: auto"
+            />
+            <figcaption>100% run: cart acceleration (in/s²)</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/sim-displacement.png"
+              alt="SolidWorks plot of cart displacement rising 120 in from -43 to 77 in and returning by 7.72 s"
+              class="project-image"
+              style="object-fit: contain; background: #fff; aspect-ratio: auto; height: auto"
+            />
+            <figcaption>100% run: cart displacement, 120 in (10 ft) out and back (in)</figcaption>
+          </figure>
 
         <p class="project-section-title">Team Build</p>
         <div class="project-text">
@@ -189,7 +266,7 @@
         </div>
         <div class="project-text draft">
           <p>
-            We built <span class="blank">name's</span> design because <span class="blank">reason, e.g. lowest simulated cycle time or simplest to build</span>. My part of the build was <span class="blank">what you built or programmed</span>. The real motor tops out at <span class="blank">__ rpm</span>, so we resized the wheels to <span class="blank">__ in</span> radius to keep the same peak speed.
+            We built <span class="blank">name's</span> design because <span class="blank">reason, e.g. lowest simulated cycle time or simplest to build</span>. My part of the build was <span class="blank">what you built or programmed</span>. The real motor tops out at <span class="blank">__ rpm</span>, and the built cart uses wheels with a 75 mm (2.95 in) radius.
           </p>
         </div>
         <div class="media-grid">
@@ -253,18 +330,28 @@
         <p class="project-section-title">Speed Control</p>
         <div class="project-text">
           <p>
-            The motor's speed is held with proportional feedback control. Every
-            100 ms the Arduino counts encoder pulses to measure the actual
-            speed in rpm, compares it with the target speed from the velocity
-            profile, and corrects the PWM output to the motor by a gain times
-            that error. Because the competition distance is only announced on
-            demo day, the target distance is a single variable in the sketch
-            that can be changed and re-uploaded in seconds.
+            The motor's speed is held with proportional feedback control,
+            starting from the course's speed-control sketch. Every 100 ms the
+            Arduino counts encoder pulses to measure the actual speed in rpm,
+            compares it with the target speed, and nudges the PWM command by a
+            gain times that error. Because each correction is added to the
+            previous command, the output keeps climbing until the error is
+            gone, so the motor settles on the target speed instead of
+            stopping short of it. Because the competition distance is only
+            announced on demo day, the target distance is a single variable in
+            the sketch that can be changed and re-uploaded in seconds.
           </p>
         </div>
+        <pre class="code-block"><code>w = getSpeed();              // measured speed, rpm
+error = target - w;          // how far from the profile
+v_out = v_out + kp * error;  // nudge the PWM command (our final sketch: kp = 0.8)
+v_out = constrain(v_out, -255, 255);</code></pre>
         <div class="project-text draft">
           <p>
-            We started from the encoder labs (K<sub>p</sub> = 3 for position) and tuned the speed gain on the cart. Too low and the cart lagged the profile, too high and the speed oscillated and jerked the bar. The final gain was K<sub>p</sub> = <span class="blank">__</span>.
+            The course sketch starts at K<sub>p</sub> = 0.1. Too low a gain and the cart lags behind the profile; too high and the speed overshoots and oscillates, which jerks the bar. We tried K<sub>p</sub> = 3 first, and the last version of our sketch (Dec 9) runs at <strong>K<sub>p</sub> = 0.8</strong>.
+          </p>
+          <p>
+            Instead of a fixed target, the sketch recomputes the target speed on every loop from a timer, so it follows the same triangular profile as the simulation: ramp up for √(d/a) seconds, ramp down through zero into the return leg for twice that, then ramp back to zero. The distance <em>d</em>, the acceleration and the wheel radius (75 mm) are variables at the top of the sketch, which is what let us change the distance in seconds on demo day. Our team design's theoretical limit was 1.156 m/s², and the sketch scales it to <strong>17.5%</strong> of that (0.20 m/s², about 8 in/s²) to leave room for the motor's lag and the controller's overshoot. For the 5.2 ft test distance in that version, that is a peak wheel speed of about 72 rpm and an 11.2 s cycle.
           </p>
         </div>
 
@@ -284,7 +371,10 @@
         <p class="project-section-title">Evaluation &amp; Future Work</p>
         <div class="project-text draft">
           <p>
-            The hand calculation and the simulation gave a trustworthy acceleration limit, and closed-loop speed control kept the cart on its profile. <span class="blank">What didn't work.</span> To go faster I would <span class="blank">e.g. tune closer to a_max, use a stronger motor, add a derivative term</span>
+            Checking the simulation against a hand calculation first was what made the rest of the project trustworthy: once the two agreed within 0.4%, every later result could be read against a known limit instead of guessed at. The biggest lesson from the model was that the bar's proportions, not the motor, set the speed limit. With a<sub>max</sub> = g·b/h fixed at g/12, no amount of motor power shortens the cycle below 7.73 s, and the triangular profile is already the fastest shape possible under that cap.
+          </p>
+          <p>
+            The simulation is also optimistic in ways the real cart isn't. It switches from full acceleration to full braking instantly, the rack and pinion mate never slips, and the motor follows the commanded speed exactly. <span class="blank">What didn't work on the real cart.</span> To get closer to the simulated time, I would improve how well the cart tracks the profile rather than raise the target: add feedforward or an integral term to the proportional controller so it doesn't lag behind the profile, and then shrink the safety margin as the tracking error comes down.
           </p>
         </div>
       </div>
@@ -310,7 +400,10 @@
           <div class="detail-item">
             <strong>Controller</strong>Arduino UNO, proportional control
           </div>
-          <div class="detail-item"><strong>Record Time</strong>__ s</div>
+          <div class="detail-item"><strong>a<sub>max</sub></strong>32.17 in/s² (g/12)</div>
+          <div class="detail-item"><strong>Wheels</strong>5 in diameter (simulation)</div>
+          <div class="detail-item"><strong>Simulated Record</strong>7.73 s (100% of a<sub>max</sub>)</div>
+          <div class="detail-item"><strong>Competition Time</strong><span class="blank">__ s</span></div>
         </div>
 
         <p class="project-section-title">Skills Used</p>
