@@ -51,11 +51,12 @@
 
     <div class="project-body">
       <div class="project-main">
-        <!-- Fill in the numbers once you have them -->
+        <!-- Record time: confirm 7.93 s once the 95% run checks out, then fill the demo numbers -->
         <div class="highlight-box">
           <p>
-            Simulated 10 ft cycle: __ s · Measured 10 ft cycle: __ s ·
-            Competition run (__ ft): __ s
+            Simulated record, 10 ft and back: <span class="blank">7.93 s (95% run pending)</span> ·
+            Theoretical limit: 7.73 s · Measured 10 ft cycle: <span class="blank">__ s</span> ·
+            Competition run (<span class="blank">__ ft</span>): <span class="blank">__ s</span>
           </p>
         </div>
 
@@ -102,7 +103,7 @@
         </div>
         <div class="project-text draft">
           <p>
-            With the bar's weight acting at its center and the reaction at the back edge of its 1 in × 1 in base, tipping starts when <em>m·a·(h/2) = m·g·(w/2)</em>, so the largest safe acceleration is <strong>a<sub>max</sub> = g·w/h</strong>. For a 12 in tall, 1 in wide 80/20 1010 bar that gives <strong>a<sub>max</sub> ≈ 2.68 ft/s² (0.82 m/s²)</strong>, about 1/12 of g. This assumes the base doesn't slide first, which holds as long as the friction coefficient is above w/h ≈ 0.08.
+            With the bar's weight acting at its center and the reaction at the back edge of its 1 in × 1 in base, tipping starts when <em>m·a·(h/2) = m·g·(b/2)</em>, so the largest safe acceleration is <strong>a<sub>max</sub> = g·b/h</strong> (equivalently g·b/(2h<sub>cg</sub>) with the center of mass at h<sub>cg</sub> = 6 in). For a 12 in tall, 1 in wide 80/20 1010 bar that gives <strong>a<sub>max</sub> = 32.17 in/s² (2.68 ft/s², 0.82 m/s²)</strong>, exactly 1/12 of g. The mass cancels, so only the bar's proportions matter. This assumes the base doesn't slide first, which holds as long as the friction coefficient is above b/h ≈ 0.083.
           </p>
         </div>
         <div class="photo-placeholder">
@@ -124,7 +125,16 @@
         </div>
         <div class="project-text draft">
           <p>
-            In the motion study the reaction force at the front edge of the base reached zero at <span class="blank">__ ft/s²</span>, <span class="blank">within __%</span> of the hand calculation. <span class="blank">If they disagreed: what you changed (mates, contact point, bar dimensions).</span>
+            I ran the platform two ways. In a ramp test, where the linear motor's acceleration rises steadily, the front-edge reaction force reached zero at about <strong>32.3 in/s²</strong>, only <strong>+0.4%</strong> from the 32.17 in/s² hand calculation. As a check, I then ran constant accelerations on either side of the limit: at <strong>31 in/s²</strong> both edge forces stayed positive and the bar stayed upright, while at <strong>34 in/s²</strong> the front force went negative and the bar tipped.
+          </p>
+        </div>
+        <div class="project-text draft">
+          <!-- Evan: in your own words, why the 0.4% gap makes sense. Talking points:
+               - ramp is applied continuously, so the solver reports the crossing a few steps late
+               - rigid bodies, no contact compliance, so the model matches the rigid-block hand calc almost exactly
+               - 31 / 34 bracket confirms the limit sits between them -->
+          <p>
+            <span class="blank">Why the simulation and the hand calculation agree this closely, in your own words.</span>
           </p>
         </div>
         <div class="media-grid">
@@ -139,10 +149,10 @@
         <p class="project-section-title">Stages 4–5: Wheels and the Fastest Profile</p>
         <div class="project-text">
           <p>
-            Next I put my own cart design on wheels in SolidWorks. The wheels
-            are tied together with 1:1 gear mates and to the floor with a rack
-            and pinion mate, so a single rotary motor on one wheel drives the
-            whole cart.
+            Next I put my own cart design on wheels in SolidWorks. The
+            assignment suggests tying the wheels together with 1:1 gear mates
+            and to the floor with a rack and pinion mate, so a single rotary
+            motor on one wheel drives the whole cart.
           </p>
           <p>
             The fastest way to cover a distance with a capped acceleration is
@@ -155,12 +165,15 @@
         </div>
         <div class="project-text draft">
           <p>
-            For the 10 ft leg, the fastest profile accelerating and braking at a<sub>max</sub> is a triangle: peak speed √(a·d) ≈ 5.2 ft/s reached at the 5 ft mark, about 3.9 s per leg and 7.7 s for the round trip. At a top motor speed of 240 rpm, reaching 5.2 ft/s takes a wheel about 4.9 in in diameter. A smaller wheel adds a cruise segment at top speed instead.
-          </p>
-          <p>
-            My design used <span class="blank">__ in</span> wheels, and its best simulated cycle time was <span class="blank">__ s</span>.
+            Getting the model to solve took a few changes. The gear mates between the wheels created redundant constraints, so I deleted them and kept a single driven wheel: the rotary motor sits on the wheel that carries the rack and pinion mate, and the other wheels just roll. I also turned bushings off, and changing the integrator and its accuracy setting removed the chatter that showed up in the reaction-force plots.
           </p>
         </div>
+        <div class="project-text draft">
+          <p>
+            For each 10 ft leg, the fastest profile that never exceeds a<sub>max</sub> is a triangle: accelerate for the first 5 ft, then brake for the last 5 ft. At 32.17 in/s² that takes t<sub>1</sub> = √(2·60 in / a) = <strong>1.931 s</strong> to reach a peak of <strong>62.14 in/s (5.18 ft/s)</strong>, 3.86 s per leg and <strong>7.73 s</strong> for the round trip. With a 240 rpm motor the wheel would need to be 4.94 in in diameter; I used <strong>5 in wheels</strong>, which need only <strong>237.3 rpm</strong> at the peak, so the motor never saturates and the profile stays triangular.
+          </p>
+        </div>
+
         <div class="media-grid">
   <figure class="media-figure">
               <img
@@ -170,12 +183,46 @@
               />
               <figcaption>Cart with the bar, motion study model</figcaption>
             </figure>
-          <div class="photo-placeholder">
-            <span class="photo-icon">📈</span><span>Velocity profile</span>
-          </div>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/velocity-profile.svg"
+              alt="Triangular velocity profile: speed rises linearly to 62 in/s at 1.93 s, falls to zero at 3.86 s, then repeats in reverse for the return leg"
+              class="project-image"
+              style="object-fit: contain; background: #fff"
+            />
+            <figcaption>Velocity profile, 10 ft and back, at 100% and 95% of a<sub>max</sub></figcaption>
+          </figure>
         </div>
         <div class="photo-placeholder" style="aspect-ratio: 16/9">
-          <span class="photo-icon">🎬</span><span>Motion study animation</span>
+          <span class="photo-icon">🎬</span><span>Motion study animation, 95% run (pending)</span>
+        </div>
+
+        <p class="project-section-title">Verifying the Cycle</p>
+        <div class="project-text draft">
+          <p>
+            Running the full cycle at 100% of a<sub>max</sub>, the front contact force dipped to <strong>−0.0716 lbf</strong>. A negative force means the floor would have to pull the bar down, so a real bar would just start to lift there. I reran the cycle at <strong>95%</strong> of the limit: 30.57 in/s², a peak motor speed of <strong>1387.8 deg/s (231.3 rpm)</strong>, t<sub>1</sub> = 1.981 s, and a cycle time of <strong>7.93 s</strong>.
+          </p>
+          <!-- PENDING: results of the 95% run. Fill in the minimum front/back forces and confirm the cycle time. -->
+          <p>
+            In the 95% run the smallest front contact force was <span class="blank">__ lbf</span> and the smallest back force was <span class="blank">__ lbf</span>, so the bar <span class="blank">stays down through the whole cycle</span>. My record simulated time is <span class="blank">7.93 s</span>.
+          </p>
+        </div>
+        <div class="project-text draft">
+          <!-- Evan: why 95% is the right call, in your own words. Talking points:
+               - 100% sits exactly on the tipping line, so any numerical error tips it
+               - real cart adds motor lag, P-control overshoot, floor bumps
+               - 5% margin costs only 0.2 s of cycle time -->
+          <p>
+            <span class="blank">Why you chose a 5% margin and what it costs, in your own words.</span>
+          </p>
+        </div>
+        <div class="media-grid">
+          <div class="photo-placeholder">
+            <span class="photo-icon">📈</span><span>100% run: front force dipping to −0.0716 lbf</span>
+          </div>
+          <div class="photo-placeholder">
+            <span class="photo-icon">📈</span><span>95% run: front and back forces (pending)</span>
+          </div>
         </div>
 
         <p class="project-section-title">Team Build</p>
@@ -310,7 +357,10 @@
           <div class="detail-item">
             <strong>Controller</strong>Arduino UNO, proportional control
           </div>
-          <div class="detail-item"><strong>Record Time</strong>__ s</div>
+          <div class="detail-item"><strong>a<sub>max</sub></strong>32.17 in/s² (g/12)</div>
+          <div class="detail-item"><strong>Wheels</strong>5 in diameter (simulation)</div>
+          <div class="detail-item"><strong>Simulated Record</strong><span class="blank">7.93 s</span> (95% of a<sub>max</sub>)</div>
+          <div class="detail-item"><strong>Competition Time</strong><span class="blank">__ s</span></div>
         </div>
 
         <p class="project-section-title">Skills Used</p>
