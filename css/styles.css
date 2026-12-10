@@ -1178,8 +1178,8 @@ footer p {
   font-size: 0.85em;
 }
 
-/* Text Claude drafted for Evan to rewrite in his own words.
-   Remove the "draft" class once rewritten. */
+/* Text written by Claude (course allows AI use). Marked so Evan can
+   review it; remove the "draft" class once he's happy with it. */
 .draft {
   position: relative;
   border-left: 3px solid rgba(var(--amber-rgb), 0.7);
@@ -1188,7 +1188,7 @@ footer p {
   margin-bottom: 1.5rem;
 }
 .draft::before {
-  content: "Draft · rewrite in your own words";
+  content: "AI-written · review before publishing";
   position: absolute;
   top: 0.6rem;
   left: 1.25rem;
