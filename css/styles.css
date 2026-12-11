@@ -1066,3 +1066,140 @@ footer p {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* -----------------------------------------
+   ME360 SECTION
+----------------------------------------- */
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.media-grid .project-image,
+.media-grid .photo-placeholder {
+  margin-bottom: 0;
+}
+
+.media-figure {
+  margin: 0 0 1.5rem;
+}
+.media-figure .project-image,
+.media-figure .photo-placeholder,
+.media-figure .video-embed {
+  margin-bottom: 0.5rem;
+}
+.media-figure figcaption {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  background: #000;
+  margin-bottom: 1.5rem;
+}
+.video-embed iframe,
+.video-embed video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+/* Placeholder for text Evan still needs to write.
+   Delete the whole .todo-box element once filled in. */
+.todo-box {
+  border: 1px dashed rgba(var(--amber-rgb), 0.6);
+  background: rgba(var(--amber-rgb), 0.07);
+  padding: 1rem 1.25rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.85rem;
+  color: var(--amber);
+  line-height: 1.6;
+}
+.todo-box strong {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.project-text ul {
+  margin: 0 0 1rem 1.2rem;
+}
+.project-text li {
+  margin-bottom: 0.35rem;
+}
+
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+.entry-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 768px) {
+  .media-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.code-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+  margin: 0 0 1.5rem;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.project-text code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+/* Text written by Claude (course allows AI use). Marked so Evan can
+   review it; remove the "draft" class once he's happy with it. */
+.draft {
+  position: relative;
+  border-left: 3px solid rgba(var(--amber-rgb), 0.7);
+  background: rgba(var(--amber-rgb), 0.06);
+  padding: 2rem 1.25rem 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.draft::before {
+  content: "AI-written · review before publishing";
+  position: absolute;
+  top: 0.6rem;
+  left: 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(var(--amber-rgb), 1);
+}
+.blank {
+  font-family: var(--mono);
+  background: rgba(var(--amber-rgb), 0.18);
+  padding: 0 0.3em;
+}
