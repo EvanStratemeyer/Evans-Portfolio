@@ -40,11 +40,12 @@
         </p>
       </div>
       <div style="position: relative; z-index: 1">
-        <!-- HERO: screenshot of the container door linkage in SolidWorks -->
-        <div class="photo-placeholder" style="margin-bottom: 0">
-          <span class="photo-icon">🖥</span>
-          <span>Isometric render of the container with the door linkage mid-swing</span>
-        </div>
+        <img
+          src="../assets/images/me360/mechanisms/door-mid-swing.jpg"
+          alt="Side view of a shipping container with a two-link linkage swinging the end door up toward the roof"
+          class="project-image"
+          style="margin-bottom: 0; object-fit: contain; background: #fdfdfd"
+        />
       </div>
     </div>
 
@@ -143,7 +144,7 @@
             The approach: start from the real dimensions of a standard
             container and use two-position synthesis. Given the start and end
             positions of the door, find pivot points and link lengths that
-            carry it between them, then build it in SolidWorks and check the
+            carry it between them, then build it in Onshape and check the
             motion for interference.
           </p>
         </div>
@@ -161,11 +162,13 @@
             <span class="photo-icon">🖥</span><span>Side view of the linkage CAD with pivots and link lengths labeled</span>
           </div>
         </div>
-        <!-- Replace with a YouTube embed or a short <video autoplay muted loop playsinline>.
-             Crop or blur the BUID in the corner before publishing. -->
-        <div class="photo-placeholder" style="aspect-ratio: 16/9">
-          <span class="photo-icon">🎬</span><span>Motion study video of the door swinging from closed to the roof</span>
-        </div>
+        <!-- Web copy: Onshape animation trimmed to one open stroke, played forward then reversed; BUID blurred. -->
+        <figure class="media-figure">
+          <div class="video-embed" style="aspect-ratio: 16/9">
+            <video src="../assets/images/me360/mechanisms/door-linkage.mp4" poster="../assets/images/me360/mechanisms/door-mid-swing.jpg" autoplay muted loop playsinline></video>
+          </div>
+          <figcaption>Door linkage animated in Onshape, closed to the roof and back</figcaption>
+        </figure>
 
         <p class="project-section-title">Evaluation &amp; Future Work</p>
         <div class="todo-box">
@@ -184,7 +187,7 @@
           </div>
           <div class="detail-item"><strong>Type</strong>Individual</div>
           <div class="detail-item">
-            <strong>Software</strong>SolidWorks + SolidWorks Motion
+            <strong>Software</strong>SolidWorks Motion (four-bar), Onshape (door)
           </div>
           <div class="detail-item">
             <strong>Methods</strong>Two-position synthesis, motion analysis
@@ -194,6 +197,7 @@
         <p class="project-section-title">Skills Used</p>
         <div class="sidebar-tags">
           <span class="sidebar-tag">SolidWorks Motion</span>
+          <span class="sidebar-tag">Onshape</span>
           <span class="sidebar-tag">Linkage Synthesis</span>
           <span class="sidebar-tag">Kinematics</span>
           <span class="sidebar-tag">Multibody Dynamics</span>
