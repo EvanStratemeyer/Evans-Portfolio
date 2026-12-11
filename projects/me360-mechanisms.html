@@ -90,41 +90,19 @@
         <p class="project-section-title">Part 1: Four-Bar Linkage in SolidWorks Motion</p>
         <div class="project-text">
           <p>
-            I assembled a crank-rocker four-bar linkage from two bearing
-            blocks set 130 mm apart, a crank, a coupler and a rocker, joined
-            with four hinge mates, then ran a motion analysis with no motor so
-            the solver would only check the joints. A planar loop of four
-            hinges locks the same out-of-plane directions more than once. That
-            looks fine in CAD, but it gives the force solver more equations
-            than unknowns, and the tutorial's version of this model reports
-            nine redundant constraints. Rather than let the solver pick which
-            ones to ignore, I fixed both bearings, changed the coupler–rocker
-            hinge to a plain concentric mate, and replaced the rocker–bearing
-            hinge with a spherical joint (a coincident mate between two
-            points), which leaves one degree of freedom and no redundancies.
+            The unit started with a class tutorial on a crank-rocker four-bar
+            linkage: two bearing blocks 130 mm apart, a crank, a coupler and a
+            rocker, joined with four hinge mates. A planar loop of four hinges
+            locks the same out-of-plane directions more than once. That looks
+            fine in CAD, but it gives the motion solver more equations than
+            unknowns, so it reports redundant constraints and quietly ignores
+            some of them. The fix is to choose joints that constrain each
+            direction exactly once: turn one hinge into a plain concentric
+            mate and another into a spherical joint, which leaves one degree
+            of freedom and no redundancies. The same lesson came back in the
+            speed cart project, where gear mates between the wheels caused
+            redundant constraints and had to be removed.
           </p>
-          <p>
-            Then drive the crank with a rotary motor, trace the paths of points
-            on the coupler, assign a material, add gravity, and plot the motor
-            torque and bearing forces through a cycle.
-          </p>
-        </div>
-        <div class="todo-box">
-          <strong>Evan to add</strong>
-          Check the paragraph above against your model (the 9 redundancies
-          and the mate swaps come from the tutorial; change them if yours
-          differed), then record: maximum motor torque and
-          the crank angle where it happens; maximum vertical bearing force;
-          minimum motor power at the higher speed; and one sentence on why the
-          torque goes negative.
-        </div>
-        <div class="media-grid">
-          <div class="photo-placeholder">
-            <span class="photo-icon">🖥</span><span>Screenshot of the four-bar assembly with coupler trace paths</span>
-          </div>
-          <div class="photo-placeholder">
-            <span class="photo-icon">🖥</span><span>Torque vs. crank angle plot (or redundancy report before/after)</span>
-          </div>
         </div>
 
         <p class="project-section-title">Part 2: Shipping Container Door</p>
