@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mechanisms &amp; Motion Simulation · ME360 — Evan Stratemeyer</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="nav-logo" href="../index.html">Evan Stratemeyer</a>
+      <ul class="nav-links">
+        <li><a href="../index.html#home">Home</a></li>
+        <li><a href="../index.html#aboutme">About Me</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div
+      class="project-hero"
+      style="
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      "
+    >
+      <div class="project-hero-content">
+        <a href="me360.html" class="back-link">← Back to ME360</a>
+        <div class="project-hero-meta">
+          <span class="project-hero-date">Oct 2026 — Nov 2026</span>
+          <span class="tag">ME360 · Entry 02 · Individual</span>
+        </div>
+        <h1 class="project-hero-title">Mechanisms &amp; Motion Simulation</h1>
+        <p class="project-hero-subtitle">
+          Designing linkages that move a part exactly where it needs to go,
+          and checking them with multibody simulation in SolidWorks Motion.
+        </p>
+      </div>
+      <div style="position: relative; z-index: 1">
+        <img
+          src="../assets/images/me360/mechanisms/door-mid-swing.jpg"
+          alt="Side view of a shipping container with a two-link linkage swinging the end door up toward the roof"
+          class="project-image"
+          style="margin-bottom: 0; object-fit: contain; background: #fdfdfd"
+        />
+      </div>
+    </div>
+
+    <div class="project-body">
+      <div class="project-main">
+        <div class="highlight-box">
+          <p>
+            Four-bar linkage analysis · Two-position linkage synthesis ·
+            SolidWorks Motion studies
+          </p>
+        </div>
+
+        <div class="todo-box">
+          <strong>Outline</strong>
+          This entry is still to be done. The text below describes the
+          assignment as planned work; rewrite it in your own words once
+          you've finished, then delete this box.
+        </div>
+
+        <p class="project-section-title">What Is This Project About?</p>
+        <div class="project-text">
+          <p>
+            A linkage is a set of rigid bars connected by pins. Simple linkages
+            are everywhere: car hoods, folding chairs, windshield wipers and
+            excavator arms. Picking the lengths of the bars and where they pivot
+            decides exactly how the part they carry moves. This unit covered how
+            to analyze a linkage in software and how to design one from scratch
+            to move a part between two given positions.
+          </p>
+        </div>
+
+        <p class="project-section-title">Objectives</p>
+        <div class="project-text">
+          <ul>
+            <li>Build and simulate a four-bar linkage in SolidWorks Motion</li>
+            <li>Understand redundant constraints and why the motion solver removes them</li>
+            <li>Design a linkage that moves a door between two set positions</li>
+            <li>Show the result as a motion video</li>
+          </ul>
+        </div>
+
+        <p class="project-section-title">Part 1: Four-Bar Linkage in SolidWorks Motion</p>
+        <div class="project-text draft">
+          <p>
+            The unit started with a class tutorial on a crank-rocker four-bar
+            linkage: two bearing blocks 130 mm apart, a crank, a coupler and a
+            rocker, joined with four hinge mates. A planar loop of four hinges
+            locks the same out-of-plane directions more than once. That looks
+            fine in CAD, but it gives the motion solver more equations than
+            unknowns, so it reports redundant constraints and quietly ignores
+            some of them. The fix is to choose joints that constrain each
+            direction exactly once: turn one hinge into a plain concentric
+            mate and another into a spherical joint, which leaves one degree
+            of freedom and no redundancies. The same lesson came back in the
+            speed cart project, where gear mates between the wheels caused
+            redundant constraints and had to be removed.
+          </p>
+        </div>
+
+        <p class="project-section-title">Part 2: Shipping Container Door</p>
+        <div class="project-text">
+          <p>
+            The design challenge: a door on a standard ISO shipping container
+            has to move from closed against the end of the container to lying
+            flat on its roof. A standard 20 ft container is 20 ft long, 8 ft
+            wide and 8 ft 6 in tall on the outside (6.06 × 2.44 × 2.59 m). The
+            door turns a quarter turn on the way up: the edge that starts at
+            the bottom ends up toward the end of the container, and the top
+            edge ends up farther along the roof. The linkage that moves it can only be anchored to
+            the side wall, and the door can never pass through the body of the
+            container on the way.
+          </p>
+          <p>
+            The approach: start from the real dimensions of a standard
+            container and use two-position synthesis. Given the start and end
+            positions of the door, find pivot points and link lengths that
+            carry it between them, then build it in Onshape and check the
+            motion for interference.
+          </p>
+        </div>
+        <div class="todo-box">
+          <strong>Evan to write</strong>
+          Which container size you used, how you found your pivot points
+          (graphical construction, trial and error in CAD, etc.), and the final
+          link lengths.
+        </div>
+        <div class="media-grid">
+          <div class="photo-placeholder">
+            <span class="photo-icon">✏️</span><span>Photo or scan of the two-position synthesis sketch</span>
+          </div>
+          <div class="photo-placeholder">
+            <span class="photo-icon">🖥</span><span>Side view of the linkage CAD with pivots and link lengths labeled</span>
+          </div>
+        </div>
+        <!-- Web copy: Onshape animation trimmed to one open stroke, played forward then reversed. Name and BUID left visible (Evan asked). -->
+        <figure class="media-figure">
+          <div class="video-embed" style="aspect-ratio: 16/9">
+            <video src="../assets/images/me360/mechanisms/door-linkage.mp4" poster="../assets/images/me360/mechanisms/door-mid-swing.jpg" autoplay muted loop playsinline></video>
+          </div>
+          <figcaption>Door linkage animated in Onshape, closed to the roof and back</figcaption>
+        </figure>
+
+        <p class="project-section-title">Evaluation &amp; Future Work</p>
+        <div class="todo-box">
+          <strong>Evan to write</strong>
+          Did the door clear the container through the whole motion? What
+          would a real door need that the simulation leaves out (actuator,
+          locking, weight)? What would you change on a second pass?
+        </div>
+      </div>
+
+      <div class="project-sidebar">
+        <p class="project-section-title">Details</p>
+        <div class="detail-list">
+          <div class="detail-item">
+            <strong>Timeline</strong>Oct 26 — Nov 6, 2026
+          </div>
+          <div class="detail-item"><strong>Type</strong>Individual</div>
+          <div class="detail-item">
+            <strong>Software</strong>SolidWorks Motion (four-bar), Onshape (door)
+          </div>
+          <div class="detail-item">
+            <strong>Methods</strong>Two-position synthesis, motion analysis
+          </div>
+        </div>
+
+        <p class="project-section-title">Skills Used</p>
+        <div class="sidebar-tags">
+          <span class="sidebar-tag">SolidWorks Motion</span>
+          <span class="sidebar-tag">Onshape</span>
+          <span class="sidebar-tag">Linkage Synthesis</span>
+          <span class="sidebar-tag">Kinematics</span>
+          <span class="sidebar-tag">Multibody Dynamics</span>
+          <span class="sidebar-tag">Assembly Mates</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="me360-motor-speed-control.html" class="next-project">
+      <div>
+        <p class="next-label">Next Entry</p>
+        <p class="next-title">Motor Speed Control Cart</p>
+      </div>
+      <span class="next-arrow">→</span>
+    </a>
+
+    <footer>
+      <p>© 2026 Evan Stratemeyer · Mechanical Engineering</p>
+      <p>Boston University · College of Engineering</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>
