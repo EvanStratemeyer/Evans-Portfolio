@@ -146,22 +146,22 @@
         <p class="project-section-title">Skeleton Design in Onshape</p>
         <div class="project-text">
           <ol>
-            <li><strong>Container and door.</strong> I drew the side profile of the container as a 20 × 8.5 rectangle with a 0.5 wall, and the door as a separate 8.5 × 0.5 panel (left of the container in the sketch).</li>
+            <li><strong>Container and door.</strong> I drew the side profile of the container as a 20 × 8.5 rectangle (a standard 20 ft container, 8 ft 6 in tall) with a 0.5 wall, and the door as an 8.5 × 0.5 panel.</li>
             <li><strong>Closed and open positions.</strong> I placed the door closed, standing against the end of the container, and open, lying flat on the roof. Going from closed to open, the door turns 90°: its bottom edge ends up at the end of the container and its top edge farther along the roof.</li>
             <li><strong>First moving point.</strong> I used the middle of the door. A centerline at half the container height marks it in the closed position, and the middle of the door on the roof marks it in the open position.</li>
             <li><strong>Second moving point.</strong> A second point on the door line would put the second pivot too close to the first one, so I added a bracket fixed at right angles to the door near its top. Closed, it points into the container; open, it hangs down from the roof. The end of the bracket is the second moving point.</li>
-            <li><strong>Fixed pivots.</strong> For each moving point, I drew a construction circle and constrained it to pass through both of that point's positions. Its center is then the same distance from both, so a link pivoting there carries the point from closed to open (the same idea as the perpendicular bisector). I moved each center along those constraints until it sat inside the side wall: the black circle is for the door's middle and the blue circle for the bracket end.</li>
-            <li><strong>Links.</strong> Each circle's radius is the length of its link. With the side wall, the two links and the door with its bracket, the mechanism is a four-bar linkage with one degree of freedom, so a single input moves the door.</li>
+            <li><strong>Fixed pivots.</strong> For each moving point, I drew a construction circle and constrained it to pass through both of that point's positions. Its center is then the same distance from both, so a link pivoting there carries the point from closed to open (the same idea as the perpendicular bisector). I moved each center along those constraints until it sat inside the side wall. The larger circle is for the door's middle and the smaller one for the bracket end.</li>
+            <li><strong>Links.</strong> Each circle's radius is the length of its link, and the sketch shows both links drawn from their fixed pivots to the door in the closed position. With the side wall, the two links and the door with its bracket, the mechanism is a four-bar linkage with one degree of freedom, so a single input moves the door.</li>
           </ol>
         </div>
         <figure class="media-figure">
           <img
             src="../assets/images/me360/mechanisms/skeleton-sketch.jpg"
-            alt="Onshape sketch of the 20 by 8.5 container side profile with the door closed on the end and open on the roof, a bracket in both positions, and two construction circles locating the fixed pivots"
+            alt="Onshape four-bar layout sketch of the container side profile with the door closed and open, the bracket in both positions, two construction circles locating the fixed pivots, and the two links"
             class="project-image"
             style="aspect-ratio: auto; object-fit: contain; background: #fff"
           />
-          <figcaption>My skeleton sketch in Onshape: door closed and open, the bracket in both positions, and the two construction circles that locate the fixed pivots</figcaption>
+          <figcaption>My four-bar layout sketch in Onshape: the door closed and open, the bracket in both positions, the two construction circles that locate the fixed pivots, and the two links in the closed position</figcaption>
         </figure>
         </div>
 
