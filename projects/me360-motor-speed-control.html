@@ -261,14 +261,20 @@
         <div class="project-text">
           <p>
             The team picked the strongest individual design to build. The cart
-            is made from foam board and 3D-printed parts, with O-ring tires,
-            driven by a 12 V gear motor with an encoder and controlled by an
-            Arduino UNO with a motor driver.
+            is made from foam board and 3D-printed parts, driven by a 12 V gear
+            motor with an encoder and controlled by an Arduino UNO with a motor
+            driver. The motor drives the wheel axle through a toothed pulley
+            and cable.
           </p>
         </div>
         <div class="project-text">
           <p>
-            The built cart uses wheels with a 75 mm (2.95 in) radius.
+            The built cart uses 3D-printed wheels with a 75 mm (2.95 in)
+            radius. Early in the design we saw that the pulley teeth could slip
+            on the cable, so we gave the axle mounts slots: they slide back to
+            tension the cable and are then locked down with screws, which let
+            us adjust the tension quickly without reprinting parts or
+            redrilling holes.
           </p>
         </div>
         <div class="media-grid">
@@ -444,7 +450,60 @@ double getSpeed(){
 }</code></pre>
         </details>
 
-        <p class="project-section-title">Competition</p>
+        <p class="project-section-title">Testing &amp; Iteration</p>
+        <div class="project-text">
+          <p>
+            <strong>Phase 1: getting the profile right.</strong> We first
+            focused on getting the wheels to spin at a rate that looked like it
+            would work. We plotted our equations in Desmos with parameters, so we
+            could easily adjust K<sub>p</sub> and the acceleration, knowing those
+            would be the values that mattered most when optimizing the code
+            later. Once the equations were in the code without bugs, we checked
+            on the bench that the wheels spun for about 7 seconds, stopped,
+            reversed and spun for about another 7. It looked right, although the
+            wheels spun quite fast.
+          </p>
+          <p>
+            On our first test run the cart drove so far past the 10 ft marker
+            that we had to pick it up. After reviewing the code and letting the
+            cart run all the way out, we found the bug: we had plotted the
+            equations in feet, but the code used the numbers as meters, so we
+            were off by a factor of about 3 (1 m = 3.28 ft). That is why the
+            final sketch converts the distance with <code>d = 5.2 / 3.28</code>.
+            After the fix, another run confirmed that the base code worked as
+            expected.
+          </p>
+          <p>
+            <strong>Phase 2: tuning acceleration and K<sub>p</sub>.</strong>
+            Through iterative testing we alternated between lowering the
+            acceleration and adjusting K<sub>p</sub>, never changing both at once.
+            If the bar tipped because the cart was going too fast, we lowered the
+            acceleration. If the wheels didn't turn smoothly or consistently, or
+            the cart couldn't decelerate in time, we adjusted K<sub>p</sub>.
+            About 20% of our theoretical acceleration worked best. Going much
+            lower was not only slower but made the wheels jumpier. Raising
+            K<sub>p</sub> at first made the motor behave aggressively, as if it
+            were trying too hard to manage its rotation, so we lowered it quite a
+            bit (from 3 to 0.8). Almost every change in acceleration meant
+            re-tuning K<sub>p</sub>.
+          </p>
+          <p>
+            <strong>Mechanical issues.</strong> The slotted axle mounts fixed the
+            pulley slipping, but brought a problem we hadn't foreseen: with too
+            much cable tension, the mounts pressed hard on the axle and added
+            friction, another variable for the controller to fight. By trial and
+            error we found a middle ground where the teeth gripped reliably
+            without much friction at the axle. With repeated use the mounts
+            slowly loosened, so the tension had to be reset often. The 3D-printed
+            wheels also didn't grip the smooth floor tile well, so we cut thin
+            strips of duct tape and laid them along each wheel's rim. Finally,
+            the same code would fail in some parts of the room and succeed in
+            others, so we found a patch of smoother tile and made it our
+            standard test spot.
+          </p>
+        </div>
+
+        <p class="project-section-title">Final Run</p>
         <figure class="media-figure" style="max-width: 420px; margin: 0 auto 1.5rem">
           <div class="video-embed" style="aspect-ratio: 9/16">
             <video src="../assets/images/me360/speed-control/cart-run.mp4" poster="../assets/images/me360/speed-control/cart-hero.jpg" controls muted playsinline preload="metadata"></video>
@@ -455,7 +514,10 @@ double getSpeed(){
         <p class="project-section-title">Results</p>
         <div class="project-text">
           <p>
-            In simulation the cart covers 10 ft and back in 7.73 s at the full tipping limit, with both edge forces of the bar staying at or above zero for the whole cycle. On demo day the built cart completed its out-and-back run and the bar was still standing when it stopped (video above).
+            In simulation the cart covers 10 ft and back in <strong>7.73 s</strong> at the full tipping limit, with both edge forces of the bar staying at or above zero for the whole cycle. The built cart completed the 10 ft out-and-back run with the bar still standing in about <strong>14.3 s</strong>, timed from the video above.
+          </p>
+          <p>
+            The gap is expected, because the real cart ran at about 20% of the team's theoretical acceleration instead of 100%. For a triangular profile the cycle time scales with 1/√a, so at 20% of the 1.156 m/s² limit (0.231 m/s²) the profile predicts 4·√(3.048 m / 0.231 m/s²) ≈ 14.5 s for 10 ft and back. The measured 14.3 s is within about 2% of that, so the cart followed the planned profile closely. The time was lost to the margin we needed, not to poor tracking.
           </p>
         </div>
 
@@ -463,6 +525,9 @@ double getSpeed(){
         <div class="project-text">
           <p>
             Checking the simulation against a hand calculation first was what made the rest of the project trustworthy: once the two agreed within 0.4%, every later result could be read against a known limit instead of guessed at. The biggest lesson from the model was that the bar's proportions, not the motor, set the speed limit. With a<sub>max</sub> = g·b/h fixed at g/12, no amount of motor power shortens the cycle below 7.73 s, and the triangular profile is already the fastest shape possible under that cap.
+          </p>
+          <p>
+            Testing showed how much the physical build matters. Even when our code was "correct", one motor with frequent inaccuracies gave us little control over stability. Two ideas came up briefly in our first design discussions but were set aside because we assumed software could handle them: lowering the platform as close to the ground as possible, which lowers the center of mass of the bar and the whole cart, and making the wheels thicker for more contact area with the floor. Both would have made the cart more stable and easier to control, and I would build them in next time, along with axle mounts that hold their tension.
           </p>
           <p>
             The simulation is also optimistic in ways the real cart isn't. It switches from full acceleration to full braking instantly, the rack and pinion mate never slips, and the motor follows the commanded speed exactly. To get closer to the simulated time, I would improve how well the cart tracks the profile rather than raise the target: add feedforward or an integral term to the proportional controller so it doesn't lag behind the profile, and then shrink the safety margin as the tracking error comes down.
@@ -494,6 +559,7 @@ double getSpeed(){
           <div class="detail-item"><strong>a<sub>max</sub></strong>32.17 in/s² (g/12)</div>
           <div class="detail-item"><strong>Wheels</strong>5 in diameter (simulation)</div>
           <div class="detail-item"><strong>Simulated Record</strong>7.73 s (100% of a<sub>max</sub>)</div>
+          <div class="detail-item"><strong>Built Cart, 10 ft</strong>≈ 14.3 s (≈ 20% of a<sub>max</sub>)</div>
         </div>
 
         <p class="project-section-title">Skills Used</p>
