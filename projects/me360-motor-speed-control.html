@@ -280,6 +280,24 @@
         <div class="media-grid">
           <figure class="media-figure">
             <img
+              src="../assets/images/me360/speed-control/build-top.jpg"
+              alt="Assembled cart from above: wooden base plate, gear motor, motor driver board and four red 3D-printed spoked wheels"
+              class="project-image"
+            />
+            <figcaption>Assembled cart: base plate, gear motor and motor driver</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/speed-control/build-side.jpg"
+              alt="Side view of the cart with its four red 3D-printed spoked wheels"
+              class="project-image"
+            />
+            <figcaption>3D-printed spoked wheels on the built cart</figcaption>
+          </figure>
+        </div>
+        <div class="media-grid">
+          <figure class="media-figure">
+            <img
               src="../assets/images/me360/speed-control/base-plate-drawing.jpg"
               alt="Dimensioned drawing of the cart base plate, 3.937 by 8.465 inches, with motor and wheel mounting holes"
               class="project-image"
@@ -353,7 +371,7 @@ v_out = constrain(v_out, -255, 255);</code></pre>
             The course sketch starts at K<sub>p</sub> = 0.1. Too low a gain and the cart lags behind the profile; too high and the speed overshoots and oscillates, which jerks the bar. We tried K<sub>p</sub> = 3 first, and the last version of our sketch (Dec 9) runs at <strong>K<sub>p</sub> = 0.8</strong>.
           </p>
           <p>
-            Instead of a fixed target, the sketch recomputes the target speed on every loop from a timer, so it follows the same triangular profile as the simulation: ramp up for √(d/a) seconds, ramp down through zero into the return leg for twice that, then ramp back to zero. The distance <em>d</em>, the acceleration and the wheel radius (75 mm) are variables at the top of the sketch, which is what let us change the distance in seconds on demo day. Our team design's theoretical limit was 1.156 m/s², and the sketch scales it to <strong>17.5%</strong> of that (0.20 m/s², about 8 in/s²) to leave room for the motor's lag and the controller's overshoot. For the 5.2 ft test distance in that version, that is a peak wheel speed of about 72 rpm and an 11.2 s cycle.
+            Instead of a fixed target, the sketch recomputes the target speed on every loop from a timer, so it follows the same triangular profile as the simulation: ramp up for √(d/a) seconds, ramp down through zero into the return leg for twice that, then ramp back to zero. The distance <em>d</em>, the acceleration and the wheel radius (75 mm) are variables at the top of the sketch, which is what let us change the distance in seconds on demo day. Our team design's theoretical limit was 1.156 m/s², and the sketch scales it to <strong>17.5%</strong> of that (0.20 m/s², about 8 in/s²) to leave room for the motor's lag and the controller's overshoot. For the 5.2 ft distance set in that version, those values work out to a peak wheel speed of about 72 rpm and an 11.2 s cycle (calculated from the sketch, not measured).
           </p>
         </div>
 
@@ -517,7 +535,7 @@ double getSpeed(){
             In simulation the cart covers 10 ft and back in <strong>7.73 s</strong> at the full tipping limit, with both edge forces of the bar staying at or above zero for the whole cycle. The built cart completed the 10 ft out-and-back run with the bar still standing in about <strong>14.3 s</strong>, timed from the video above.
           </p>
           <p>
-            The gap is expected, because the real cart ran at about 20% of the team's theoretical acceleration instead of 100%. For a triangular profile the cycle time scales with 1/√a, so at 20% of the 1.156 m/s² limit (0.231 m/s²) the profile predicts 4·√(3.048 m / 0.231 m/s²) ≈ 14.5 s for 10 ft and back. The measured 14.3 s is within about 2% of that, so the cart followed the planned profile closely. The time was lost to the margin we needed, not to poor tracking.
+            The gap comes mostly from the safety margin. The simulation runs at the full tipping limit, but the real cart had to run well below it: our final sketch scales the team's theoretical 1.156 m/s² down to 17.5%, and in testing we found that about 20% worked best. A lower acceleration means a lower peak speed and a longer cycle. On top of that, the real motor lags the commanded speed, and the wheels can slip, which the simulation doesn't model.
           </p>
         </div>
 
@@ -559,7 +577,7 @@ double getSpeed(){
           <div class="detail-item"><strong>a<sub>max</sub></strong>32.17 in/s² (g/12)</div>
           <div class="detail-item"><strong>Wheels</strong>5 in diameter (simulation)</div>
           <div class="detail-item"><strong>Simulated Record</strong>7.73 s (100% of a<sub>max</sub>)</div>
-          <div class="detail-item"><strong>Built Cart, 10 ft</strong>≈ 14.3 s (≈ 20% of a<sub>max</sub>)</div>
+          <div class="detail-item"><strong>Built Cart, 10 ft</strong>≈ 14.3 s (timed from video)</div>
         </div>
 
         <p class="project-section-title">Skills Used</p>
