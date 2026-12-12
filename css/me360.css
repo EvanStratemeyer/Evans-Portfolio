@@ -130,5 +130,6 @@ footer p{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-tran
 .code-details{margin:var(--s3) 0}
 .code-details summary{cursor:pointer;font-family:var(--mono);font-size:.85em;padding:.5rem 0}
 .code-details .code-block{max-height:520px;overflow:auto;margin-top:.5rem}
-.entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:640px){.entry-grid{grid-template-columns:1fr}}
+.entry-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.entry-grid{grid-template-columns:1fr}}
