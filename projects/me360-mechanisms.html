@@ -119,6 +119,48 @@
             motion for interference.
           </p>
         </div>
+        <div class="ai-draft">
+        <p class="ai-draft-label">AI-written · review before publishing</p>
+
+        <p class="project-section-title">Design Process</p>
+        <div class="project-text">
+          <ol>
+            <li><strong>Check whether a single hinge works.</strong> Any move of a rigid body between two positions in a plane is a rotation about one point, the pole, where the perpendicular bisectors of A<sub>1</sub>A<sub>2</sub> and B<sub>1</sub>B<sub>2</sub> meet. For this door the pole is near the middle of the end of the side wall. Halfway through the turn, a door rotating about that point would cut through the container's top corner, so one hinge can't meet the constraints.</li>
+            <li><strong>Use a four-bar linkage instead.</strong> The door becomes the coupler. With two links, the door can lift away from the corner while it rotates, then settle onto the roof.</li>
+            <li><strong>Find the fixed pivots with two-position synthesis</strong>, using the skeleton sketch below.</li>
+            <li><strong>Check the motion</strong> over the whole swing: clearance to the corner, transmission angle, and staying on one assembly branch. The result clears the corner by at least 99 mm, keeps the transmission angle between 56° and 124°, and needs a 218° turn of the input link.</li>
+            <li><strong>Build the assembly in Onshape</strong> from the skeleton dimensions and drive the input revolute mate from 0° to 218° to record the motion video.</li>
+          </ol>
+        </div>
+
+        <p class="project-section-title">Skeleton Design</p>
+        <div class="project-text">
+          <p>
+            The skeleton is a 2D sketch of the side wall. The origin is the
+            bottom corner of the side wall at the door end, x runs along the
+            container and y runs up. All dimensions are in metres.
+          </p>
+          <ol>
+            <li><strong>Container outline:</strong> a 6.058 × 2.591 rectangle for the side wall.</li>
+            <li><strong>Door in both positions:</strong> closed from A<sub>1</sub> (0, 0) to B<sub>1</sub> (0, 2.40); open from A<sub>2</sub> (0.15, 2.591) to B<sub>2</sub> (2.55, 2.591).</li>
+            <li><strong>Two attachment points on the door.</strong> M<sub>1</sub> is a pin on the door's side edge, 1.180 from A and 20 mm in from the inner face: (−0.020, 1.180) closed, (1.330, 2.611) open. M<sub>2</sub> is on a bracket fixed to the door, 2.220 along it and 1.280 in from the inner face: (1.280, 2.220) closed, (2.370, 1.311) open.</li>
+            <li><strong>Perpendicular bisectors.</strong> A construction line joins each point's closed and open positions, and its perpendicular bisector is drawn with a midpoint and a perpendicular constraint. Any pivot on M<sub>1</sub>'s bisector is the same distance from both positions of M<sub>1</sub>, so a link from it carries M<sub>1</sub> between them. The same holds for M<sub>2</sub>.</li>
+            <li><strong>Fixed pivots on the bisectors</strong>, inside the side wall: G<sub>1</sub> = (0.406, 2.130) and G<sub>2</sub> = (1.371, 1.221).</li>
+            <li><strong>Link lengths:</strong> input link G<sub>1</sub>M<sub>1</sub> = 1.041, follower G<sub>2</sub>M<sub>2</sub> = 1.003, coupler M<sub>1</sub>M<sub>2</sub> = 1.665 (the door and its bracket), ground G<sub>1</sub>G<sub>2</sub> = 1.326.</li>
+            <li><strong>Degrees of freedom.</strong> Gruebler's equation gives 4 bodies × 3 − 3 (ground) − 4 hinges × 2 = 1 DOF, so one motor at G<sub>1</sub> drives it. Shortest + longest (2.668) is more than the other two (2.367), so the linkage is non-Grashof and no link turns a full circle. That's fine, because the input only swings 218°.</li>
+          </ol>
+        </div>
+        <figure class="media-figure">
+          <img
+            src="../assets/images/me360/mechanisms/skeleton-construction.png"
+            alt="Side wall sketch with the door closed and open, the perpendicular bisectors of M1 and M2, and fixed pivots G1 and G2 on them"
+            class="project-image"
+            style="aspect-ratio: auto; object-fit: contain; background: #fff"
+          />
+          <figcaption>Two-position synthesis: bisectors of M<sub>1</sub> and M<sub>2</sub> locate the fixed pivots G<sub>1</sub> and G<sub>2</sub></figcaption>
+        </figure>
+        </div>
+
         <figure class="media-figure">
           <div class="video-embed" style="aspect-ratio: 16/9">
             <video src="../assets/images/me360/mechanisms/door-linkage.mp4" poster="../assets/images/me360/mechanisms/door-mid-swing.jpg" autoplay muted loop playsinline></video>
