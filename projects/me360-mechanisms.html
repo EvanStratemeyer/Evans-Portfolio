@@ -111,14 +111,56 @@
             the side wall, and the door can never pass through the body of the
             container on the way.
           </p>
+        </div>
+        <p class="project-section-title">Goal &amp; Constraints</p>
+        <div class="project-text">
           <p>
-            The approach: start from the real dimensions of a standard
-            container and use two-position synthesis. Given the start and end
-            positions of the door, find pivot points and link lengths that
-            carry it between them, then build it in Onshape and check the
-            motion for interference.
+            The goal was a linkage, driven by a single input, that carries the
+            door from closed across the end of the container to stowed flat on
+            the roof. Three constraints shaped the design:
+          </p>
+          <ul>
+            <li>The linkage stays within the container's side profile, so nothing projects past the end or blocks the loading opening.</li>
+            <li>The door ends up lying flat on the roof, slightly in from the end.</li>
+            <li>The fixed pivots sit high and close to the door end, out of the way of cargo.</li>
+          </ul>
+        </div>
+
+        <p class="project-section-title">Why a Four-Bar</p>
+        <div class="project-text">
+          <p>
+            A single hinge at the top corner can't do this neatly: the door
+            would have to swing out in front of the container and rotate much
+            more than 90° to land on the roof. With a four-bar, the door is
+            the coupler, so it can rotate 90° and move up and back at the same
+            time, and the motion stays close to the container.
           </p>
         </div>
+
+        <p class="project-section-title">Skeleton Design in Onshape</p>
+        <div class="project-text">
+          <p>
+            I laid the mechanism out in one Onshape sketch ("Four-bar layout")
+            before modeling any parts. Since only the start and end positions
+            of the door matter, it is a two-position synthesis problem.
+          </p>
+          <ol>
+            <li><strong>Container and door positions.</strong> Draw the 20 × 8.5 container profile, then the 0.5 thick door twice: standing closed across the end, and lying open on the roof.</li>
+            <li><strong>Two points on the door.</strong> Choose the points the links will attach to: the middle of the door, and the end of a short bracket fixed at a right angle near the top of the door. Keeping the two points well apart makes the door's rotation better controlled, and the offset bracket keeps the second link from lining up with the first and locking in a toggle position.</li>
+            <li><strong>Fixed pivots.</strong> A link turns about its fixed pivot, so the pivot must be the same distance from a point's closed and open positions (it lies on the perpendicular bisector between them). In the sketch, each point gets a construction circle constrained to pass through both of its positions. The circle's center is the fixed pivot and its radius is the link length. The two links came out to 3.416 and 3.291.</li>
+            <li><strong>Check and build.</strong> Make sure both pivots fall inside the container profile and the two links don't cross. Then model the door, bracket and links as parts, assemble them in Onshape, and drive the first link to animate the motion (video below).</li>
+          </ol>
+        </div>
+        <figure class="media-figure">
+          <img
+            src="../assets/images/me360/mechanisms/skeleton-sketch.jpg"
+            alt="Onshape four-bar layout sketch of the container side profile with the door closed and open, the bracket in both positions, two construction circles locating the fixed pivots, and the two links"
+            class="project-image"
+            style="aspect-ratio: auto; object-fit: contain; background: #fff"
+          />
+          <figcaption>"Four-bar layout" sketch in Onshape: door closed and open, the bracket in both positions, and the two construction circles whose centers are the fixed pivots</figcaption>
+        </figure>
+
         <figure class="media-figure">
           <div class="video-embed" style="aspect-ratio: 16/9">
             <video src="../assets/images/me360/mechanisms/door-linkage.mp4" poster="../assets/images/me360/mechanisms/door-mid-swing.jpg" autoplay muted loop playsinline></video>
