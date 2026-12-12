@@ -112,45 +112,46 @@
             container on the way.
           </p>
         </div>
+        <div class="ai-draft">
+        <p class="ai-draft-label">AI-written · review before publishing</p>
+
         <p class="project-section-title">Goal &amp; Constraints</p>
         <div class="project-text">
           <p>
-            <strong>Goal:</strong> move the container door from closed
-            (upright across the end) to stowed (flat on the roof), using one
-            input link.
+            The goal was a linkage, driven by a single input, that carries the
+            door from closed across the end of the container to stowed flat on
+            the roof. Three constraints shaped the design:
           </p>
           <ul>
-            <li>Everything has to stay inside the container's side profile, so nothing sticks out past the end or into the loading opening.</li>
-            <li>The door has to finish flat on the roof, set a little in from the end.</li>
-            <li>The pivots have to sit high and near the door end so they don't take up cargo space.</li>
+            <li>The linkage stays within the container's side profile, so nothing projects past the end or blocks the loading opening.</li>
+            <li>The door ends up lying flat on the roof, slightly in from the end.</li>
+            <li>The fixed pivots sit high and close to the door end, out of the way of cargo.</li>
           </ul>
         </div>
 
         <p class="project-section-title">Why a Four-Bar</p>
         <div class="project-text">
           <p>
-            A plain hinge at the top corner would have to swing the door out
-            and over well past 90°, which needs space in front of the
-            container. A four-bar linkage turns the door 90° while lifting it
-            up and back onto the roof, so the whole motion stays tight to the
-            container.
+            A single hinge at the top corner can't do this neatly: the door
+            would have to swing out in front of the container and rotate much
+            more than 90° to land on the roof. With a four-bar, the door is
+            the coupler, so it can rotate 90° and move up and back at the same
+            time, and the motion stays close to the container.
           </p>
         </div>
 
         <p class="project-section-title">Skeleton Design in Onshape</p>
         <div class="project-text">
           <p>
-            The skeleton is a sketch called "Four-bar layout", drawn on the
-            Top plane in inches: the 20 × 8.5 container, the 0.5 in door both
-            closed and lying open on the roof, the bracket in both positions,
-            and two construction circles whose centers are the fixed pivots,
-            with a link drawn from each pivot.
+            I laid the mechanism out in one Onshape sketch ("Four-bar layout")
+            before modeling any parts. Since only the start and end positions
+            of the door matter, it is a two-position synthesis problem.
           </p>
           <ol>
-            <li><strong>Draw both end positions.</strong> I sketched the container, then the door closed and the door open. With only two required positions, this is a two-position synthesis problem.</li>
-            <li><strong>Pick two points on the door to carry it.</strong> I used the door's midpoint, and the end of a bracket fixed at a right angle near the top of the door. Spreading the two points apart gives the door a clean, controlled rotation. The bracket also gives the second link leverage, so it doesn't line up with the first one and lock (toggle).</li>
-            <li><strong>Find the fixed pivots.</strong> Each point has to travel from its closed position to its open position on a circle, so its fixed pivot has to be the same distance from both positions, which means it lies on the perpendicular bisector between them. I drew a circle through both positions of each point (to within 0.001 in). Its center is the fixed pivot and its radius is the link length: about <strong>3.84 in</strong> for Link 1 (door midpoint) and <strong>3.19 in</strong> for Link 2 (bracket end).</li>
-            <li><strong>Check it.</strong> I made sure both pivots land inside the container and that the links don't cross each other. Then I made the door, bracket and links into parts and animated them in an Onshape assembly, with Link 1 as the driver (video below).</li>
+            <li><strong>Container and door positions.</strong> Draw the 20 × 8.5 container profile, then the 0.5 thick door twice: standing closed across the end, and lying open on the roof.</li>
+            <li><strong>Two points on the door.</strong> Choose the points the links will attach to: the middle of the door, and the end of a short bracket fixed at a right angle near the top of the door. Keeping the two points well apart makes the door's rotation better controlled, and the offset bracket keeps the second link from lining up with the first and locking in a toggle position.</li>
+            <li><strong>Fixed pivots.</strong> A link turns about its fixed pivot, so the pivot must be the same distance from a point's closed and open positions (it lies on the perpendicular bisector between them). In the sketch, each point gets a construction circle constrained to pass through both of its positions. The circle's center is the fixed pivot and its radius is the link length, about 3.84 for the link to the door's middle and 3.19 for the link to the bracket.</li>
+            <li><strong>Check and build.</strong> Make sure both pivots fall inside the container profile and the two links don't cross. Then model the door, bracket and links as parts, assemble them in Onshape, and drive the first link to animate the motion (video below).</li>
           </ol>
         </div>
         <figure class="media-figure">
@@ -162,6 +163,7 @@
           />
           <figcaption>"Four-bar layout" sketch in Onshape: door closed and open, the bracket in both positions, and the two construction circles whose centers are the fixed pivots</figcaption>
         </figure>
+        </div>
 
         <figure class="media-figure">
           <div class="video-embed" style="aspect-ratio: 16/9">
