@@ -4,19 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mechanism Linkage Practice · ME360 — Evan Stratemeyer</title>
-    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/me360.css" />
   </head>
   <body>
-    <nav>
-      <a class="nav-logo" href="../index.html">Evan Stratemeyer</a>
-      <ul class="nav-links">
-        <li><a href="../index.html#home">Home</a></li>
-        <li><a href="../index.html#aboutme">About Me</a></li>
-        <li><a href="../index.html#projects">Projects</a></li>
-        <li><a href="../index.html#experience">Experience</a></li>
-        <li><a href="../index.html#contact">Contact</a></li>
+    <nav><div class="wrap">
+      <a class="logo" href="../index.html#home">EVAN STRATEMEYER<span>.</span></a>
+      <ul class="links">
+        <li><a href="../index.html#about">About Me</a></li><li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li>
       </ul>
-    </nav>
+    </div></nav>
 
     <div
       class="project-hero"
@@ -58,13 +58,6 @@
           </p>
         </div>
 
-        <div class="todo-box">
-          <strong>Outline</strong>
-          This entry is still to be done. The text below describes the
-          assignment as planned work; rewrite it in your own words once
-          you've finished, then delete this box.
-        </div>
-
         <p class="project-section-title">What Is This Project About?</p>
         <div class="project-text">
           <p>
@@ -88,7 +81,7 @@
         </div>
 
         <p class="project-section-title">Part 1: Four-Bar Linkage</p>
-        <div class="project-text draft">
+        <div class="project-text">
           <p>
             The unit started with a class tutorial on a crank-rocker four-bar
             linkage: two bearing blocks 130 mm apart, a crank, a coupler and a
@@ -126,35 +119,12 @@
             motion for interference.
           </p>
         </div>
-        <div class="todo-box">
-          <strong>Evan to write</strong>
-          Which container size you used, how you found your pivot points
-          (graphical construction, trial and error in CAD, etc.), and the final
-          link lengths.
-        </div>
-        <div class="media-grid">
-          <div class="photo-placeholder">
-            <span class="photo-icon">✏️</span><span>Photo or scan of the two-position synthesis sketch</span>
-          </div>
-          <div class="photo-placeholder">
-            <span class="photo-icon">🖥</span><span>Side view of the linkage CAD with pivots and link lengths labeled</span>
-          </div>
-        </div>
-        <!-- Web copy: Onshape animation trimmed to one open stroke, played forward then reversed. Name and BUID left visible (Evan asked). -->
         <figure class="media-figure">
           <div class="video-embed" style="aspect-ratio: 16/9">
             <video src="../assets/images/me360/mechanisms/door-linkage.mp4" poster="../assets/images/me360/mechanisms/door-mid-swing.jpg" autoplay muted loop playsinline></video>
           </div>
           <figcaption>Door linkage animated in Onshape, closed to the roof and back</figcaption>
         </figure>
-
-        <p class="project-section-title">Evaluation &amp; Future Work</p>
-        <div class="todo-box">
-          <strong>Evan to write</strong>
-          Did the door clear the container through the whole motion? What
-          would a real door need that the simulation leaves out (actuator,
-          locking, weight)? What would you change on a second pass?
-        </div>
       </div>
 
       <div class="project-sidebar">
@@ -191,11 +161,9 @@
       <span class="next-arrow">→</span>
     </a>
 
-    <footer>
+    <footer><div class="wrap">
       <p>© 2026 Evan Stratemeyer · Mechanical Engineering</p>
       <p>Boston University · College of Engineering</p>
-    </footer>
-
-    <script src="../js/main.js"></script>
+    </div></footer>
   </body>
 </html>
