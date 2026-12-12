@@ -435,7 +435,7 @@ const P=[
  {id:"balloon-car",t:"Balloon Car",d:"Mar – Apr 2025",tag:"Team of 4",img:"card-balloon.jpg",x:"A balloon-powered car built for one thing, speed: designed from a thrust model and manometer data, sealed with a custom 3D-printed nozzle and pump tip, and the fastest car in the class.",s:[["Best run","0.35 s · 75 in"],["Weight","46.6 g"],["Accel.","9.2 m/s²"]]},
  {id:"design-build-fly",t:"AIAA Design/Build/Fly",d:"Sep 2024 – Apr 2025",tag:"AIAA",img:"card-dbf-2.jpg",x:"Designed the battery housing and the latch mount that couples an autonomous drone to the main aircraft, and assembled 3D-printed wings on carbon-fiber spars with servo-driven flaps.",s:[["Role","Structures"],["CAD","Onshape"],["Spars","Carbon fiber"]]},
  {id:"tap-holder",t:"Precision-Machined Tap Holder",d:"Jan – Apr 2025",tag:"Machining",img:"card-tap-holder.jpg",x:"Machined a mill-mounted steel tap holder from raw stock on the band saw, manual mill, lathe, and drill press, holding every critical dimension to ±0.001″.",s:[["Tolerance","±0.001″"],["Ops","Mill · Lathe · Tap"],["Material","Steel"]]},
- {id:"rubiks-cube",t:"Rubik's Cube CAD Study",d:"Sep 2022 – Apr 2023",tag:"Personal",img:"card-rubiks-2.jpg",x:"Modeled a working Rubik's cube in Onshape and dialed in tolerances over several 3D-printed prototypes until it turned smoothly.",s:[["CAD","Onshape"],["Process","FDM"],["Focus","Tolerancing"]]},
+ {id:"rubiks-cube",t:"Rubik's Cube CAD Study",d:"2021 – 2023",tag:"Personal",img:"card-rubiks-2.jpg",x:"Designed all four parts of a working Rubik's cube, starting in SolidWorks and finishing in Onshape, then dialed in tolerances over several rounds of 3D prints.",s:[["CAD","SolidWorks · Onshape"],["Process","FDM"],["Focus","Tolerancing"]]},
  {id:"additional",t:"Additional Projects",d:"Various",tag:"Mixed",img:"card-additional-3.jpg",x:"A MATLAB truss analysis program, a balloon-powered car, a marble run, and a laser-cut board game, spanning structural computation, propulsion, and fabrication.",s:[["Count","4"],["Code","MATLAB"],["Fab","Laser · FDM"]]},
 ];
 const E=[
@@ -469,6 +469,38 @@ const D={"fpv-drone":{
  spec:[["Timeline","Nov 2022 – 2024"],["Personal build","5-inch FPV racer"],["Firmware","Betaflight"],["Soldering","Self-taught"],["Club role","Co-leader"],["Templates","3+"],["CAD","Onshape · SolidWorks"]],
  tags:["FPV systems","Soldering","Electronics","Onshape","SolidWorks","Drone design","Parts research","Leadership","Teaching"],
  next:"balloon-car"},
+"tap-holder":{
+ kicker:"BU class project · Precision manufacturing",title:"Machined<br>Tap Holder",
+ lede:"A mill-mounted tap holder machined from raw steel stock, with every critical dimension held to ±0.001″.",
+ hero:["tap-hero.jpg","The finished steel tap holder in hand, with a tap wrench bar through it"],
+ kpi:[["±0.001″","Critical tolerance"],["4","Machines used"],["Steel","Round + square stock"],["Manual","Mill and lathe"]],
+ sec:[["Overview",["I machined a tap holder from raw steel stock in my BU manufacturing class. We worked from the engineering drawings we were given and were required to hold every critical dimension within ±0.001″. The finished part mounts in a milling machine to hold a tap straight and true while threading a hole. Operations: band saw, manual mill, lathe, and drill press."]],
+  ["Stock preparation",["Cut round and square stock to rough length on the band saws."]],
+  ["Milling",["Milled all flat surfaces to ±0.001″. Holding that comes down to workholding: if the part shifts, the tolerance is gone. I checked with micrometers and calipers after every operation."]],
+  ["Lathe operations",["Turned, threaded, and chamfered the round components on the lathe, holding the same ±0.001″. Threading was the least forgiving: if the lead screw engagement is off, the thread is ruined and the part starts over."]],
+  ["Drilling and tapping",["Drilled holes on the drill press and cut internal threads by tapping on the mill, where the spindle keeps the tap perfectly aligned with the hole."]],
+  ["What it taught me",["~[One or two sentences in your words: which operation was hardest, what you would do differently, and how machining this part changed the way you dimension parts in CAD.]"]]],
+ spec:[["Timeline","Jan – Apr 2025"],["Context","BU manufacturing class"],["Tolerance","±0.001″"],["Material","Steel · round + square"],["Machines","Band saw · mill · lathe · drill press"],["Operations","Turn · thread · chamfer · tap"]],
+ tags:["Manual mill","Lathe","Band saw","Drill press","Threading","Tapping","Metrology","Precision manufacturing"],
+ next:"rubiks-cube"},
+"rubiks-cube":{
+ kicker:"Personal · High school CAD class",title:"Rubik's Cube<br>CAD Study",
+ lede:"~Designing all four parts of a Rubik's cube (core, centers, edges, and corners) so they hold together and still turn. It started as my SolidWorks learning project and ended as a set of 3D-printed pieces.",
+ hero:["rc-hero.jpg","The full Rubik's cube assembly modeled in Onshape"],
+ kpi:[["4","Unique parts"],["2","CAD programs"],["FDM","Printed"],["2021","Started"]],
+ sec:[["Why a Rubik's cube",["It looks simple but isn't: every layer rotates independently while all the pieces stay captured, so the connection geometry has to be exact."],
+   [{r:"4/3",i:[["rc-teardown-1.jpg","A second store-bought cube, opened up for reference."],["rc-teardown.jpg","A store-bought cube taken apart for reference, showing how the core holds the centers."]]}]],
+  ["Starting in SolidWorks",["~I started the cube in my high school CAD class in fall 2021, partly as a way to teach myself SolidWorks. I set the problem as designing each of the four pieces, and started with the core, since every other piece depends on it.","~My first core test print failed, most likely because it didn't have enough support material. When I moved on to the center piece, the dimensions of the two parts didn't line up, so I redesigned both around simpler, matching dimensions and added connector holes to the core with a matching boss on the center."],
+   [{r:"1/1",i:[["rc-core-1.jpg","Core, version 1: solid round arms."],["rc-core-2.jpg","Core, version 2."],["rc-core-sw.jpg","Core, version 3: holes for the center connectors."],["rc-center.jpg","Center piece, with the boss that fits into the core."]]},
+    {r:"1/1",i:[["rc-print-1.jpg","First printed core."],["rc-print-2.jpg","Second print, with cleaner arms."],["rc-core-print.jpg","The core test print that failed from too little support."]]}]],
+  ["All four pieces",["I modeled four components in Onshape: the core, center pieces, edge pieces, and corner pieces. The trickiest part was the connection geometry: pieces have to rotate freely in any axis but still stay in.","The parts share geometry in one multipart file, so any change ripples through all of them and edits had to be planned ahead."],
+   [{r:"1/1",i:[["rc-core.jpg","Core, with snap tips for the centers."],["rc-middle.jpg","Center piece."],["rc-edge.jpg","Edge piece."],["rc-corner.jpg","Corner piece."]]},
+    {r:"1/1",i:[["rc-assembly.jpg","Core, edge, and corner pieces assembled in Onshape."],["rc-os-inner.jpg","Inner layer: how the edges and corners lock around the core."]]}]],
+  ["3D printing and iteration",["The first prints failed on tolerance: pieces were either too tight to turn or too loose to hold together. I adjusted clearances and radii over several rounds until the cube turned properly."],
+   [{r:"4/3",i:[["rc-prints.jpg","One batch of printed centers, edges, and corners while tuning clearances."],["rc-final.jpg","The finished printed cube, fully assembled."]]}]]],
+ spec:[["Timeline","2021 – 2023"],["Started in","High school CAD class"],["CAD","SolidWorks → Onshape"],["Parts","Core · center · edge · corner"],["Process","FDM 3D printing"],["Focus","Tolerancing · snap fits"]],
+ tags:["SolidWorks","Onshape","Multipart design","Assembly design","Connection geometry","3D printing","Tolerancing","Design iteration"],
+ next:"additional"},
 "balloon-car":{
  kicker:"ME1010A First-Year Design · UVM",title:"Balloon<br>Car",
  lede:"A car powered only by a deflating balloon. Most teams aimed at several prize categories; we went all in on one, speed, and built the fastest car in the class.",
@@ -638,7 +670,7 @@ function show(){fn=0;
   <div class="ph-img">${d.hero.ph?`<div class="phx"><span class="lbl">Photo needed</span><span>${esc(d.hero.ph)}</span></div>`:`<img src="assets/images/site/${d.hero[0]}" alt="${esc(d.hero[1])}"${d.hero[2]?` style="object-position:${d.hero[2]}"`:""}>`}</div>
   <div class="kpis">${d.kpi.map(k=>`<div><b>${esc(k[0])}</b><span class="lbl">${esc(k[1])}</span></div>`).join("")}</div></div>
  <div class="pbody"><div class="pmain">
-  ${d.sec.filter(s=>!(s[3]&&s[3].needs)||D[s[3].needs]).filter(s=>DRAFT||!s[1].length||s[1].some(t=>!t.startsWith("~")&&!t.startsWith("@@"))).filter(s=>ME360_LIVE||!s[1].some(t=>t.startsWith("@@projects/me360"))).map((s,j)=>`<h2><span class="num">${String(j+1).padStart(2,"0")}</span>${esc(s[0])}</h2>${s[1].map(t=>t.startsWith("@@")?(([u,l])=>u.startsWith("#")&&!D[u.slice(1)]?"":`<p><a class="xlink" href="${esc(u)}">${esc(l)} →</a></p>`)(t.slice(2).split("|")):t.startsWith("```")?`<pre class="code"><span class="lbl">G-code · dealing program</span>${esc(t.slice(3))}</pre>`:t.startsWith("• ")?`<ul class="bl">${t.split("\n").map(l=>`<li>${esc(l.replace(/^• /,""))}</li>`).join("")}</ul>`:t.startsWith("~")?(DRAFT?`<p class="dp"><span class="dp-tag">Draft · rewrite in your words</span>${blank(t.slice(1))}</p>`:""):`<p>${esc(t)}</p>`).join("")}${(s[2]||[]).map(rw=>`<div class="frow${rw.r==="9/16"?" tall":""}${rw.i.length===4?" quad":""}" style="--n:${rw.i.length}">${rw.i.map(f=>fig(f,rw.r)).join("")}</div>`).join("")}`).join("")}
+  ${d.sec.filter(s=>!(s[3]&&s[3].needs)||D[s[3].needs]).filter(s=>DRAFT||!s[1].length||(s[2]||[]).length||s[1].some(t=>!t.startsWith("~")&&!t.startsWith("@@"))).filter(s=>ME360_LIVE||!s[1].some(t=>t.startsWith("@@projects/me360"))).map((s,j)=>`<h2><span class="num">${String(j+1).padStart(2,"0")}</span>${esc(s[0])}</h2>${s[1].map(t=>t.startsWith("@@")?(([u,l])=>u.startsWith("#")&&!D[u.slice(1)]?"":`<p><a class="xlink" href="${esc(u)}">${esc(l)} →</a></p>`)(t.slice(2).split("|")):t.startsWith("```")?`<pre class="code"><span class="lbl">G-code · dealing program</span>${esc(t.slice(3))}</pre>`:t.startsWith("• ")?`<ul class="bl">${t.split("\n").map(l=>`<li>${esc(l.replace(/^• /,""))}</li>`).join("")}</ul>`:t.startsWith("~")?(DRAFT?`<p class="dp"><span class="dp-tag">Draft · rewrite in your words</span>${blank(t.slice(1))}</p>`:""):`<p>${esc(t)}</p>`).join("")}${(s[2]||[]).map(rw=>`<div class="frow${rw.r==="9/16"?" tall":""}${rw.i.length===4?" quad":""}" style="--n:${rw.i.length}">${rw.i.map(f=>fig(f,rw.r)).join("")}</div>`).join("")}`).join("")}
  </div><aside class="side">
   <div class="box"><div class="spec-head"><span>${d.specT||"Specification"}</span><span>${esc(d.specR||p.t.split(" ").pop())}</span></div>${d.spec.map(r=>row(r[0],r[1])).join("")}</div>
   <div class="box"><div class="spec-head"><span>${d.tagsT||"Skills used"}</span><span>${d.tags.length}</span></div><div class="tags">${d.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>
