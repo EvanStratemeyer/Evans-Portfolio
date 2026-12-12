@@ -31,7 +31,7 @@
         <a href="me360.html" class="back-link">← Back to ME360</a>
         <div class="project-hero-meta">
           <span class="project-hero-date">Nov 2026 — Dec 2026</span>
-          <span class="tag">ME360 · Entry 03 · Individual + Team</span>
+          <span class="tag">ME360 · Entry 04 · Individual + Team</span>
         </div>
         <h1 class="project-hero-title">Motor Speed Control Cart</h1>
         <p class="project-hero-subtitle">
@@ -105,7 +105,7 @@
           </p>
         </div>
 
-        <p class="project-section-title">Stages 2–3: Simulating the Tipping Point</p>
+        <p class="project-section-title">Stage 2: Building the Assembly</p>
         <div class="project-text">
           <p>
             I built a simple SolidWorks assembly of a floor, a platform and the
@@ -118,6 +118,8 @@
             without the bar actually falling.
           </p>
         </div>
+
+        <p class="project-section-title">Stage 3: Finding the Tipping Point in Simulation</p>
         <div class="project-text">
           <p>
             I ran the platform two ways. In a ramp test, where the linear motor's acceleration rises steadily, the front-edge reaction force reached zero at about <strong>32.3 in/s²</strong>, only <strong>+0.4%</strong> from the 32.17 in/s² hand calculation. As a check, I then ran constant accelerations on either side of the limit: at <strong>31 in/s²</strong> both edge forces stayed positive and the bar stayed upright, while at <strong>34 in/s²</strong> the front force went negative and the bar tipped.
@@ -129,7 +131,7 @@
           </p>
         </div>
 
-        <p class="project-section-title">Stages 4–5: Wheels and the Fastest Profile</p>
+        <p class="project-section-title">Stage 4: Putting the Cart on Wheels</p>
         <div class="project-text">
           <p>
             Next I put my own cart design on wheels in SolidWorks. The
@@ -137,6 +139,15 @@
             and to the floor with a rack and pinion mate, so a single rotary
             motor on one wheel drives the whole cart.
           </p>
+        </div>
+        <div class="project-text">
+          <p>
+            Getting the model to solve took a few changes. The gear mates between the wheels created redundant constraints, so I deleted them and kept a single driven wheel: the rotary motor sits on the wheel that carries the rack and pinion mate, and the other wheels just roll. I also turned bushings off, and changing the integrator and its accuracy setting removed the chatter that showed up in the reaction-force plots.
+          </p>
+        </div>
+
+        <p class="project-section-title">Stage 5: The Fastest Velocity Profile</p>
+        <div class="project-text">
           <p>
             The fastest way to cover a distance with a capped acceleration is
             to accelerate as hard as allowed, hold top speed if the motor limits
@@ -144,11 +155,6 @@
             motor top speed of 240 rpm, I solved for the wheel diameter that
             gives the needed linear speed and ran the full 10 ft and back cycle
             in the motion study to confirm the bar never tips.
-          </p>
-        </div>
-        <div class="project-text">
-          <p>
-            Getting the model to solve took a few changes. The gear mates between the wheels created redundant constraints, so I deleted them and kept a single driven wheel: the rotary motor sits on the wheel that carries the rack and pinion mate, and the other wheels just roll. I also turned bushings off, and changing the integrator and its accuracy setting removed the chatter that showed up in the reaction-force plots.
           </p>
         </div>
         <div class="project-text">
@@ -191,7 +197,7 @@
           <figcaption>The same run from an isometric view</figcaption>
         </figure>
 
-        <p class="project-section-title">Verifying the Cycle</p>
+        <p class="project-section-title">Stage 5: Verifying the Cycle</p>
         <div class="project-text">
           <p>
             I ran the full 10 ft and back cycle at 100% of a<sub>max</sub>: 32.17 in/s², a peak motor speed of 1423.8 deg/s (237.3 rpm) and a cycle time of <strong>7.73 s</strong>. Through the whole cycle the front contact force stayed between <strong>0.00003 lbf</strong> and <strong>1.17 lbf</strong>, and the back contact force between <strong>0.0002 lbf</strong> and <strong>1.17 lbf</strong>. Neither edge ever went negative, so the bar never left the platform, whether the cart was speeding up or braking. My record simulated time is <strong>7.73 s</strong>.
@@ -344,6 +350,99 @@ v_out = constrain(v_out, -255, 255);</code></pre>
             Instead of a fixed target, the sketch recomputes the target speed on every loop from a timer, so it follows the same triangular profile as the simulation: ramp up for √(d/a) seconds, ramp down through zero into the return leg for twice that, then ramp back to zero. The distance <em>d</em>, the acceleration and the wheel radius (75 mm) are variables at the top of the sketch, which is what let us change the distance in seconds on demo day. Our team design's theoretical limit was 1.156 m/s², and the sketch scales it to <strong>17.5%</strong> of that (0.20 m/s², about 8 in/s²) to leave room for the motor's lag and the controller's overshoot. For the 5.2 ft test distance in that version, that is a peak wheel speed of about 72 rpm and an 11.2 s cycle.
           </p>
         </div>
+
+        <details class="code-details">
+          <summary>Full Arduino sketch (final version, Dec 9)</summary>
+          <pre class="code-block"><code>// Use of proportional control to set the speed of a DC motor
+const int encA=2;
+const int encB=3;
+const int motorRED=9;
+const int motorBLK=10;
+
+float timer_baseline;
+float timer_running;
+
+volatile long int counter=0;
+String output_string=&quot;&quot;;
+double w=0, v_out=20, target=0, kp=0.8, error=0, dv=0;
+
+float a_max = 1.156 * 0.175; // m/s^2
+float r = 0.0750;// m
+float d = 5.2 / 3.28; //ft to m
+
+void setup() {
+  pinMode(encA,INPUT);  // This will be the reference encoder
+  pinMode(encB,INPUT);
+
+  attachInterrupt(digitalPinToInterrupt(encA),myFunction,RISING); // Call interrupt function when a RISING flank is detected
+
+  Serial.begin(9600); // Initialize serial interface
+
+  timer_baseline = millis()*0.001; // start time in seconds
+}
+
+void loop() {
+  timer_running = millis()*0.001 - timer_baseline; // get the time in seconds from start
+
+  if(timer_running &lt; (sqrt(d/a_max))) {
+    //target = 14.7128 * timer_running; // Phase 1 Velocity Profile
+    target = ((a_max * (1/r) * timer_running)) * 60/(2*3.14159);
+  }
+  else if (timer_running &gt;= (sqrt(d/a_max)) &amp;&amp; timer_running &lt; ((3)*sqrt(d/a_max))) {
+    //target = -14.7128 * timer_running + 86.5457; // Phase 2 Velocity Profile
+    target = (-(a_max * (1/r) * timer_running) + (2 * a_max * (1/r) * sqrt(d/a_max))) * 60/(2*3.14159);
+  }
+  else if (timer_running &gt;= ((3)*sqrt(d/a_max)) &amp;&amp; timer_running &lt; ((4)*sqrt(d/a_max))){
+    //target = 14.7128 * timer_running - 173.091; // Phase 3 Velocity Profile
+    target = ((a_max * (1/r) * timer_running) - (4 * a_max * (1/r) * sqrt(d/a_max))) * 60/(2*3.14159);
+  }
+  else if (timer_running &gt;= ((4)*sqrt(d/a_max))){
+    //target = 14.7128 * timer_running - 173.091; // Phase 3 Velocity Profile
+    target = 0;
+  }
+
+  w=getSpeed(); // Measure speed in r.p.m.
+  error=target-w; // How far is it from the target
+  v_out=v_out+kp*error; // Correct the output voltage
+
+  if (v_out&gt;0){
+    if (v_out&gt;255)  // Make sure it&#x27;s never &gt; 255 (for analogWrite function)
+      v_out=255;
+    analogWrite(motorBLK,int(v_out)); // If v_out is positive, send it to the motorBLK terminal
+    analogWrite(motorRED,0); // Ground the other motor terminal
+  }
+  else {
+    if (v_out&lt;-255) // Make sure v_out is never less than -255
+      v_out=-255;
+    analogWrite(motorRED,int(-v_out)); // Since v_out is negative, multiply it by -1 and write that to motorRED
+    analogWrite(motorBLK,0);  // Ground the other motor terminal
+  }
+  //delay(100);
+
+  Serial.println(&quot;Time: &quot;+String(timer_running)+&quot;; &quot;+&quot;Target Spd: &quot;+String(target)+&quot;; &quot;+String(int(v_out))+&quot; V; &quot;+&quot;Actual Spd: &quot;+String(w)+&quot; r.p.m.&quot;);
+
+}
+
+void myFunction(){
+  if (digitalRead(3)==HIGH)
+    counter++;
+  else
+   counter--;
+}
+
+double getSpeed(){
+  int counter0=0, counter1=0;
+  double w=0;
+
+  counter0=counter;
+  delay(100);
+  counter1=counter;
+  w=(double(counter1)-double(counter0))/0.1;   //Pulses per second
+  w=w*60.0*1.5/360.0;  // r.p.m.
+
+  return w;
+}</code></pre>
+        </details>
 
         <p class="project-section-title">Competition</p>
         <figure class="media-figure" style="max-width: 420px; margin: 0 auto 1.5rem">
