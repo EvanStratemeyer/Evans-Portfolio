@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Foam Board Pen Plotter · ME360 — Evan Stratemeyer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/me360.css" />
+  </head>
+  <body>
+    <nav><div class="wrap">
+      <a class="logo" href="../index.html#home">EVAN STRATEMEYER<span>.</span></a>
+      <ul class="links">
+        <li><a href="../index.html#about">About Me</a></li><li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div></nav>
+
+    <div
+      class="project-hero"
+      style="
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      "
+    >
+      <div class="project-hero-content">
+        <a href="me360.html" class="back-link">← Back to ME360</a>
+        <div class="project-hero-meta">
+          <span class="project-hero-date">Sep 2026</span>
+          <span class="tag">ME360 · Entry 01 · Team exercise</span>
+        </div>
+        <h1 class="project-hero-title">Foam Board Pen Plotter</h1>
+        <p class="project-hero-subtitle">
+          A two-axis pen plotter built in two class sessions from foam board,
+          aluminum extrusion and lead-screw stepper stages, driven by G-code.
+        </p>
+      </div>
+      <div style="position: relative; z-index: 1">
+        <img
+          src="../assets/images/me360/plotter/assembled.jpg"
+          alt="Two-axis pen plotter built from aluminum extrusion, foam board and lead-screw stepper stages"
+          class="project-image"
+          style="margin-bottom: 0"
+        />
+      </div>
+    </div>
+
+    <div class="project-body">
+      <div class="project-main">
+        <div class="highlight-box">
+          <p>
+            2 axes · Lead-screw stepper stages · Foam board and hot glue ·
+            Sketch → G-code → drawing
+          </p>
+        </div>
+
+        <p class="project-section-title">What Is This Project About?</p>
+        <div class="project-text">
+          <p>
+            Before designing our own robot, every team built a simple
+            machine that draws. A pen plotter is the most basic Cartesian
+            robot: one motor moves the pen left and right, another moves it
+            forward and back, and a list of coordinates tells them where to
+            go. It's the same idea behind 3D printers and CNC machines, just
+            with a pen instead of a nozzle or a cutter.
+          </p>
+          <p>
+            The exercise was deliberately quick and low-tech. The structure
+            was foam board and hot glue, so the time went into the parts
+            that matter: getting stepper motors, a control board and G-code
+            to work together.
+          </p>
+        </div>
+
+        <p class="project-section-title">Objectives</p>
+        <div class="project-text">
+          <ul>
+            <li>Build two linear stages driven by stepper motors</li>
+            <li>Wire the steppers to a 3D-printer control board and move them from a computer</li>
+            <li>Turn a sketch into G-code and have the machine draw it</li>
+          </ul>
+        </div>
+
+        <p class="project-section-title">Building the Stages</p>
+        <div class="project-text">
+          <p>
+            Each axis is a lead-screw stage. A stepper motor turns a threaded
+            rod, and a nut on the rod moves a carriage along it, so every
+            step of the motor becomes a small, exact move. We built the
+            motor and bearing housings from foam board and hot glue, and
+            used lengths of aluminum extrusion as the frame and rails. One
+            stage carries the other at right angles, which gives the X and Y
+            motion, and the pen is clamped to the top carriage.
+          </p>
+        </div>
+        <div class="media-grid">
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/plotter/building-housings.jpg"
+              alt="Team members cutting and hot-gluing foam board housings on a cutting mat"
+              class="project-image"
+            />
+            <figcaption>Cutting and gluing the foam board housings, Sep 17</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/plotter/lead-screw-stage.jpg"
+              alt="Lead-screw linear stage with stepper motor on foam board"
+              class="project-image"
+            />
+            <figcaption>First lead-screw stage: stepper, threaded rod and foam board carriage</figcaption>
+          </figure>
+        </div>
+
+        <p class="project-section-title">From Sketch to Drawing</p>
+        <div class="project-text">
+          <p>
+            The steppers run from an MKS Base control board running 3D-printer
+            firmware, and G-code is sent from Repetier Host on a laptop. To
+            get G-code for a shape, we followed the course workflow:
+          </p>
+          <ol>
+            <li>Draw the shape as a sketch in SolidWorks at its real size.</li>
+            <li>Extrude it 1 mm and save it as an STL file.</li>
+            <li>Slice the STL in Repetier Host, as if 3D printing it.</li>
+            <li>Keep only the first layer's <code>G1 X… Y…</code> moves, which trace the outline of the sketch.</li>
+            <li>Replace the slicer's "extruder off/on" moves between separate parts of the shape with pen-up and pen-down moves.</li>
+          </ol>
+        </div>
+        <div class="media-grid">
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/plotter/drawing-in-progress.jpg"
+              alt="Plotter drawing square outlines on paper while a teammate runs Repetier Host"
+              class="project-image"
+            />
+            <figcaption>Running G-code from Repetier Host, Sep 19</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              src="../assets/images/me360/plotter/finished-drawing.jpg"
+              alt="Finished pen plotter drawing on paper"
+              class="project-image"
+            />
+            <figcaption>The plotter's drawing from G-code</figcaption>
+          </figure>
+        </div>
+
+        <p class="project-section-title">Evaluation</p>
+        <div class="project-text">
+          <p>
+            The plotter drew the shapes we sent it, which was the goal of
+            the exercise. It was also a cheap way to learn the whole chain,
+            from sketch to G-code to wiring to motion, before spending time
+            on printed parts. For the Poker Chip Dealer we kept the same X-Y
+            layout but replaced foam board with 3D-printed parts, and the
+            lead screws with belt-driven stages riding on the extrusion,
+            which are stiffer and move much faster.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-sidebar">
+        <p class="project-section-title">Details</p>
+        <div class="detail-list">
+          <div class="detail-item"><strong>Timeline</strong>Sep 17 — Sep 19, 2026</div>
+          <div class="detail-item"><strong>Type</strong>Team exercise</div>
+          <div class="detail-item"><strong>Motion</strong>2 lead-screw stepper stages</div>
+          <div class="detail-item"><strong>Controller</strong>MKS Base board + Repetier Host</div>
+          <div class="detail-item"><strong>Structure</strong>Foam board, aluminum extrusion</div>
+        </div>
+
+        <p class="project-section-title">Skills Used</p>
+        <div class="sidebar-tags">
+          <span class="sidebar-tag">Stepper Motors</span>
+          <span class="sidebar-tag">G-code</span>
+          <span class="sidebar-tag">Repetier Host</span>
+          <span class="sidebar-tag">SolidWorks</span>
+          <span class="sidebar-tag">Rapid Prototyping</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="me360-cartesian-robot.html" class="next-project">
+      <div>
+        <p class="next-label">Next Entry</p>
+        <p class="next-title">Poker Chip Dealer</p>
+      </div>
+      <span class="next-arrow">→</span>
+    </a>
+
+    <footer><div class="wrap">
+      <p>© 2026 Evan Stratemeyer · Mechanical Engineering</p>
+      <p>Boston University · College of Engineering</p>
+    </div></footer>
+  </body>
+</html>
