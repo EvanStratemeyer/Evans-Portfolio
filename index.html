@@ -373,19 +373,10 @@ mark.blank{background:light-dark(rgba(255,196,0,.45),rgba(255,196,0,.3));color:i
   </section>
 
   <section id="projects">
-    <div class="sec-head"><span class="num">02 //</span><h2>Projects</h2><span class="lbl note">4 featured · 4 more</span></div>
+    <div class="sec-head"><span class="num">02 //</span><h2>Projects</h2><span class="lbl note">5 featured · 4 more</span></div>
     <div class="cards feat" id="cards"></div>
     <div class="sub-head lbl">More projects</div>
     <div class="cards more-c" id="cards2"></div>
-    <div class="next-up">
-      <span class="nu-k">On the drawing board</span>
-      <ul>
-        <li><span class="nu-n">Q-01</span>Electric guitar</li>
-        <li><span class="nu-n">Q-02</span>FPV micro drone</li>
-        <li><span class="nu-n">Q-03</span>Long-range drone</li>
-      </ul>
-      <span class="nu-s">Starting soon</span>
-    </div>
   </section>
 
   <section id="experience">
@@ -433,9 +424,9 @@ const P=[
  {id:"robotic-arm",t:"Robotic Arm Rebuild",d:"Jul 2026 – Present",tag:"Personal",img:"card-robotic-arm.jpg",x:"Tearing down a Thermo CRS Catalyst-5 five-axis lab robot to harvest its servos, optical encoders, and harmonic drives, then rebuilding a new arm around a Raspberry Pi + RP2040 control stack.",s:[["Axes","5"],["Control","Pi · RP2040"],["Status","In progress"]]},
  {id:"fpv-drone",t:"FPV Drones",d:"Nov 2022 – 2024",tag:"Club co-lead",img:"card-fpv-4.jpg",x:"Taught myself to solder to build a 5-inch FPV racing drone from scratch, then designed 3+ micro-drone templates that got new club members building and racing.",s:[["Frame","5-inch"],["Templates","3+"],["CAD","Onshape · SolidWorks"]]},
  {id:"balloon-car",t:"Balloon Car",d:"Mar – Apr 2025",tag:"Team of 4",img:"card-balloon.jpg",x:"A balloon-powered car built for one thing, speed: designed from a thrust model and manometer data, sealed with a custom 3D-printed nozzle and pump tip, and the fastest car in the class.",s:[["Best run","0.35 s · 75 in"],["Weight","46.6 g"],["Accel.","9.2 m/s²"]]},
- {id:"design-build-fly",t:"AIAA Design/Build/Fly",d:"Sep 2024 – Apr 2025",tag:"AIAA",img:"card-dbf-2.jpg",x:"Designed the battery housing and the latch mount that couples an autonomous drone to the main aircraft, and assembled 3D-printed wings on carbon-fiber spars with servo-driven flaps.",s:[["Role","Structures"],["CAD","Onshape"],["Spars","Carbon fiber"]]},
  {id:"tap-holder",t:"Precision-Machined Tap Holder",d:"Jan – Apr 2025",tag:"Machining",img:"card-tap-holder.jpg",x:"Machined a mill-mounted steel tap holder from raw stock on the band saw, manual mill, lathe, and drill press, holding every critical dimension to ±0.001″.",s:[["Tolerance","±0.001″"],["Ops","Mill · Lathe · Tap"],["Material","Steel"]]},
  {id:"rubiks-cube",t:"Rubik's Cube CAD Study",d:"2021 – 2023",tag:"Personal",img:"card-rubiks-2.jpg",x:"Designed all four parts of a working Rubik's cube, starting in SolidWorks and finishing in Onshape, then dialed in tolerances over several rounds of 3D prints.",s:[["CAD","SolidWorks · Onshape"],["Process","FDM"],["Focus","Tolerancing"]]},
+ {id:"design-build-fly",t:"AIAA Design/Build/Fly",d:"Sep 2024 – Apr 2025",tag:"AIAA",img:"card-dbf-2.jpg",x:"Designed the battery housing and the latch mount that couples an autonomous drone to the main aircraft, and assembled 3D-printed wings on carbon-fiber spars with servo-driven flaps.",s:[["Role","Structures"],["CAD","Onshape"],["Spars","Carbon fiber"]]},
  {id:"additional",t:"Additional Projects",d:"Various",tag:"Mixed",img:"card-additional-4.jpg",x:"A MATLAB truss analysis program, a balloon-powered car, a marble run, and a laser-cut board game, spanning structural computation, propulsion, and fabrication.",s:[["Count","4"],["Code","MATLAB"],["Fab","Laser · FDM"]]},
 ];
 const E=[
@@ -500,7 +491,7 @@ const D={"fpv-drone":{
    [{r:"4/3",i:[["rc-prints.jpg","One batch of printed centers, edges, and corners while tuning clearances."],["rc-final.jpg","The finished printed cube, fully assembled."]]}]]],
  spec:[["Timeline","2021 – 2023"],["Started in","High school CAD class"],["CAD","SolidWorks → Onshape"],["Parts","Core · center · edge · corner"],["Process","FDM 3D printing"],["Focus","Tolerancing · snap fits"]],
  tags:["SolidWorks","Onshape","Multipart design","Assembly design","Connection geometry","3D printing","Tolerancing","Design iteration"],
- next:"additional"},
+ next:"design-build-fly"},
 "balloon-car":{
  kicker:"ME1010A First-Year Design · UVM",title:"Balloon<br>Car",
  lede:"A car powered only by a deflating balloon. Most teams aimed at several prize categories; we went all in on one, speed, and built the fastest car in the class.",
@@ -523,7 +514,7 @@ const D={"fpv-drone":{
    [{r:"16/9",i:[{vid:"bc-run.mp4",cap:"One of our final runs down the competition track."}]}]]],
  spec:[["Timeline","Mar – Apr 2025"],["Course","ME1010A · UVM"],["Team","4"],["Power","Deflating balloon"],["Goal","Top speed"],["Frame","FDM 3D printed · 46.6 g"],["Track","75 in"],["Wheels","Dual-filament"],["Tested with","Manometer · Tracker"],["Result","Fastest run · 1 of 3 timed"]],
  tags:["Thrust modeling","Design from test data","Data analysis","Video motion tracking","Rapid iteration","3D printing","Laser cutting","Multi-material printing","Teamwork"],
- next:"design-build-fly"},
+ next:"tap-holder"},
 "poker-chip-sorter":{
  kicker:"ME360 · Team of 4",title:"Poker Chip<br>Dealer",
  lede:"A three-axis Cartesian robot that pulls chips from color-sorted storage sleeves and deals them out to players, built from aluminum extrusion, stepper motors, timing belts, and 3D-printed parts, and driven by G-code.",
