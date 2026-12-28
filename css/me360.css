@@ -36,7 +36,7 @@ nav a{text-decoration:none;font-weight:550;font-size:.9375rem;display:inline-fle
 .back-link{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600;color:var(--accent);text-decoration:none}
 .project-hero-title{font-size:clamp(2rem,4.8vw,3.8rem);line-height:1;letter-spacing:-.042em;margin:.6rem 0 1.25rem}
 .project-hero-subtitle{font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.45;letter-spacing:-.008em;color:var(--ink-2);max-width:34em}
-.hero-photo{border-radius:2rem;overflow:hidden;aspect-ratio:4/3;background:var(--paper-2)}
+.hero-photo{border-radius:2rem;overflow:hidden;aspect-ratio:16/10;background:var(--paper-2)}
 .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-photo.fit{background:#fdfdfd}.hero-photo.fit img{object-fit:contain}
 

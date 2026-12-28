@@ -137,8 +137,9 @@ footer{padding:4rem 0 2rem}footer .wrap{display:flex;justify-content:space-betwe
 #close{position:relative;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:rgba(20,24,28,.72);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
 #close:active{transform:scale(.9);transition-duration:.08s}
 #close svg{width:1.1rem;height:1.1rem;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;fill:none}
-.phero{aspect-ratio:16/9;max-height:62vh;width:100%;background:var(--paper-2);overflow:hidden}
+.phero{aspect-ratio:var(--ar,16/10);max-height:max(78vh,36rem);width:100%;background:var(--paper-2);overflow:hidden}
 .phero img{width:100%;height:100%;object-fit:cover}
+.phero.fit{background:#fbfaf6}.phero.fit img{object-fit:contain}
 .pin{padding:clamp(1.75rem,4vw,3.5rem) clamp(1.25rem,5vw,4.5rem) 4rem}
 .pin h1{font-size:clamp(2.5rem,6.4vw,4.75rem);line-height:.98;letter-spacing:-.042em;margin:.6rem 0 1.1rem}
 .pin .lede{font-size:clamp(1.125rem,1.9vw,1.375rem);line-height:1.45;color:var(--ink-2);max-width:36em}
@@ -174,7 +175,7 @@ pre{font:.875rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background
  .cards,.card.wide,.job{grid-template-columns:minmax(0,1fr)}.card.wide{gap:0}.card.wide .body{padding:1.15rem .25rem 0}
  .specs{gap:.5rem 1.5rem}
  #sheet{width:100vw;top:.75rem;height:calc(100vh - .75rem);height:calc(100dvh - .75rem)}
- .phero{aspect-ratio:16/10}.frow{grid-template-columns:minmax(0,1fr)}.frow.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .75rem}}
+ .frow{grid-template-columns:minmax(0,1fr)}.frow.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .75rem}}
 @media(max-width:30rem){#contact dl,.more{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:23rem){.links{gap:0}.links a{padding:0 .4rem;font-size:.875rem}.links .nav-btn{padding:0 .8rem}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -211,7 +212,7 @@ pre{font:.875rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background
     </dl>
   </div>
   <section id="projects"><h2>Projects</h2><div class="cards" id="cards"></div><div class="more" id="cards2"></div></section>
-  <section id="experience"><h2>Experience</h2><div id="tl"></div><details class="ih"><summary><h3>Interests</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ints" id="ints"></div></details></section>
+  <section id="experience"><h2>Experience</h2><div id="tl"></div><details class="ih"><summary><h3>Interests and hobbies</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ints" id="ints"></div></details></section>
   <section id="contact">
     <h2>Let's build something together.</h2>
     <p class="lede">Open to internships, research positions, and collaborative projects in mechanical and systems engineering, robotics, or manufacturing.</p>
@@ -257,7 +258,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const D={"fpv-drone":{
  kicker:"Personal build · Club leadership",title:"FPV<br>Drones",
  lede:"Built a 5-inch FPV racing drone from scratch, teaching myself to solder along the way, and co-led a high school drone program where I designed micro-drone templates and taught new builders.",
- hero:["fpv-hero.jpg","Micro-drone build in hand with its battery strapped on"],
+ hero:["fpv-hero.jpg","Micro-drone build in hand with its battery strapped on","50% 12%","4/3"],
  kpi:[["5-inch","FPV racer"],["3+","Micro-drone templates"],["Co-lead","Drone club"],["Self-taught","Soldering"]],
  sec:[["5-inch FPV racing drone",["A personal build: I researched, selected, and assembled a 5-inch FPV (first-person view) racing drone from scratch.","The hard part was matching components: motor KV, ESC current rating, and battery C-rating all have to agree at this power level, or the electronics burn out or the drone won't fly."],
    [{r:"3/4",i:[["fpv-bench.jpg","Every part on the bench before the build."],["fpv-solder.jpg","The replacement XT60 battery lead, wired correctly this time."]]}]],
@@ -291,7 +292,7 @@ const D={"fpv-drone":{
 "rubiks-cube":{
  kicker:"Personal · High school CAD class",title:"Rubik's Cube<br>CAD Study",
  lede:"~Designing all four parts of a Rubik's cube (core, centers, edges, and corners) so they hold together and still turn. It started as my SolidWorks learning project and ended as a set of 3D-printed pieces.",
- hero:["rc-hero.jpg","The full Rubik's cube assembly modeled in Onshape"],
+ hero:["rc-hero.jpg","The full Rubik's cube assembly modeled in Onshape","fit","4/3"],
  kpi:[["4","Unique parts"],["2","CAD programs"],["FDM","Printed"],["2021","Started"]],
  sec:[["Why a Rubik's cube",["It looks simple but isn't: every layer rotates independently while all the pieces stay captured, so the connection geometry has to be exact."],
    [{r:"4/3",i:[["rc-teardown-1.jpg","A second store-bought cube, opened up for reference."],["rc-teardown.jpg","A store-bought cube taken apart for reference, showing how the core holds the centers."]]}]],
@@ -332,7 +333,7 @@ const D={"fpv-drone":{
 "poker-chip-sorter":{
  kicker:"ME360 · Team of 4",title:"Poker Chip<br>Dealer",
  lede:"A three-axis Cartesian robot that pulls chips from color-sorted storage sleeves and deals them out to players, built from aluminum extrusion, stepper motors, timing belts, and 3D-printed parts, and driven by G-code.",
- hero:["pk-hero-dealer.jpg","Finished poker chip dealer on green felt with chip storage sleeves on the backboard"],
+ hero:["pk-hero-dealer.jpg","Finished poker chip dealer on green felt with chip storage sleeves on the backboard","50% 80%"],
  kpi:[["3","Degrees of freedom"],["150 × 290 mm","X × Y travel"],["≤ 10 min","Assembly target"],["6 weeks","Concept to demo"]],
  sec:[["Overview",["For this six-week ME360 team project we designed and built a Cartesian robot (separate motors moving a tool along straight X, Y, and Z axes, like a 3D printer), chose a task for it, and demonstrated it in class.","Our team (Russell, Julian, Ethan, and me) built a poker chip dealer. Chips are stored by color in sleeves along the back of the table. The carriage drives a delivery sleeve under a storage sleeve, a rotary sweeper pushes chips from the bottom of the stack into it, and the machine carries the stack out to a player's spot on the felt. A rack and pinion then lifts the delivery sleeve to leave the chips behind.","The brief: move an end effector in 3 DOF over at least 2.5 × 2.5 in, fit in a backpack, be assembled by one person in 10 minutes or less, use aluminum extrusion as both frame and linear guide, and join every custom 3D-printed or laser-cut part with fasteners and snap fits (no tape or glue).","@@projects/me360.html|ME 360 Portfolio"]],
   ["Warm-up: pen plotter",["Before the project, each team built a quick two-axis pen plotter from foam board, aluminum extrusion, and lead-screw stepper stages. It was our first time getting stepper motors, a control board, and G-code working together, and the dealer reuses the same X-Y layout."],
@@ -380,7 +381,7 @@ const D={"fpv-drone":{
 "go-kart":{
  kicker:"Design lead · Team of 2",title:"Gas-Powered<br>Go-Kart",
  lede:"Designed and built a gas-powered go-kart to a 30 mph top speed and a sub-150 lb weight target, on a budget under $1,000.",
- hero:["kart-hero.jpg","Evan with the finished go-kart at a project showcase"],
+ hero:["kart-hero.jpg","Evan with the finished go-kart at a project showcase","50% 88%","4/3"],
  kpi:[["30 mph","Top speed"],["< 150 lb","Weight target"],["< $1,000","Budget"],["212 cc","Engine"]],
  sec:[["Overview",["I spent most of my senior year of high school designing and building a go-kart with a friend. Targets: 30 mph, under 150 lb, under $1,000. As design lead I handled all the CAD and research; we built the frame together.","The brief started as \"design a go-kart frame specified for my body dimensions.\" Halfway through the year it became \"design and build a functional go-kart.\""]],
   ["Design and modeling",["It started on paper: rough sketches of the frame, seat, and side panels with the key dimensions worked out by hand.","Before ordering anything or cutting metal, I modeled the whole kart in Onshape, with the frame, steering, and drive system in one assembly, building it up one subsystem at a time. Having it all in CAD let me catch clearance problems early and build a cut list directly from the model.","The main constraint was fit: at 6'3\" I had to sit comfortably, so I checked the driving position with a seat model in the assembly before fixing the frame length."],
@@ -461,7 +462,7 @@ const has=s=>DRAFT||!s[1].length||(s[2]||[]).length||s[1].some(t=>!t.startsWith(
 function fill(id){fn=0;
  const d=D[id],i=P.findIndex(p=>p.id===id),p=P[i],nx=P.find(q=>q.id===d.next&&D[q.id])||P.slice(i+1).concat(P).find(q=>D[q.id]&&q.id!==id);
  const sec=d.sec.filter(s=>!(s[3]&&s[3].needs)||D[s[3].needs]).filter(has).filter(s=>ME360_LIVE||!s[1].some(t=>t.startsWith("@@projects/me360")));
- $("scroll").innerHTML=`<div class="phero"><img src="${IMG+d.hero[0]}" alt="${esc(d.hero[1])}"${d.hero[2]?` style="object-position:${d.hero[2]}"`:""}></div>
+ $("scroll").innerHTML=`<div class="phero${d.hero[2]==="fit"?" fit":""}"${d.hero[3]?` style="--ar:${d.hero[3]}"`:""}><img src="${IMG+d.hero[0]}" alt="${esc(d.hero[1])}"${d.hero[2]&&d.hero[2]!=="fit"?` style="object-position:${d.hero[2]}"`:""}></div>
  <article class="pin"><p class="sm">${esc(d.kicker)} · ${esc(p.d)}</p><h1 id="ptitle">${d.title.replace(/<br>/g," ")}</h1>
  ${DRAFT||!d.lede.startsWith("~")?`<p class="lede">${esc(d.lede.replace(/^~/,""))}</p>`:""}
  <div class="kpis">${d.kpi.map(k=>`<div><b>${esc(k[0])}</b><span class="sm">${esc(k[1])}</span></div>`).join("")}</div>
