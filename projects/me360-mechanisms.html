@@ -4,34 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mechanism Linkage Practice · ME360 — Evan Stratemeyer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../css/me360.css" />
   </head>
   <body>
-    <nav><div class="wrap">
-      <a class="logo" href="../index.html#home">EVAN STRATEMEYER<span>.</span></a>
+    <nav aria-label="Main"><div class="wrap">
+      <a class="logo" href="../index.html#home">Evan Stratemeyer</a>
       <ul class="links">
-        <li><a href="../index.html#about">About Me</a></li><li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li><li><a href="../index.html#projects" aria-current="true">Projects</a></li>
         <li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li>
       </ul>
     </div></nav>
 
-    <div
-      class="project-hero"
-      style="
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
-        align-items: center;
-      "
-    >
+    <div class="project-hero">
       <div class="project-hero-content">
-        <a href="me360.html" class="back-link">← Back to ME360</a>
+        <div class="back-links">
+          <a href="me360.html" class="back-link">Back to ME360</a>
+        </div>
         <div class="project-hero-meta">
-          <span class="project-hero-date">Oct 2026 — Nov 2026</span>
-          <span class="tag">ME360 · Entry 03 · Individual</span>
+          <span class="project-hero-date">Oct 2026 – Nov 2026</span>
+          <span> · ME360 · Entry 03 · Individual</span>
         </div>
         <h1 class="project-hero-title">Mechanism Linkage Practice</h1>
         <p class="project-hero-subtitle">
@@ -39,12 +30,10 @@
           and checking their motion in Onshape.
         </p>
       </div>
-      <div style="position: relative; z-index: 1">
+      <div class="hero-photo fit">
         <img
           src="../assets/images/me360/mechanisms/door-mid-swing.jpg"
           alt="Side view of a shipping container with a two-link linkage swinging the end door up toward the roof"
-          class="project-image"
-          style="margin-bottom: 0; object-fit: contain; background: #fdfdfd"
         />
       </div>
     </div>
@@ -58,7 +47,7 @@
           </p>
         </div>
 
-        <p class="project-section-title">What Is This Project About?</p>
+        <h2 class="project-section-title">What Is This Project About?</h2>
         <div class="project-text">
           <p>
             A linkage is a set of rigid bars connected by pins. Simple linkages
@@ -70,7 +59,7 @@
           </p>
         </div>
 
-        <p class="project-section-title">Objectives</p>
+        <h2 class="project-section-title">Objectives</h2>
         <div class="project-text">
           <ul>
             <li>Build and animate a four-bar linkage</li>
@@ -80,7 +69,7 @@
           </ul>
         </div>
 
-        <p class="project-section-title">Part 1: Four-Bar Linkage</p>
+        <h2 class="project-section-title">Part 1: Four-Bar Linkage</h2>
         <div class="project-text">
           <p>
             The unit started with a class tutorial on a crank-rocker four-bar
@@ -98,7 +87,7 @@
           </p>
         </div>
 
-        <p class="project-section-title">Part 2: Shipping Container Door</p>
+        <h2 class="project-section-title">Part 2: Shipping Container Door</h2>
         <div class="project-text">
           <p>
             The design challenge: a door on a standard ISO shipping container
@@ -112,7 +101,7 @@
             container on the way.
           </p>
         </div>
-        <p class="project-section-title">Goal &amp; Constraints</p>
+        <h2 class="project-section-title">Goal &amp; Constraints</h2>
         <div class="project-text">
           <p>
             The goal was a linkage, driven by a single input, that carries the
@@ -126,7 +115,7 @@
           </ul>
         </div>
 
-        <p class="project-section-title">Why a Four-Bar</p>
+        <h2 class="project-section-title">Why a Four-Bar</h2>
         <div class="project-text">
           <p>
             A single hinge at the top corner can't do this neatly: the door
@@ -137,7 +126,7 @@
           </p>
         </div>
 
-        <p class="project-section-title">Skeleton Design in Onshape</p>
+        <h2 class="project-section-title">Skeleton Design in Onshape</h2>
         <div class="project-text">
           <p>
             I laid the mechanism out in one Onshape sketch ("Four-bar layout")
@@ -155,7 +144,6 @@
           <img
             src="../assets/images/me360/mechanisms/skeleton-sketch.jpg"
             alt="Onshape four-bar layout sketch of the container side profile with the door closed and open, the bracket in both positions, two construction circles locating the fixed pivots, and the two links"
-            class="project-image"
             style="aspect-ratio: auto; object-fit: contain; background: #fff"
           />
           <figcaption>"Four-bar layout" sketch in Onshape: door closed and open, the bracket in both positions, and the two construction circles whose centers are the fixed pivots</figcaption>
@@ -170,10 +158,10 @@
       </div>
 
       <div class="project-sidebar">
-        <p class="project-section-title">Details</p>
+        <h2 class="project-section-title">Details</h2>
         <div class="detail-list">
           <div class="detail-item">
-            <strong>Timeline</strong>Oct 26 — Nov 6, 2026
+            <strong>Timeline</strong>Oct 26 – Nov 6, 2026
           </div>
           <div class="detail-item"><strong>Type</strong>Individual</div>
           <div class="detail-item">
@@ -184,7 +172,7 @@
           </div>
         </div>
 
-        <p class="project-section-title">Skills Used</p>
+        <h2 class="project-section-title">Skills Used</h2>
         <div class="sidebar-tags">
           <span class="sidebar-tag">Onshape</span>
           <span class="sidebar-tag">Linkage Synthesis</span>
@@ -200,7 +188,7 @@
         <p class="next-label">Next Entry</p>
         <p class="next-title">Motor Speed Control Cart</p>
       </div>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow">View</span>
     </a>
 
     <footer><div class="wrap">
