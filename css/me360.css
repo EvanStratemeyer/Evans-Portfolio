@@ -26,8 +26,8 @@ nav a{text-decoration:none;font-weight:550;font-size:.9375rem;display:inline-fle
 .logo{font-weight:650;letter-spacing:-.01em}
 .links{display:flex;gap:.25rem;list-style:none}
 .links a{padding:0 .8rem;border-radius:99px;color:var(--ink-2);transition:color .15s}
-.links .nav-btn{margin-left:.5rem;padding:0 1.1rem;background:var(--rule);color:var(--ink)}
-.links a[aria-current]{color:var(--ink)}
+.links .nav-btn{margin-left:.5rem;padding:0 1.1rem;box-shadow:inset 0 0 0 1px var(--ink-3);color:var(--ink)}
+.links a[aria-current]{color:var(--ink);background:var(--rule)}
 .links a:active{background:var(--rule)}
 
 /* hero */
@@ -63,7 +63,8 @@ nav a{text-decoration:none;font-weight:550;font-size:.9375rem;display:inline-fle
 /* figures */
 .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.75rem),1fr));gap:1.25rem;align-items:start;margin:1.75rem 0}
 .media-figure{margin:1.75rem 0}.media-grid .media-figure{margin:0}
-.media-figure img{width:100%;height:auto;border-radius:1rem;background:var(--paper-2)}
+.fi{border-radius:1rem;overflow:hidden;background:var(--paper-2)}
+.fi img{width:100%;height:auto}
 figcaption{counter-increment:fig;margin-top:.55rem}
 figcaption::before{content:"Fig. " counter(fig);color:var(--accent);font-weight:600;margin-right:.6em}
 .video-embed{border-radius:1rem;overflow:hidden;background:#000}
