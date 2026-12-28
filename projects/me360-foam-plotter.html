@@ -4,34 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Foam Board Pen Plotter · ME360 — Evan Stratemeyer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../css/me360.css" />
   </head>
   <body>
-    <nav><div class="wrap">
-      <a class="logo" href="../index.html#home">EVAN STRATEMEYER<span>.</span></a>
+    <nav aria-label="Main"><div class="wrap">
+      <a class="logo" href="../index.html#home">Evan Stratemeyer</a>
       <ul class="links">
-        <li><a href="../index.html#about">About Me</a></li><li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li><li><a href="../index.html#projects" aria-current="true">Projects</a></li>
         <li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li>
       </ul>
     </div></nav>
 
-    <div
-      class="project-hero"
-      style="
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
-        align-items: center;
-      "
-    >
+    <div class="project-hero">
       <div class="project-hero-content">
-        <a href="me360.html" class="back-link">← Back to ME360</a>
+        <div class="back-links">
+          <a href="me360.html" class="back-link">Back to ME360</a>
+        </div>
         <div class="project-hero-meta">
           <span class="project-hero-date">Sep 2026</span>
-          <span class="tag">ME360 · Entry 01 · Team exercise</span>
+          <span> · ME360 · Entry 01 · Team exercise</span>
         </div>
         <h1 class="project-hero-title">Foam Board Pen Plotter</h1>
         <p class="project-hero-subtitle">
@@ -39,12 +30,10 @@
           aluminum extrusion and lead-screw stepper stages, driven by G-code.
         </p>
       </div>
-      <div style="position: relative; z-index: 1">
+      <div class="hero-photo">
         <img
           src="../assets/images/me360/plotter/assembled.jpg"
           alt="Two-axis pen plotter built from aluminum extrusion, foam board and lead-screw stepper stages"
-          class="project-image"
-          style="margin-bottom: 0"
         />
       </div>
     </div>
@@ -58,7 +47,7 @@
           </p>
         </div>
 
-        <p class="project-section-title">What Is This Project About?</p>
+        <h2 class="project-section-title">What Is This Project About?</h2>
         <div class="project-text">
           <p>
             Before designing our own robot, every team built a simple
@@ -76,7 +65,7 @@
           </p>
         </div>
 
-        <p class="project-section-title">Objectives</p>
+        <h2 class="project-section-title">Objectives</h2>
         <div class="project-text">
           <ul>
             <li>Build two linear stages driven by stepper motors</li>
@@ -85,7 +74,7 @@
           </ul>
         </div>
 
-        <p class="project-section-title">Building the Stages</p>
+        <h2 class="project-section-title">Building the Stages</h2>
         <div class="project-text">
           <p>
             Each axis is a lead-screw stage. A stepper motor turns a threaded
@@ -102,7 +91,6 @@
             <img
               src="../assets/images/me360/plotter/building-housings.jpg"
               alt="Team members cutting and hot-gluing foam board housings on a cutting mat"
-              class="project-image"
             />
             <figcaption>Cutting and gluing the foam board housings, Sep 17</figcaption>
           </figure>
@@ -110,13 +98,12 @@
             <img
               src="../assets/images/me360/plotter/lead-screw-stage.jpg"
               alt="Lead-screw linear stage with stepper motor on foam board"
-              class="project-image"
             />
             <figcaption>First lead-screw stage: stepper, threaded rod and foam board carriage</figcaption>
           </figure>
         </div>
 
-        <p class="project-section-title">From Sketch to Drawing</p>
+        <h2 class="project-section-title">From Sketch to Drawing</h2>
         <div class="project-text">
           <p>
             The steppers run from an MKS Base control board running 3D-printer
@@ -136,7 +123,6 @@
             <img
               src="../assets/images/me360/plotter/drawing-in-progress.jpg"
               alt="Plotter drawing square outlines on paper while a teammate runs Repetier Host"
-              class="project-image"
             />
             <figcaption>Running G-code from Repetier Host, Sep 19</figcaption>
           </figure>
@@ -144,13 +130,12 @@
             <img
               src="../assets/images/me360/plotter/finished-drawing.jpg"
               alt="Finished pen plotter drawing on paper"
-              class="project-image"
             />
             <figcaption>The plotter's drawing from G-code</figcaption>
           </figure>
         </div>
 
-        <p class="project-section-title">Evaluation</p>
+        <h2 class="project-section-title">Evaluation</h2>
         <div class="project-text">
           <p>
             The plotter drew the shapes we sent it, which was the goal of
@@ -165,16 +150,16 @@
       </div>
 
       <div class="project-sidebar">
-        <p class="project-section-title">Details</p>
+        <h2 class="project-section-title">Details</h2>
         <div class="detail-list">
-          <div class="detail-item"><strong>Timeline</strong>Sep 17 — Sep 19, 2026</div>
+          <div class="detail-item"><strong>Timeline</strong>Sep 17 – Sep 19, 2026</div>
           <div class="detail-item"><strong>Type</strong>Team exercise</div>
           <div class="detail-item"><strong>Motion</strong>2 lead-screw stepper stages</div>
           <div class="detail-item"><strong>Controller</strong>MKS Base board + Repetier Host</div>
           <div class="detail-item"><strong>Structure</strong>Foam board, aluminum extrusion</div>
         </div>
 
-        <p class="project-section-title">Skills Used</p>
+        <h2 class="project-section-title">Skills Used</h2>
         <div class="sidebar-tags">
           <span class="sidebar-tag">Stepper Motors</span>
           <span class="sidebar-tag">G-code</span>
@@ -190,7 +175,7 @@
         <p class="next-label">Next Entry</p>
         <p class="next-title">Poker Chip Dealer</p>
       </div>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow">View</span>
     </a>
 
     <footer><div class="wrap">
