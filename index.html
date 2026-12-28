@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Evan Stratemeyer · Mechanical Engineering Portfolio</title>
 <meta name="description" content="Evan Stratemeyer is a mechanical engineering student at Boston University who designs, machines, and builds go-karts, robots, drones, and precision parts.">
+<link rel="stylesheet" href="css/photos.css">
 <style>
 /* Identity: drafting paper, ink, one annotation orange, numbered figures.
    Behavior: projects open out of their card as a sheet you can grab, throw, and reverse. */
@@ -36,7 +37,15 @@ nav a{text-decoration:none;font-weight:550;font-size:.9375rem;display:inline-fle
 .logo{font-weight:650;letter-spacing:-.01em}
 .links{display:flex;gap:.25rem;list-style:none}
 .links a{padding:0 .8rem;border-radius:99px;color:var(--ink-2);transition:color .15s}
-.links .nav-btn{margin-left:.5rem;padding:0 1.1rem;background:var(--rule);color:var(--ink)}
+.links .nav-btn{margin-left:.5rem;padding:0 1.1rem;box-shadow:inset 0 0 0 1px var(--ink-3);color:var(--ink)}
+/* the current link's pill: its front edge moves first and the back edge catches up */
+@property --l{syntax:"<length>";inherits:false;initial-value:0px}
+@property --rt{syntax:"<length>";inherits:false;initial-value:0px}
+.links{position:relative}.links a{position:relative}
+.pill{position:absolute;inset:0;background:var(--rule);opacity:0;pointer-events:none;clip-path:inset(0 var(--rt) 0 var(--l) round 99px);--lead:.24s cubic-bezier(.2,.8,.3,1);--trail:.5s cubic-bezier(.3,.7,.2,1);transition:--l var(--trail),--rt var(--lead),opacity .2s}
+.pill.back{transition:--l var(--lead),--rt var(--trail),opacity .2s}
+.pill.jump{transition:opacity .2s}
+.pill.on{opacity:1}
 .links a[aria-current]{color:var(--ink)}
 .links a:active{background:var(--rule)}
 
@@ -175,7 +184,7 @@ pre{font:.875rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background
 <div id="page">
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="#home">Evan Stratemeyer</a>
-  <ul class="links"><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li><li><a class="nav-btn" href="assets/Evan_Stratemeyer_Resume.pdf" target="_blank" rel="noopener">Resume</a></li></ul>
+  <ul class="links"><li class="pill" aria-hidden="true"></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li><li><a class="nav-btn" href="assets/Evan_Stratemeyer_Resume.pdf" target="_blank" rel="noopener">Resume</a></li></ul>
 </div></nav>
 <main class="wrap">
   <div id="home">
@@ -216,6 +225,7 @@ pre{font:.875rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background
   <div id="scroll" tabindex="-1"></div>
   <img id="ghost" alt="">
 </div>
+<script src="js/photos.js"></script>
 <script>
 {
 const P=[
@@ -429,6 +439,8 @@ $("cards2").innerHTML=P.slice(5).map((p,i)=>card(p,i+5)).join("");
 $("tl").innerHTML=E.map(e=>`<div class="job"><p class="sm">${esc(e[0])}</p><div><h3>${esc(e[1])}</h3><p class="sm">${esc(e[2])}</p><p>${esc(e[3])}</p></div></div>`).join("");
 $("ints").innerHTML=["Build","Frontier","Impact","Outside"].map(c=>`<div><h3>${c}</h3><ul>${IN.filter(x=>x[1]===c).map(x=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x[2]]}</svg>${esc(x[0])}</li>`).join("")}</ul></div>`).join("");
 
+photos($("page"));
+
 /* ---------- project content ---------- */
 const calm=matchMedia("(prefers-reduced-motion: reduce)");
 let fn=0;
@@ -453,7 +465,7 @@ function fill(id){fn=0;
  <div class="pbody"><div class="pmain">${sec.map(s=>`<h2>${esc(s[0])}</h2>${s[1].map(para).join("")}${(s[2]||[]).map(w=>`<div class="frow${w.r==="9/16"?" tall":""}${w.i.length%2===0?" pair":""}" style="--n:${w.i.length}">${w.i.map(f=>fig(f,w.r)).join("")}</div>`).join("")}`).join("")}</div>
  <aside class="side"><h2>Specification</h2><dl>${d.spec.map(r=>`<div><dt class="sm">${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl><h2>Skills used</h2><p class="sm">${d.tags.map(esc).join(", ")}</p></aside></div>
  <a class="next" href="#${nx.id}"><span><span class="sm">Next project</span><strong>${esc(nx.t)}</strong></span><span class="xlink">View</span></a></article>`;
- $("btitle").textContent=p.t;$("scroll").scrollTop=0;stuck();
+ photos($("scroll"));$("btitle").textContent=p.t;$("scroll").scrollTop=0;stuck();
  $("ghost").src=`${IMG+p.img}`;
 }
 
@@ -536,8 +548,20 @@ scr.addEventListener("touchmove",e=>{if(!t0)return;const t=e.touches[0],dx=t.cli
 for(const t of["touchend","touchcancel"])scr.addEventListener(t,()=>{t0=null;g&&g.touch&&drop()});
 
 /* where am I */
-const links=[...document.querySelectorAll(".links a")];
-const io=new IntersectionObserver(es=>es.forEach(e=>{const a=links.find(l=>l.hash==="#"+e.target.id);if(a)e.isIntersecting?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")}),{rootMargin:"-45% 0px -54% 0px"});
+const links=[...document.querySelectorAll('.links a[href^="#"]')],pill=document.querySelector(".pill");
+let here=null,held=0;
+const place=jump=>{pill.classList.toggle("on",!!here);if(!here)return;
+ const w=pill.offsetWidth,l=here.offsetLeft,old=parseFloat(pill.style.getPropertyValue("--l"))||0;
+ pill.classList.toggle("jump",jump);pill.classList.toggle("back",l<old);
+ pill.style.setProperty("--l",l+"px");pill.style.setProperty("--rt",w-l-here.offsetWidth+"px")};
+const mark=a=>{if(a===here)return;const first=!here;here?.removeAttribute("aria-current");here=a;a?.setAttribute("aria-current","true");place(first)};
+const spot=()=>{const y=innerHeight*.45,s=[...document.querySelectorAll("section[id]")].find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y});mark(links.find(l=>s&&l.hash==="#"+s.id)||null)};
+/* a clicked link gets the pill straight away, without stopping at the sections it scrolls past */
+const free=()=>{clearTimeout(held);held=0;spot()};
+links.forEach(a=>a.addEventListener("click",()=>{clearTimeout(held);held=setTimeout(free,1200);mark(a)}));
+addEventListener("scrollend",()=>held&&free());
+addEventListener("resize",()=>place(true));
+const io=new IntersectionObserver(()=>held||spot(),{rootMargin:"-45% 0px -54% 0px"});
 document.querySelectorAll("section[id]").forEach(s=>io.observe(s));
 route(true);
 }

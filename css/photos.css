@@ -1,0 +1,11 @@
+/* Photo handoff: a shimmer holds the frame while a photo loads, then its last pass uncovers the photo.
+   js/photos.js adds .sk (loading) and .rv (revealing) to the photo's frame. */
+@keyframes sk-pass{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes sk-reveal{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.sk,.rv{position:relative;overflow:hidden}
+.sk>img{opacity:0}
+.sk::after,.rv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 25%,light-dark(rgba(255,255,255,.65),rgba(255,255,255,.09)) 50%,transparent 75%);transform:translateX(-100%)}
+.sk::after{animation:sk-pass 1.4s ease-in-out infinite}
+.rv::after{animation:sk-pass .7s linear both}
+.rv>img{-webkit-mask:linear-gradient(100deg,#000 45%,transparent 55%) 100% 0/300% 100% no-repeat;mask:linear-gradient(100deg,#000 45%,transparent 55%) 100% 0/300% 100% no-repeat;animation:sk-reveal .7s linear both}
+@media(prefers-reduced-motion:reduce){.sk::after,.rv::after{display:none}.rv>img{animation:none!important;-webkit-mask:none;mask:none}}
