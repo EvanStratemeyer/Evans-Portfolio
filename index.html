@@ -58,7 +58,8 @@ nav a{text-decoration:none;font-weight:550;font-size:.9375rem;display:inline-fle
 .facts dd{font-weight:600;line-height:1.35}
 .facts dd a{color:var(--accent);text-decoration:none}
 
-section{padding-top:clamp(5.5rem,11vw,9rem)}
+/* nav links land with the heading just under the nav, not at the section's top padding */
+section{--sec:clamp(5.5rem,11vw,9rem);padding-top:var(--sec);scroll-margin-top:calc(.5rem - var(--sec))}
 h2{font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.04;letter-spacing:-.035em;margin-bottom:clamp(1.75rem,3.5vw,2.75rem)}
 .about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem)}
 .about h2{margin:0;font-size:clamp(1.75rem,3.5vw,2.75rem);line-height:1.12;letter-spacing:-.028em}
@@ -94,6 +95,7 @@ h3{font-size:1.5rem;line-height:1.15;letter-spacing:-.02em}
 .ints svg{flex:none;width:1.4rem;height:1.4rem;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* contact */
+#contact{min-height:calc(100vh + var(--sec) - 12.75rem)} /* tall enough that the Contact link can reach it */
 #contact h2{font-size:clamp(2.6rem,7vw,5.5rem);line-height:.98;letter-spacing:-.045em;max-width:11em;margin-bottom:1.5rem}
 #contact .lede{font-size:1.1875rem;color:var(--ink-2);max-width:36em;margin-bottom:2rem}
 #contact dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1.5rem 2rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--rule)}
