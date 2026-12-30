@@ -232,6 +232,7 @@ pre{font:.875rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background
   <img id="ghost" alt="">
 </div>
 <script src="js/photos.js"></script>
+<script src="js/visits.js"></script>
 <script>
 {
 const P=[
@@ -460,7 +461,7 @@ const para=t=>{
  if(t.startsWith("~"))return DRAFT?`<p class="dp">Draft: ${esc(t.slice(1))}</p>`:"";
  return `<p>${esc(t)}</p>`};
 const has=s=>DRAFT||!s[1].length||(s[2]||[]).length||s[1].some(t=>!t.startsWith("~")&&!t.startsWith("@@"));
-function fill(id){fn=0;
+function fill(id){fn=0;window.track?.("project-"+id,"Opened project: "+P.find(p=>p.id===id).t);
  const d=D[id],i=P.findIndex(p=>p.id===id),p=P[i],nx=P.find(q=>q.id===d.next&&D[q.id])||P.slice(i+1).concat(P).find(q=>D[q.id]&&q.id!==id);
  const sec=d.sec.filter(s=>!(s[3]&&s[3].needs)||D[s[3].needs]).filter(has).filter(s=>ME360_LIVE||!s[1].some(t=>t.startsWith("@@projects/me360")));
  $("scroll").innerHTML=`<div class="phero${d.hero[2]==="fit"?" fit":""}"${d.hero[3]?` style="--ar:${d.hero[3]}"`:""}><img src="${IMG+d.hero[0]}" alt="${esc(d.hero[1])}"${d.hero[2]&&d.hero[2]!=="fit"?` style="object-position:${d.hero[2]}"`:""}></div>
